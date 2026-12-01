@@ -326,6 +326,10 @@
         "named": true
       },
       {
+        "type": "void_cast_statement",
+        "named": true
+      },
+      {
         "type": "while_statement",
         "named": true
       }
@@ -2360,6 +2364,10 @@
           {
             "type": "sequence_expression",
             "named": true
+          },
+          {
+            "type": "void_cast",
+            "named": true
           }
         ]
       },
@@ -2373,6 +2381,10 @@
           },
           {
             "type": "sequence_expression",
+            "named": true
+          },
+          {
+            "type": "void_cast",
             "named": true
           }
         ]
@@ -4791,6 +4803,10 @@
         {
           "type": "sequence_expression",
           "named": true
+        },
+        {
+          "type": "void_cast",
+          "named": true
         }
       ]
     }
@@ -5614,6 +5630,37 @@
       "types": [
         {
           "type": "operation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "void_cast",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "void_cast_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "void_cast",
           "named": true
         }
       ]
