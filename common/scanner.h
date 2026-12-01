@@ -33,6 +33,9 @@ enum TokenType {
     PLUS_SIGN,
     MINUS_SIGN,
     PHP_TAG,
+    EXPRESSION_OPEN_PARENTHESIS,
+    CAST_TYPE,
+    VOID_CAST_TYPE,
     SENTINEL_ERROR, // Unused token used to indicate error recovery mode
 };
 
@@ -377,6 +380,14 @@ static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_sy
 static PrefixScanResult scan_expression_name(TSLexer *lexer, bool qualified, bool readonly, bool enum_declaration);
 static bool scan_sign(TSLexer *lexer, enum TokenType symbol);
 
+static bool scan_cast_or_parenthesis(TSLexer *lexer, const bool *valid_symbols);
+
+static enum TokenType scan_parenthesized_word(TSLexer *lexer);
+
+static inline bool is_horizontal_space(int32_t character);
+
+static bool is_value_cast_type(const char *word);
+
 static bool scan_namespace_use_prefix(TSLexer *lexer);
 
 static bool scan_namespace_use_separator(TSLexer *lexer);
@@ -610,8 +621,9 @@ static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_sy
     bool qualified = valid_symbols[QUALIFIED_NAME_PREFIX];
     bool readonly = valid_symbols[READONLY_CALL_NAME];
     bool enum_declaration = valid_symbols[ENUM_DECLARATION_KEYWORD];
+    bool parenthesis = valid_symbols[EXPRESSION_OPEN_PARENTHESIS] || valid_symbols[CAST_TYPE] || valid_symbols[VOID_CAST_TYPE];
     if (valid_symbols[NAMESPACE_USE_SEPARATOR] || valid_symbols[NAMESPACE_USE_PREFIX] || qualified || readonly || enum_declaration ||
-        valid_symbols[PLUS_SIGN] || valid_symbols[MINUS_SIGN]) {
+        valid_symbols[PLUS_SIGN] || valid_symbols[MINUS_SIGN] || parenthesis) {
         while (is_php_whitespace(lexer->lookahead)) {
             skip(lexer);
         }
@@ -628,6 +640,9 @@ static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_sy
     if (valid_symbols[MINUS_SIGN] && lexer->lookahead == '-') {
         return scan_sign(lexer, MINUS_SIGN) ? PrefixAccepted : PrefixRejected;
     }
+    if (parenthesis && lexer->lookahead == '(') {
+        return scan_cast_or_parenthesis(lexer, valid_symbols) ? PrefixAccepted : PrefixRejected;
+    }
     if ((!qualified && !readonly && !enum_declaration) || !is_valid_name_start(lexer)) return NoPrefix;
     return scan_expression_name(lexer, qualified, readonly, enum_declaration);
 }
@@ -642,6 +657,56 @@ static bool scan_sign(TSLexer *lexer, enum TokenType symbol) {
     lexer->mark_end(lexer);
     lexer->result_symbol = symbol;
     return true;
+}
+
+// PHP lexes (void) as one token even in contexts that cannot consume a void cast.
+static bool scan_cast_or_parenthesis(TSLexer *lexer, const bool *valid_symbols) {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    enum TokenType symbol = scan_parenthesized_word(lexer);
+    if (symbol == CAST_TYPE && !valid_symbols[CAST_TYPE]) {
+        symbol = EXPRESSION_OPEN_PARENTHESIS;
+    }
+    if (!valid_symbols[symbol]) return false;
+    if (symbol != EXPRESSION_OPEN_PARENTHESIS) {
+        advance(lexer);
+        lexer->mark_end(lexer);
+    }
+    lexer->result_symbol = symbol;
+    return true;
+}
+
+static enum TokenType scan_parenthesized_word(TSLexer *lexer) {
+    while (is_horizontal_space(lexer->lookahead)) advance(lexer);
+
+    char word[sizeof("boolean")] = {0};
+    size_t length = 0;
+    while (length < sizeof(word) - 1) {
+        int32_t letter = ascii_tolower(lexer->lookahead);
+        if (letter < 'a' || letter > 'z') break;
+        word[length++] = (char)letter;
+        advance(lexer);
+    }
+    while (is_horizontal_space(lexer->lookahead)) advance(lexer);
+
+    if (lexer->lookahead != ')') return EXPRESSION_OPEN_PARENTHESIS;
+    if (strcmp(word, "void") == 0) return VOID_CAST_TYPE;
+    return is_value_cast_type(word) ? CAST_TYPE : EXPRESSION_OPEN_PARENTHESIS;
+}
+
+static inline bool is_horizontal_space(int32_t character) {
+    return character == ' ' || character == '\t';
+}
+
+static bool is_value_cast_type(const char *word) {
+    static const char *const types[] = {
+        "array", "binary", "bool", "boolean", "double", "float",
+        "int", "integer", "object", "real", "string", "unset",
+    };
+    for (size_t i = 0; i < sizeof(types) / sizeof(types[0]); i++) {
+        if (strcmp(word, types[i]) == 0) return true;
+    }
+    return false;
 }
 
 static const char *match_name_char(const char *suffix, int32_t c) {

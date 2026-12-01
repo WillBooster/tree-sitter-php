@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { Language, type Node, Parser } from '@willbooster/web-tree-sitter';
+import { Language, type Node, Parser, type Tree } from '@willbooster/web-tree-sitter';
 import { expect, test } from 'vitest';
 
 await Parser.init();
@@ -245,6 +245,46 @@ test.each(['php', 'php_only'])('%s requires adjacent qualified name components',
         expect(tree.rootNode.hasError, source).toBe(invalid);
       } finally {
         tree.delete();
+      }
+    }
+  } finally {
+    parser.delete();
+  }
+});
+
+test.each(['php', 'php_only'])('%s parses void casts only where the result is discarded', async (dialect) => {
+  const parser = new Parser().setLanguage(await Language.load(path.resolve(`tree-sitter-${dialect}.wasm`)));
+  const parse = (source: string): Tree => parser.parse(dialect === 'php' ? `<?php ${source}` : source)!;
+  try {
+    const valid = parse(`
+      if ($ready) ( \tVoId ) first() and second();
+      for ((void) init(); (void) log(), $i < 1; $i++, (void) next()) {}
+      const void = 1;
+      echo (/**/ void);
+    `);
+    try {
+      expect(valid.rootNode.hasError).toBe(false);
+      const casts = valid.rootNode.descendantsOfType('void_cast');
+      expect(casts.map((cast) => cast.childForFieldName('value')?.text)).toEqual([
+        'first() and second()',
+        'init()',
+        'log()',
+        'next()',
+      ]);
+      const loop = valid.rootNode.descendantsOfType('for_statement')[0];
+      expect(loop?.childForFieldName('initialize')?.type).toBe('void_cast');
+      expect(loop?.childForFieldName('condition')?.lastNamedChild?.text).toBe('$i < 1');
+      expect(loop?.childForFieldName('update')?.lastNamedChild?.type).toBe('void_cast');
+    } finally {
+      valid.delete();
+    }
+
+    for (const source of ['(void);', '$x = (void) + 1;', 'foo(void);', 'for (; true, (void) test(); ) {}']) {
+      const invalid = parse(source);
+      try {
+        expect(invalid.rootNode.hasError, source).toBe(true);
+      } finally {
+        invalid.delete();
       }
     }
   } finally {

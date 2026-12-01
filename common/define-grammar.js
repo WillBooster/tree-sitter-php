@@ -79,11 +79,6 @@ const OTHER_RESERVED_KEYWORD_SET = [
   ...['false', 'iterable', 'mixed', 'never', 'null', 'true', 'void'].map(word => keyword(word, false)),
 ];
 
-const CAST_TYPES = [
-  'array', 'binary', 'bool', 'boolean', 'double', 'float',
-  'int', 'integer', 'object', 'real', 'string', 'unset',
-];
-
 module.exports = function defineGrammar(dialect) {
   if (dialect !== 'php' && dialect !== 'php_only') {
     throw new Error(`Unknown dialect ${dialect}`);
@@ -139,6 +134,9 @@ module.exports = function defineGrammar(dialect) {
       $._plus_sign,
       $._minus_sign,
       $.php_tag,
+      $._expression_open_parenthesis,
+      $.cast_type,
+      $._void_cast_type,
       $.sentinel_error, // Unused token used to indicate error recovery mode
     ],
 
@@ -212,6 +210,7 @@ module.exports = function defineGrammar(dialect) {
         $.compound_statement,
         $.named_label_statement,
         $.expression_statement,
+        $.void_cast_statement,
         $.if_statement,
         $.switch_statement,
         $.while_statement,
@@ -772,8 +771,6 @@ module.exports = function defineGrammar(dialect) {
         keyword('void', false),
       ),
 
-      cast_type: _ => token(seq('(', /[ \t]*/, choice(...CAST_TYPES.map(type => new RegExp(type, 'i'))), /[ \t]*/, ')')),
-
       _return_type: $ => seq(':', field('return_type', choice($.type, $.bottom_type))),
 
       _const_element: $ => seq(
@@ -930,11 +927,11 @@ module.exports = function defineGrammar(dialect) {
       for_statement: $ => seq(
         keyword('for'),
         '(',
-        field('initialize', optional($._expressions)),
+        field('initialize', optional($._for_expressions)),
         ';',
-        field('condition', optional($._expressions)),
+        field('condition', optional($._for_condition)),
         ';',
-        field('update', optional($._expressions)),
+        field('update', optional($._for_expressions)),
         ')',
         choice(
           $._semicolon,
@@ -947,6 +944,16 @@ module.exports = function defineGrammar(dialect) {
           ),
         ),
       ),
+
+      _for_expressions: $ => choice($._for_expression, alias($._for_sequence, $.sequence_expression)),
+
+      _for_condition: $ => choice($.expression, alias($._for_condition_sequence, $.sequence_expression)),
+
+      _for_expression: $ => choice($.expression, $.void_cast),
+
+      _for_sequence: $ => prec(PREC.COMMA, seq($._for_expression, ',', $._for_expressions)),
+
+      _for_condition_sequence: $ => prec(PREC.COMMA, seq($._for_expression, ',', $._for_condition)),
 
       _expressions: $ => choice(
         $.expression,
@@ -1107,6 +1114,10 @@ module.exports = function defineGrammar(dialect) {
 
       expression_statement: $ => seq($.expression, $._semicolon),
 
+      void_cast_statement: $ => seq($.void_cast, $._semicolon),
+
+      void_cast: $ => seq($._void_cast_type, field('value', $.expression)),
+
       expression: $ => choice(
         $.conditional_expression,
         $.match_expression,
@@ -1185,7 +1196,7 @@ module.exports = function defineGrammar(dialect) {
         $.throw_expression,
       ),
 
-      parenthesized_expression: $ => seq('(', $.expression, ')'),
+      parenthesized_expression: $ => seq(alias($._expression_open_parenthesis, '('), $.expression, ')'),
 
       class_constant_access_expression: $ => seq(
         $._scope_resolution_qualifier,
@@ -1415,10 +1426,12 @@ module.exports = function defineGrammar(dialect) {
         field('arguments', alias($._isset_arguments, $.arguments)),
       )),
 
-      _single_intrinsic_argument: $ => seq('(', alias($._intrinsic_argument, $.argument), ')'),
+      _single_intrinsic_argument: $ => seq(
+        alias($._expression_open_parenthesis, '('), alias($._intrinsic_argument, $.argument), ')',
+      ),
 
       _isset_arguments: $ => seq(
-        '(',
+        alias($._expression_open_parenthesis, '('),
         commaSep1(alias($._intrinsic_argument, $.argument)),
         optional(','),
         ')',
@@ -1469,7 +1482,7 @@ module.exports = function defineGrammar(dialect) {
       argument_placeholder: _ => '?',
 
       arguments: $ => seq(
-        '(',
+        alias($._expression_open_parenthesis, '('),
         optional(choice(
           $.variadic_placeholder,
           seq(commaSep1($.argument), optional(choice(',', seq(',', $.variadic_placeholder, optional(','))))),
@@ -1550,7 +1563,7 @@ module.exports = function defineGrammar(dialect) {
       )),
 
       array_creation_expression: $ => choice(
-        seq(keyword('array'), '(', commaSep($.array_element_initializer), optional(','), ')'),
+        seq(keyword('array'), alias($._expression_open_parenthesis, '('), commaSep($.array_element_initializer), optional(','), ')'),
         seq('[', commaSep($.array_element_initializer), optional(','), ']'),
       ),
 
