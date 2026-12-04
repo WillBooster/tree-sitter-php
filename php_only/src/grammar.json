@@ -1693,11 +1693,11 @@
                       "members": [
                         {
                           "type": "STRING",
-                          "value": "string"
+                          "value": "STRING"
                         },
                         {
                           "type": "STRING",
-                          "value": "int"
+                          "value": "INT"
                         }
                       ]
                     },
@@ -4267,7 +4267,7 @@
         },
         {
           "type": "STRING",
-          "value": "null"
+          "value": "NULL"
         },
         {
           "type": "STRING",
@@ -8926,9 +8926,12 @@
                   "value": "SELF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "true|false",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "TRUE"
+                },
+                {
+                  "type": "STRING",
+                  "value": "FALSE"
                 }
               ]
             },
@@ -10280,9 +10283,17 @@
       ]
     },
     "boolean": {
-      "type": "PATTERN",
-      "value": "true|false",
-      "flags": "i"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "TRUE"
+        },
+        {
+          "type": "STRING",
+          "value": "FALSE"
+        }
+      ]
     },
     "null": {
       "type": "STRING",
