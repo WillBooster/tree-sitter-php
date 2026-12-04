@@ -86,6 +86,7 @@ module.exports = function defineGrammar(dialect) {
 
   return grammar({
     name: dialect,
+    caseInsensitiveKeywords: true,
 
     conflicts: $ => [
       [$._array_destructing, $.array_creation_expression],
@@ -1896,13 +1897,11 @@ module.exports = function defineGrammar(dialect) {
  * @param {string} word
  * @param {boolean} aliasAsWord
  *
- * @returns {RegExp|AliasRule}
+ * @returns {string|RegExp|AliasRule}
  */
 function keyword(word, aliasAsWord = true) {
-  /** @type {RegExp|AliasRule} */
-  let result = new RegExp(word, 'i');
-  if (aliasAsWord) result = alias(result, word);
-  return result;
+  const literal = /^[a-z][a-z0-9_]*$/i.test(word) ? word.toUpperCase() : new RegExp(word, 'i');
+  return aliasAsWord ? alias(literal, word) : literal;
 }
 
 /**
