@@ -66,6 +66,7 @@ const BASE_RESERVED_KEYWORDS = [
 
 const BASE_RESERVED_KEYWORD_SET = BASE_RESERVED_KEYWORDS.map(word => keyword(word, false));
 
+const BOOLEAN_KEYWORDS = ['true', 'false'].map(word => keyword(word, false));
 const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].map(word => keyword(word, false));
 const [EMPTY, EVAL, ISSET] = ['empty', 'eval', 'isset'].map(word => keyword(word, false));
 const EXPRESSION_INTRINSICS = [EMPTY, EVAL, ISSET];
@@ -86,6 +87,7 @@ module.exports = function defineGrammar(dialect) {
 
   return grammar({
     name: dialect,
+    caseInsensitiveKeywords: true,
 
     conflicts: $ => [
       [$._array_destructing, $.array_creation_expression],
@@ -407,7 +409,7 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         alias($._enum_declaration_keyword, 'enum'),
         field('name', reserved('classes', $.name)),
-        optional(seq(':', alias(choice('string', 'int'), $.primitive_type))),
+        optional(seq(':', alias(choice(keyword('string', false), keyword('int', false)), $.primitive_type))),
         optional($.class_interface_clause),
         field('body', $.enum_declaration_list),
       )),
@@ -766,7 +768,7 @@ module.exports = function defineGrammar(dialect) {
         keyword('false', false),
         keyword('iterable', false),
         keyword('mixed', false),
-        'null',
+        keyword('null', false),
         keyword('true', false),
         keyword('void', false),
       ),
@@ -1510,7 +1512,7 @@ module.exports = function defineGrammar(dialect) {
             keyword('null', false),
             keyword('parent', false),
             keyword('self', false),
-            /true|false/i,
+            ...BOOLEAN_KEYWORDS,
           ),
           $.name,
         )),
@@ -1753,7 +1755,7 @@ module.exports = function defineGrammar(dialect) {
         '`',
       ),
 
-      boolean: _ => /true|false/i,
+      boolean: _ => choice(...BOOLEAN_KEYWORDS),
 
       null: _ => keyword('null', false),
 
@@ -1896,13 +1898,11 @@ module.exports = function defineGrammar(dialect) {
  * @param {string} word
  * @param {boolean} aliasAsWord
  *
- * @returns {RegExp|AliasRule}
+ * @returns {string|RegExp|AliasRule}
  */
 function keyword(word, aliasAsWord = true) {
-  /** @type {RegExp|AliasRule} */
-  let result = new RegExp(word, 'i');
-  if (aliasAsWord) result = alias(result, word);
-  return result;
+  const literal = /^[a-z][a-z0-9_]*$/i.test(word) ? word.toUpperCase() : new RegExp(word, 'i');
+  return aliasAsWord ? alias(literal, word) : literal;
 }
 
 /**

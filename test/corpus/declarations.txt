@@ -1072,9 +1072,9 @@ Enums
 enum A {}
 enum B implements Bar, Baz {
 }
-enum C: int implements Bar {}
+enum C: InT implements Bar {}
 
-enum Suit: string
+enum Suit: STRING
 {
   case Hearts = 'H';
   case Diamonds;

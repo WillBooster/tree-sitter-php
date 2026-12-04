@@ -1,6 +1,7 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "php",
+  "case_insensitive_keywords": true,
   "word": "name",
   "rules": {
     "program": {
@@ -300,9 +301,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "static",
-            "flags": "i"
+            "type": "STRING",
+            "value": "STATIC"
           },
           "named": false,
           "value": "static"
@@ -382,9 +382,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "global",
-            "flags": "i"
+            "type": "STRING",
+            "value": "GLOBAL"
           },
           "named": false,
           "value": "global"
@@ -426,9 +425,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "namespace",
-            "flags": "i"
+            "type": "STRING",
+            "value": "NAMESPACE"
           },
           "named": false,
           "value": "namespace"
@@ -492,9 +490,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "use",
-            "flags": "i"
+            "type": "STRING",
+            "value": "USE"
           },
           "named": false,
           "value": "use"
@@ -585,9 +582,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "as",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "AS"
                   },
                   "named": false,
                   "value": "as"
@@ -615,9 +611,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "function",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FUNCTION"
           },
           "named": false,
           "value": "function"
@@ -625,9 +620,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "const",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CONST"
           },
           "named": false,
           "value": "const"
@@ -848,9 +842,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "PATTERN",
-                  "value": "namespace",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "NAMESPACE"
                 },
                 "named": false,
                 "value": "namespace"
@@ -950,9 +943,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "static",
-            "flags": "i"
+            "type": "STRING",
+            "value": "STATIC"
           },
           "named": true,
           "value": "name"
@@ -963,29 +955,24 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "bool",
-                "flags": "i"
+                "type": "STRING",
+                "value": "BOOL"
               },
               {
-                "type": "PATTERN",
-                "value": "float",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FLOAT"
               },
               {
-                "type": "PATTERN",
-                "value": "int",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INT"
               },
               {
-                "type": "PATTERN",
-                "value": "object",
-                "flags": "i"
+                "type": "STRING",
+                "value": "OBJECT"
               },
               {
-                "type": "PATTERN",
-                "value": "string",
-                "flags": "i"
+                "type": "STRING",
+                "value": "STRING"
               }
             ]
           },
@@ -1121,304 +1108,244 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "abstract",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ABSTRACT"
               },
               {
-                "type": "PATTERN",
-                "value": "and",
-                "flags": "i"
+                "type": "STRING",
+                "value": "AND"
               },
               {
-                "type": "PATTERN",
-                "value": "as",
-                "flags": "i"
+                "type": "STRING",
+                "value": "AS"
               },
               {
-                "type": "PATTERN",
-                "value": "break",
-                "flags": "i"
+                "type": "STRING",
+                "value": "BREAK"
               },
               {
-                "type": "PATTERN",
-                "value": "case",
-                "flags": "i"
+                "type": "STRING",
+                "value": "CASE"
               },
               {
-                "type": "PATTERN",
-                "value": "catch",
-                "flags": "i"
+                "type": "STRING",
+                "value": "CATCH"
               },
               {
-                "type": "PATTERN",
-                "value": "class",
-                "flags": "i"
+                "type": "STRING",
+                "value": "CLASS"
               },
               {
-                "type": "PATTERN",
-                "value": "clone",
-                "flags": "i"
+                "type": "STRING",
+                "value": "CLONE"
               },
               {
-                "type": "PATTERN",
-                "value": "const",
-                "flags": "i"
+                "type": "STRING",
+                "value": "CONST"
               },
               {
-                "type": "PATTERN",
-                "value": "continue",
-                "flags": "i"
+                "type": "STRING",
+                "value": "CONTINUE"
               },
               {
-                "type": "PATTERN",
-                "value": "declare",
-                "flags": "i"
+                "type": "STRING",
+                "value": "DECLARE"
               },
               {
-                "type": "PATTERN",
-                "value": "default",
-                "flags": "i"
+                "type": "STRING",
+                "value": "DEFAULT"
               },
               {
-                "type": "PATTERN",
-                "value": "do",
-                "flags": "i"
+                "type": "STRING",
+                "value": "DO"
               },
               {
-                "type": "PATTERN",
-                "value": "echo",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ECHO"
               },
               {
-                "type": "PATTERN",
-                "value": "else",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ELSE"
               },
               {
-                "type": "PATTERN",
-                "value": "elseif",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ELSEIF"
               },
               {
-                "type": "PATTERN",
-                "value": "enddeclare",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDDECLARE"
               },
               {
-                "type": "PATTERN",
-                "value": "endfor",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDFOR"
               },
               {
-                "type": "PATTERN",
-                "value": "endforeach",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDFOREACH"
               },
               {
-                "type": "PATTERN",
-                "value": "endif",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDIF"
               },
               {
-                "type": "PATTERN",
-                "value": "endswitch",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDSWITCH"
               },
               {
-                "type": "PATTERN",
-                "value": "endwhile",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDWHILE"
               },
               {
-                "type": "PATTERN",
-                "value": "extends",
-                "flags": "i"
+                "type": "STRING",
+                "value": "EXTENDS"
               },
               {
-                "type": "PATTERN",
-                "value": "final",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FINAL"
               },
               {
-                "type": "PATTERN",
-                "value": "finally",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FINALLY"
               },
               {
-                "type": "PATTERN",
-                "value": "fn",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FN"
               },
               {
-                "type": "PATTERN",
-                "value": "for",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FOR"
               },
               {
-                "type": "PATTERN",
-                "value": "foreach",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FOREACH"
               },
               {
-                "type": "PATTERN",
-                "value": "function",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FUNCTION"
               },
               {
-                "type": "PATTERN",
-                "value": "global",
-                "flags": "i"
+                "type": "STRING",
+                "value": "GLOBAL"
               },
               {
-                "type": "PATTERN",
-                "value": "goto",
-                "flags": "i"
+                "type": "STRING",
+                "value": "GOTO"
               },
               {
-                "type": "PATTERN",
-                "value": "if",
-                "flags": "i"
+                "type": "STRING",
+                "value": "IF"
               },
               {
-                "type": "PATTERN",
-                "value": "implements",
-                "flags": "i"
+                "type": "STRING",
+                "value": "IMPLEMENTS"
               },
               {
-                "type": "PATTERN",
-                "value": "include",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INCLUDE"
               },
               {
-                "type": "PATTERN",
-                "value": "include_once",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INCLUDE_ONCE"
               },
               {
-                "type": "PATTERN",
-                "value": "instanceof",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INSTANCEOF"
               },
               {
-                "type": "PATTERN",
-                "value": "insteadof",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INSTEADOF"
               },
               {
-                "type": "PATTERN",
-                "value": "interface",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INTERFACE"
               },
               {
-                "type": "PATTERN",
-                "value": "list",
-                "flags": "i"
+                "type": "STRING",
+                "value": "LIST"
               },
               {
-                "type": "PATTERN",
-                "value": "match",
-                "flags": "i"
+                "type": "STRING",
+                "value": "MATCH"
               },
               {
-                "type": "PATTERN",
-                "value": "new",
-                "flags": "i"
+                "type": "STRING",
+                "value": "NEW"
               },
               {
-                "type": "PATTERN",
-                "value": "or",
-                "flags": "i"
+                "type": "STRING",
+                "value": "OR"
               },
               {
-                "type": "PATTERN",
-                "value": "print",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PRINT"
               },
               {
-                "type": "PATTERN",
-                "value": "private",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PRIVATE"
               },
               {
-                "type": "PATTERN",
-                "value": "protected",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PROTECTED"
               },
               {
-                "type": "PATTERN",
-                "value": "public",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PUBLIC"
               },
               {
-                "type": "PATTERN",
-                "value": "readonly",
-                "flags": "i"
+                "type": "STRING",
+                "value": "READONLY"
               },
               {
-                "type": "PATTERN",
-                "value": "require",
-                "flags": "i"
+                "type": "STRING",
+                "value": "REQUIRE"
               },
               {
-                "type": "PATTERN",
-                "value": "require_once",
-                "flags": "i"
+                "type": "STRING",
+                "value": "REQUIRE_ONCE"
               },
               {
-                "type": "PATTERN",
-                "value": "return",
-                "flags": "i"
+                "type": "STRING",
+                "value": "RETURN"
               },
               {
-                "type": "PATTERN",
-                "value": "switch",
-                "flags": "i"
+                "type": "STRING",
+                "value": "SWITCH"
               },
               {
-                "type": "PATTERN",
-                "value": "throw",
-                "flags": "i"
+                "type": "STRING",
+                "value": "THROW"
               },
               {
-                "type": "PATTERN",
-                "value": "trait",
-                "flags": "i"
+                "type": "STRING",
+                "value": "TRAIT"
               },
               {
-                "type": "PATTERN",
-                "value": "try",
-                "flags": "i"
+                "type": "STRING",
+                "value": "TRY"
               },
               {
-                "type": "PATTERN",
-                "value": "unset",
-                "flags": "i"
+                "type": "STRING",
+                "value": "UNSET"
               },
               {
-                "type": "PATTERN",
-                "value": "use",
-                "flags": "i"
+                "type": "STRING",
+                "value": "USE"
               },
               {
-                "type": "PATTERN",
-                "value": "var",
-                "flags": "i"
+                "type": "STRING",
+                "value": "VAR"
               },
               {
-                "type": "PATTERN",
-                "value": "while",
-                "flags": "i"
+                "type": "STRING",
+                "value": "WHILE"
               },
               {
-                "type": "PATTERN",
-                "value": "xor",
-                "flags": "i"
+                "type": "STRING",
+                "value": "XOR"
               },
               {
-                "type": "PATTERN",
-                "value": "yield",
-                "flags": "i"
+                "type": "STRING",
+                "value": "YIELD"
               }
             ]
           },
@@ -1591,9 +1518,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "trait",
-            "flags": "i"
+            "type": "STRING",
+            "value": "TRAIT"
           },
           "named": false,
           "value": "trait"
@@ -1642,9 +1568,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "interface",
-            "flags": "i"
+            "type": "STRING",
+            "value": "INTERFACE"
           },
           "named": false,
           "value": "interface"
@@ -1689,9 +1614,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "extends",
-            "flags": "i"
+            "type": "STRING",
+            "value": "EXTENDS"
           },
           "named": false,
           "value": "extends"
@@ -1783,11 +1707,11 @@
                       "members": [
                         {
                           "type": "STRING",
-                          "value": "string"
+                          "value": "STRING"
                         },
                         {
                           "type": "STRING",
-                          "value": "int"
+                          "value": "INT"
                         }
                       ]
                     },
@@ -1892,9 +1816,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "case",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CASE"
           },
           "named": false,
           "value": "case"
@@ -1970,9 +1893,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "class",
-              "flags": "i"
+              "type": "STRING",
+              "value": "CLASS"
             },
             "named": false,
             "value": "class"
@@ -2047,9 +1969,8 @@
     "final_modifier": {
       "type": "ALIAS",
       "content": {
-        "type": "PATTERN",
-        "value": "final",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINAL"
       },
       "named": false,
       "value": "final"
@@ -2057,9 +1978,8 @@
     "abstract_modifier": {
       "type": "ALIAS",
       "content": {
-        "type": "PATTERN",
-        "value": "abstract",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ABSTRACT"
       },
       "named": false,
       "value": "abstract"
@@ -2067,9 +1987,8 @@
     "readonly_modifier": {
       "type": "ALIAS",
       "content": {
-        "type": "PATTERN",
-        "value": "readonly",
-        "flags": "i"
+        "type": "STRING",
+        "value": "READONLY"
       },
       "named": false,
       "value": "readonly"
@@ -2080,9 +1999,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "implements",
-            "flags": "i"
+            "type": "STRING",
+            "value": "IMPLEMENTS"
           },
           "named": false,
           "value": "implements"
@@ -2169,9 +2087,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "const",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CONST"
           },
           "named": false,
           "value": "const"
@@ -2274,9 +2191,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "const",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CONST"
           },
           "named": false,
           "value": "const"
@@ -2660,9 +2576,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "function",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FUNCTION"
           },
           "named": false,
           "value": "function"
@@ -2732,16 +2647,14 @@
       ]
     },
     "var_modifier": {
-      "type": "PATTERN",
-      "value": "var",
-      "flags": "i"
+      "type": "STRING",
+      "value": "VAR"
     },
     "static_modifier": {
       "type": "ALIAS",
       "content": {
-        "type": "PATTERN",
-        "value": "static",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STATIC"
       },
       "named": false,
       "value": "static"
@@ -2752,9 +2665,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "use",
-            "flags": "i"
+            "type": "STRING",
+            "value": "USE"
           },
           "named": false,
           "value": "use"
@@ -2850,9 +2762,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "insteadof",
-              "flags": "i"
+              "type": "STRING",
+              "value": "INSTEADOF"
             },
             "named": false,
             "value": "insteadof"
@@ -2883,9 +2794,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "as",
-            "flags": "i"
+            "type": "STRING",
+            "value": "AS"
           },
           "named": false,
           "value": "as"
@@ -2924,19 +2834,16 @@
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "PATTERN",
-                              "value": "private",
-                              "flags": "i"
+                              "type": "STRING",
+                              "value": "PRIVATE"
                             },
                             {
-                              "type": "PATTERN",
-                              "value": "protected",
-                              "flags": "i"
+                              "type": "STRING",
+                              "value": "PROTECTED"
                             },
                             {
-                              "type": "PATTERN",
-                              "value": "public",
-                              "flags": "i"
+                              "type": "STRING",
+                              "value": "PUBLIC"
                             }
                           ]
                         },
@@ -2977,9 +2884,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "public",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PUBLIC"
               },
               "named": false,
               "value": "public"
@@ -2987,9 +2893,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "protected",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PROTECTED"
               },
               "named": false,
               "value": "protected"
@@ -2997,9 +2902,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "private",
-                "flags": "i"
+                "type": "STRING",
+                "value": "PRIVATE"
               },
               "named": false,
               "value": "private"
@@ -3037,29 +2941,24 @@
                         "type": "CHOICE",
                         "members": [
                           {
-                            "type": "PATTERN",
-                            "value": "bool",
-                            "flags": "i"
+                            "type": "STRING",
+                            "value": "BOOL"
                           },
                           {
-                            "type": "PATTERN",
-                            "value": "float",
-                            "flags": "i"
+                            "type": "STRING",
+                            "value": "FLOAT"
                           },
                           {
-                            "type": "PATTERN",
-                            "value": "int",
-                            "flags": "i"
+                            "type": "STRING",
+                            "value": "INT"
                           },
                           {
-                            "type": "PATTERN",
-                            "value": "object",
-                            "flags": "i"
+                            "type": "STRING",
+                            "value": "OBJECT"
                           },
                           {
-                            "type": "PATTERN",
-                            "value": "string",
-                            "flags": "i"
+                            "type": "STRING",
+                            "value": "STRING"
                           }
                         ]
                       },
@@ -3106,9 +3005,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "function",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FUNCTION"
           },
           "named": false,
           "value": "function"
@@ -3138,9 +3036,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "PATTERN",
-                  "value": "readonly",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "READONLY"
                 },
                 "named": true,
                 "value": "name"
@@ -3201,9 +3098,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "use",
-            "flags": "i"
+            "type": "STRING",
+            "value": "USE"
           },
           "named": false,
           "value": "use"
@@ -3311,9 +3207,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "function",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FUNCTION"
           },
           "named": false,
           "value": "function"
@@ -3406,9 +3301,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "fn",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FN"
           },
           "named": false,
           "value": "fn"
@@ -3904,9 +3798,8 @@
       "type": "PREC",
       "value": -1,
       "content": {
-        "type": "PATTERN",
-        "value": "static",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STATIC"
       }
     },
     "_class_const_type": {
@@ -4214,9 +4107,8 @@
       ]
     },
     "bottom_type": {
-      "type": "PATTERN",
-      "value": "never",
-      "flags": "i"
+      "type": "STRING",
+      "value": "NEVER"
     },
     "union_type": {
       "type": "SEQ",
@@ -4348,68 +4240,56 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "bool",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "float",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "int",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "object",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "string",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "array",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "callable",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "false",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "iterable",
-          "flags": "i"
-        },
-        {
-          "type": "PATTERN",
-          "value": "mixed",
-          "flags": "i"
+          "type": "STRING",
+          "value": "BOOL"
         },
         {
           "type": "STRING",
-          "value": "null"
+          "value": "FLOAT"
         },
         {
-          "type": "PATTERN",
-          "value": "true",
-          "flags": "i"
+          "type": "STRING",
+          "value": "INT"
         },
         {
-          "type": "PATTERN",
-          "value": "void",
-          "flags": "i"
+          "type": "STRING",
+          "value": "OBJECT"
+        },
+        {
+          "type": "STRING",
+          "value": "STRING"
+        },
+        {
+          "type": "STRING",
+          "value": "ARRAY"
+        },
+        {
+          "type": "STRING",
+          "value": "CALLABLE"
+        },
+        {
+          "type": "STRING",
+          "value": "FALSE"
+        },
+        {
+          "type": "STRING",
+          "value": "ITERABLE"
+        },
+        {
+          "type": "STRING",
+          "value": "MIXED"
+        },
+        {
+          "type": "STRING",
+          "value": "NULL"
+        },
+        {
+          "type": "STRING",
+          "value": "TRUE"
+        },
+        {
+          "type": "STRING",
+          "value": "VOID"
         }
       ]
     },
@@ -4455,19 +4335,16 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "iterable",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ITERABLE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "mixed",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "MIXED"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "void",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "VOID"
                   }
                 ]
               },
@@ -4524,309 +4401,248 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "abstract",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ABSTRACT"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "and",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "AND"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "as",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "AS"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "break",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "BREAK"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "case",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "CASE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "catch",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "CATCH"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "class",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "CLASS"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "clone",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "CLONE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "const",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "CONST"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "continue",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "CONTINUE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "declare",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "DECLARE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "default",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "DEFAULT"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "do",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "DO"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "echo",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ECHO"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "else",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ELSE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "elseif",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ELSEIF"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "enddeclare",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDDECLARE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "endfor",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDFOR"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "endforeach",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDFOREACH"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "endif",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDIF"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "endswitch",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDSWITCH"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "endwhile",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDWHILE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "extends",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "EXTENDS"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "final",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "FINAL"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "finally",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "FINALLY"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "fn",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "FN"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "for",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "FOR"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "foreach",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "FOREACH"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "function",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "FUNCTION"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "global",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "GLOBAL"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "goto",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "GOTO"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "if",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "IF"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "implements",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "IMPLEMENTS"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "include",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "INCLUDE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "include_once",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "INCLUDE_ONCE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "instanceof",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "INSTANCEOF"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "insteadof",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "INSTEADOF"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "interface",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "INTERFACE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "list",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "LIST"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "match",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "MATCH"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "namespace",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "NAMESPACE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "new",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "NEW"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "or",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "OR"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "print",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "PRINT"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "private",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "PRIVATE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "protected",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "PROTECTED"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "public",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "PUBLIC"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "readonly",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "READONLY"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "require",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "REQUIRE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "require_once",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "REQUIRE_ONCE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "return",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "RETURN"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "switch",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "SWITCH"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "throw",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "THROW"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "trait",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "TRAIT"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "try",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "TRY"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "unset",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "UNSET"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "use",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "USE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "var",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "VAR"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "while",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "WHILE"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "xor",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "XOR"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "yield",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "YIELD"
                   }
                 ]
               },
@@ -4854,9 +4670,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "echo",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ECHO"
               },
               "named": false,
               "value": "echo"
@@ -4883,9 +4698,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "exit",
-            "flags": "i"
+            "type": "STRING",
+            "value": "EXIT"
           },
           "named": false,
           "value": "exit"
@@ -4893,9 +4707,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "die",
-            "flags": "i"
+            "type": "STRING",
+            "value": "DIE"
           },
           "named": false,
           "value": "die"
@@ -4908,9 +4721,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "unset",
-            "flags": "i"
+            "type": "STRING",
+            "value": "UNSET"
           },
           "named": false,
           "value": "unset"
@@ -4972,9 +4784,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "declare",
-            "flags": "i"
+            "type": "STRING",
+            "value": "DECLARE"
           },
           "named": false,
           "value": "declare"
@@ -5040,9 +4851,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "enddeclare",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDDECLARE"
                   },
                   "named": false,
                   "value": "enddeclare"
@@ -5138,9 +4948,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "try",
-            "flags": "i"
+            "type": "STRING",
+            "value": "TRY"
           },
           "named": false,
           "value": "try"
@@ -5177,9 +4986,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "catch",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CATCH"
           },
           "named": false,
           "value": "catch"
@@ -5285,29 +5093,24 @@
         "type": "CHOICE",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "bool",
-            "flags": "i"
+            "type": "STRING",
+            "value": "BOOL"
           },
           {
-            "type": "PATTERN",
-            "value": "float",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FLOAT"
           },
           {
-            "type": "PATTERN",
-            "value": "int",
-            "flags": "i"
+            "type": "STRING",
+            "value": "INT"
           },
           {
-            "type": "PATTERN",
-            "value": "object",
-            "flags": "i"
+            "type": "STRING",
+            "value": "OBJECT"
           },
           {
-            "type": "PATTERN",
-            "value": "string",
-            "flags": "i"
+            "type": "STRING",
+            "value": "STRING"
           }
         ]
       },
@@ -5320,9 +5123,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "finally",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FINALLY"
           },
           "named": false,
           "value": "finally"
@@ -5343,9 +5145,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "goto",
-            "flags": "i"
+            "type": "STRING",
+            "value": "GOTO"
           },
           "named": false,
           "value": "goto"
@@ -5366,9 +5167,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "continue",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CONTINUE"
           },
           "named": false,
           "value": "continue"
@@ -5397,9 +5197,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "break",
-            "flags": "i"
+            "type": "STRING",
+            "value": "BREAK"
           },
           "named": false,
           "value": "break"
@@ -5452,9 +5251,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "return",
-            "flags": "i"
+            "type": "STRING",
+            "value": "RETURN"
           },
           "named": false,
           "value": "return"
@@ -5483,9 +5281,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "throw",
-            "flags": "i"
+            "type": "STRING",
+            "value": "THROW"
           },
           "named": false,
           "value": "throw"
@@ -5502,9 +5299,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "while",
-            "flags": "i"
+            "type": "STRING",
+            "value": "WHILE"
           },
           "named": false,
           "value": "while"
@@ -5542,9 +5338,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "endwhile",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDWHILE"
                   },
                   "named": false,
                   "value": "endwhile"
@@ -5565,9 +5360,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "do",
-            "flags": "i"
+            "type": "STRING",
+            "value": "DO"
           },
           "named": false,
           "value": "do"
@@ -5583,9 +5377,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "while",
-            "flags": "i"
+            "type": "STRING",
+            "value": "WHILE"
           },
           "named": false,
           "value": "while"
@@ -5610,9 +5403,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "for",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FOR"
           },
           "named": false,
           "value": "for"
@@ -5717,9 +5509,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "endfor",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDFOR"
                   },
                   "named": false,
                   "value": "endfor"
@@ -5874,9 +5665,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "foreach",
-            "flags": "i"
+            "type": "STRING",
+            "value": "FOREACH"
           },
           "named": false,
           "value": "foreach"
@@ -5892,9 +5682,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "as",
-            "flags": "i"
+            "type": "STRING",
+            "value": "AS"
           },
           "named": false,
           "value": "as"
@@ -5950,9 +5739,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "endforeach",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDFOREACH"
                   },
                   "named": false,
                   "value": "endforeach"
@@ -6007,9 +5795,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "if",
-            "flags": "i"
+            "type": "STRING",
+            "value": "IF"
           },
           "named": false,
           "value": "if"
@@ -6116,9 +5903,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "endif",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "ENDIF"
                   },
                   "named": false,
                   "value": "endif"
@@ -6155,9 +5941,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "elseif",
-            "flags": "i"
+            "type": "STRING",
+            "value": "ELSEIF"
           },
           "named": false,
           "value": "elseif"
@@ -6186,9 +5971,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "else",
-            "flags": "i"
+            "type": "STRING",
+            "value": "ELSE"
           },
           "named": false,
           "value": "else"
@@ -6209,9 +5993,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "elseif",
-            "flags": "i"
+            "type": "STRING",
+            "value": "ELSEIF"
           },
           "named": false,
           "value": "elseif"
@@ -6240,9 +6023,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "else",
-            "flags": "i"
+            "type": "STRING",
+            "value": "ELSE"
           },
           "named": false,
           "value": "else"
@@ -6263,9 +6045,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "match",
-            "flags": "i"
+            "type": "STRING",
+            "value": "MATCH"
           },
           "named": false,
           "value": "match"
@@ -6446,9 +6227,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "default",
-            "flags": "i"
+            "type": "STRING",
+            "value": "DEFAULT"
           },
           "named": false,
           "value": "default"
@@ -6485,9 +6265,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "switch",
-            "flags": "i"
+            "type": "STRING",
+            "value": "SWITCH"
           },
           "named": false,
           "value": "switch"
@@ -6592,9 +6371,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "endswitch",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ENDSWITCH"
               },
               "named": false,
               "value": "endswitch"
@@ -6613,9 +6391,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "case",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CASE"
           },
           "named": false,
           "value": "case"
@@ -6656,9 +6433,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "default",
-            "flags": "i"
+            "type": "STRING",
+            "value": "DEFAULT"
           },
           "named": false,
           "value": "default"
@@ -6949,9 +6725,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "clone",
-            "flags": "i"
+            "type": "STRING",
+            "value": "CLONE"
           },
           "named": false,
           "value": "clone"
@@ -7040,29 +6815,24 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "bool",
-                "flags": "i"
+                "type": "STRING",
+                "value": "BOOL"
               },
               {
-                "type": "PATTERN",
-                "value": "float",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FLOAT"
               },
               {
-                "type": "PATTERN",
-                "value": "int",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INT"
               },
               {
-                "type": "PATTERN",
-                "value": "object",
-                "flags": "i"
+                "type": "STRING",
+                "value": "OBJECT"
               },
               {
-                "type": "PATTERN",
-                "value": "string",
-                "flags": "i"
+                "type": "STRING",
+                "value": "STRING"
               }
             ]
           },
@@ -7212,9 +6982,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "print",
-              "flags": "i"
+              "type": "STRING",
+              "value": "PRINT"
             },
             "named": false,
             "value": "print"
@@ -7248,9 +7017,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "new",
-              "flags": "i"
+              "type": "STRING",
+              "value": "NEW"
             },
             "named": false,
             "value": "new"
@@ -7271,9 +7039,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "new",
-              "flags": "i"
+              "type": "STRING",
+              "value": "NEW"
             },
             "named": false,
             "value": "new"
@@ -7352,9 +7119,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "class",
-              "flags": "i"
+              "type": "STRING",
+              "value": "CLASS"
             },
             "named": false,
             "value": "class"
@@ -8009,9 +7775,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "list",
-            "flags": "i"
+            "type": "STRING",
+            "value": "LIST"
           },
           "named": false,
           "value": "list"
@@ -8304,14 +8069,12 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "exit",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "EXIT"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "die",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "DIE"
                   }
                 ]
               },
@@ -8345,14 +8108,12 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "empty",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "EMPTY"
                   },
                   {
-                    "type": "PATTERN",
-                    "value": "eval",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "EVAL"
                   }
                 ]
               },
@@ -8388,9 +8149,8 @@
             "content": {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "isset",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ISSET"
               },
               "named": true,
               "value": "name"
@@ -8539,29 +8299,24 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "PATTERN",
-                        "value": "bool",
-                        "flags": "i"
+                        "type": "STRING",
+                        "value": "BOOL"
                       },
                       {
-                        "type": "PATTERN",
-                        "value": "float",
-                        "flags": "i"
+                        "type": "STRING",
+                        "value": "FLOAT"
                       },
                       {
-                        "type": "PATTERN",
-                        "value": "int",
-                        "flags": "i"
+                        "type": "STRING",
+                        "value": "INT"
                       },
                       {
-                        "type": "PATTERN",
-                        "value": "object",
-                        "flags": "i"
+                        "type": "STRING",
+                        "value": "OBJECT"
                       },
                       {
-                        "type": "PATTERN",
-                        "value": "string",
-                        "flags": "i"
+                        "type": "STRING",
+                        "value": "STRING"
                       }
                     ]
                   },
@@ -8688,9 +8443,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "self",
-              "flags": "i"
+              "type": "STRING",
+              "value": "SELF"
             },
             "named": false,
             "value": "self"
@@ -8698,9 +8452,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "parent",
-              "flags": "i"
+              "type": "STRING",
+              "value": "PARENT"
             },
             "named": false,
             "value": "parent"
@@ -8708,9 +8461,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "static",
-              "flags": "i"
+              "type": "STRING",
+              "value": "STATIC"
             },
             "named": false,
             "value": "static"
@@ -8908,359 +8660,292 @@
                   "name": "_unreserved_identifier"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "abstract",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ABSTRACT"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "and",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "AND"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "array",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ARRAY"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "as",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "AS"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "break",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "BREAK"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "callable",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CALLABLE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "case",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CASE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "catch",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CATCH"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "class",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CLASS"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "clone",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CLONE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "const",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CONST"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "continue",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "CONTINUE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "declare",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "DECLARE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "default",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "DEFAULT"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "do",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "DO"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "echo",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ECHO"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "else",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ELSE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "elseif",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ELSEIF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "enddeclare",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ENDDECLARE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "endfor",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ENDFOR"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "endforeach",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ENDFOREACH"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "endif",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ENDIF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "endswitch",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ENDSWITCH"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "endwhile",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ENDWHILE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "extends",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "EXTENDS"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "final",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "FINAL"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "finally",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "FINALLY"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "fn",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "FN"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "for",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "FOR"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "foreach",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "FOREACH"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "function",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "FUNCTION"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "global",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "GLOBAL"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "goto",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "GOTO"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "if",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "IF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "implements",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "IMPLEMENTS"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "include",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "INCLUDE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "include_once",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "INCLUDE_ONCE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "instanceof",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "INSTANCEOF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "insteadof",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "INSTEADOF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "interface",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "INTERFACE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "list",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "LIST"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "match",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "MATCH"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "namespace",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "NAMESPACE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "new",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "NEW"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "or",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "OR"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "print",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "PRINT"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "private",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "PRIVATE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "protected",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "PROTECTED"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "public",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "PUBLIC"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "readonly",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "READONLY"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "require",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "REQUIRE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "require_once",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "REQUIRE_ONCE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "return",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "RETURN"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "static",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "STATIC"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "switch",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "SWITCH"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "throw",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "THROW"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "trait",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "TRAIT"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "try",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "TRY"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "unset",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "UNSET"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "use",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "USE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "var",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "VAR"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "while",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "WHILE"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "xor",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "XOR"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "yield",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "YIELD"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "empty",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "EMPTY"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "eval",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "EVAL"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "isset",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "ISSET"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "null",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "NULL"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "parent",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "PARENT"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "self",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "SELF"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "true|false",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "TRUE"
+                },
+                {
+                  "type": "STRING",
+                  "value": "FALSE"
                 }
               ]
             },
@@ -9528,9 +9213,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "array",
-                "flags": "i"
+                "type": "STRING",
+                "value": "ARRAY"
               },
               "named": false,
               "value": "array"
@@ -10613,14 +10297,21 @@
       ]
     },
     "boolean": {
-      "type": "PATTERN",
-      "value": "true|false",
-      "flags": "i"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "TRUE"
+        },
+        {
+          "type": "STRING",
+          "value": "FALSE"
+        }
+      ]
     },
     "null": {
-      "type": "PATTERN",
-      "value": "null",
-      "flags": "i"
+      "type": "STRING",
+      "value": "NULL"
     },
     "_string": {
       "type": "CHOICE",
@@ -10825,9 +10516,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "PATTERN",
-                  "value": "yield",
-                  "flags": "i"
+                  "type": "STRING",
+                  "value": "YIELD"
                 },
                 "named": false,
                 "value": "yield"
@@ -10943,9 +10633,8 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "instanceof",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "INSTANCEOF"
                   },
                   "named": false,
                   "value": "instanceof"
@@ -11048,9 +10737,8 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "and",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "AND"
                   },
                   "named": false,
                   "value": "and"
@@ -11087,9 +10775,8 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "or",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "OR"
                   },
                   "named": false,
                   "value": "or"
@@ -11126,9 +10813,8 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "PATTERN",
-                    "value": "xor",
-                    "flags": "i"
+                    "type": "STRING",
+                    "value": "XOR"
                   },
                   "named": false,
                   "value": "xor"
@@ -11955,9 +11641,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "include",
-            "flags": "i"
+            "type": "STRING",
+            "value": "INCLUDE"
           },
           "named": false,
           "value": "include"
@@ -11974,9 +11659,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "include_once",
-            "flags": "i"
+            "type": "STRING",
+            "value": "INCLUDE_ONCE"
           },
           "named": false,
           "value": "include_once"
@@ -11993,9 +11677,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "require",
-            "flags": "i"
+            "type": "STRING",
+            "value": "REQUIRE"
           },
           "named": false,
           "value": "require"
@@ -12012,9 +11695,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "PATTERN",
-            "value": "require_once",
-            "flags": "i"
+            "type": "STRING",
+            "value": "REQUIRE_ONCE"
           },
           "named": false,
           "value": "require_once"
@@ -12042,44 +11724,36 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "bool",
-                "flags": "i"
+                "type": "STRING",
+                "value": "BOOL"
               },
               {
-                "type": "PATTERN",
-                "value": "float",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FLOAT"
               },
               {
-                "type": "PATTERN",
-                "value": "int",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INT"
               },
               {
-                "type": "PATTERN",
-                "value": "object",
-                "flags": "i"
+                "type": "STRING",
+                "value": "OBJECT"
               },
               {
-                "type": "PATTERN",
-                "value": "string",
-                "flags": "i"
+                "type": "STRING",
+                "value": "STRING"
               },
               {
-                "type": "PATTERN",
-                "value": "unset",
-                "flags": "i"
+                "type": "STRING",
+                "value": "UNSET"
               },
               {
-                "type": "PATTERN",
-                "value": "exit",
-                "flags": "i"
+                "type": "STRING",
+                "value": "EXIT"
               },
               {
-                "type": "PATTERN",
-                "value": "die",
-                "flags": "i"
+                "type": "STRING",
+                "value": "DIE"
               }
             ]
           },
@@ -12101,29 +11775,24 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "bool",
-                "flags": "i"
+                "type": "STRING",
+                "value": "BOOL"
               },
               {
-                "type": "PATTERN",
-                "value": "float",
-                "flags": "i"
+                "type": "STRING",
+                "value": "FLOAT"
               },
               {
-                "type": "PATTERN",
-                "value": "int",
-                "flags": "i"
+                "type": "STRING",
+                "value": "INT"
               },
               {
-                "type": "PATTERN",
-                "value": "object",
-                "flags": "i"
+                "type": "STRING",
+                "value": "OBJECT"
               },
               {
-                "type": "PATTERN",
-                "value": "string",
-                "flags": "i"
+                "type": "STRING",
+                "value": "STRING"
               }
             ]
           },
@@ -12433,319 +12102,256 @@
   "reserved": {
     "global": [
       {
-        "type": "PATTERN",
-        "value": "abstract",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ABSTRACT"
       },
       {
-        "type": "PATTERN",
-        "value": "and",
-        "flags": "i"
+        "type": "STRING",
+        "value": "AND"
       },
       {
-        "type": "PATTERN",
-        "value": "array",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ARRAY"
       },
       {
-        "type": "PATTERN",
-        "value": "as",
-        "flags": "i"
+        "type": "STRING",
+        "value": "AS"
       },
       {
-        "type": "PATTERN",
-        "value": "break",
-        "flags": "i"
+        "type": "STRING",
+        "value": "BREAK"
       },
       {
-        "type": "PATTERN",
-        "value": "callable",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CALLABLE"
       },
       {
-        "type": "PATTERN",
-        "value": "case",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CASE"
       },
       {
-        "type": "PATTERN",
-        "value": "catch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CATCH"
       },
       {
-        "type": "PATTERN",
-        "value": "class",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CLASS"
       },
       {
-        "type": "PATTERN",
-        "value": "clone",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CLONE"
       },
       {
-        "type": "PATTERN",
-        "value": "const",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CONST"
       },
       {
-        "type": "PATTERN",
-        "value": "continue",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CONTINUE"
       },
       {
-        "type": "PATTERN",
-        "value": "declare",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DECLARE"
       },
       {
-        "type": "PATTERN",
-        "value": "default",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DEFAULT"
       },
       {
-        "type": "PATTERN",
-        "value": "do",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DO"
       },
       {
-        "type": "PATTERN",
-        "value": "echo",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ECHO"
       },
       {
-        "type": "PATTERN",
-        "value": "else",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ELSE"
       },
       {
-        "type": "PATTERN",
-        "value": "elseif",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ELSEIF"
       },
       {
-        "type": "PATTERN",
-        "value": "enddeclare",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDDECLARE"
       },
       {
-        "type": "PATTERN",
-        "value": "endfor",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDFOR"
       },
       {
-        "type": "PATTERN",
-        "value": "endforeach",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDFOREACH"
       },
       {
-        "type": "PATTERN",
-        "value": "endif",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDIF"
       },
       {
-        "type": "PATTERN",
-        "value": "endswitch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDSWITCH"
       },
       {
-        "type": "PATTERN",
-        "value": "endwhile",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDWHILE"
       },
       {
-        "type": "PATTERN",
-        "value": "extends",
-        "flags": "i"
+        "type": "STRING",
+        "value": "EXTENDS"
       },
       {
-        "type": "PATTERN",
-        "value": "final",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINAL"
       },
       {
-        "type": "PATTERN",
-        "value": "finally",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINALLY"
       },
       {
-        "type": "PATTERN",
-        "value": "fn",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FN"
       },
       {
-        "type": "PATTERN",
-        "value": "for",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FOR"
       },
       {
-        "type": "PATTERN",
-        "value": "foreach",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FOREACH"
       },
       {
-        "type": "PATTERN",
-        "value": "function",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FUNCTION"
       },
       {
-        "type": "PATTERN",
-        "value": "global",
-        "flags": "i"
+        "type": "STRING",
+        "value": "GLOBAL"
       },
       {
-        "type": "PATTERN",
-        "value": "goto",
-        "flags": "i"
+        "type": "STRING",
+        "value": "GOTO"
       },
       {
-        "type": "PATTERN",
-        "value": "if",
-        "flags": "i"
+        "type": "STRING",
+        "value": "IF"
       },
       {
-        "type": "PATTERN",
-        "value": "implements",
-        "flags": "i"
+        "type": "STRING",
+        "value": "IMPLEMENTS"
       },
       {
-        "type": "PATTERN",
-        "value": "include",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INCLUDE"
       },
       {
-        "type": "PATTERN",
-        "value": "include_once",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INCLUDE_ONCE"
       },
       {
-        "type": "PATTERN",
-        "value": "instanceof",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INSTANCEOF"
       },
       {
-        "type": "PATTERN",
-        "value": "insteadof",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INSTEADOF"
       },
       {
-        "type": "PATTERN",
-        "value": "interface",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INTERFACE"
       },
       {
-        "type": "PATTERN",
-        "value": "list",
-        "flags": "i"
+        "type": "STRING",
+        "value": "LIST"
       },
       {
-        "type": "PATTERN",
-        "value": "match",
-        "flags": "i"
+        "type": "STRING",
+        "value": "MATCH"
       },
       {
-        "type": "PATTERN",
-        "value": "namespace",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NAMESPACE"
       },
       {
-        "type": "PATTERN",
-        "value": "new",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NEW"
       },
       {
-        "type": "PATTERN",
-        "value": "or",
-        "flags": "i"
+        "type": "STRING",
+        "value": "OR"
       },
       {
-        "type": "PATTERN",
-        "value": "print",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRINT"
       },
       {
-        "type": "PATTERN",
-        "value": "private",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRIVATE"
       },
       {
-        "type": "PATTERN",
-        "value": "protected",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PROTECTED"
       },
       {
-        "type": "PATTERN",
-        "value": "public",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PUBLIC"
       },
       {
-        "type": "PATTERN",
-        "value": "readonly",
-        "flags": "i"
+        "type": "STRING",
+        "value": "READONLY"
       },
       {
-        "type": "PATTERN",
-        "value": "require",
-        "flags": "i"
+        "type": "STRING",
+        "value": "REQUIRE"
       },
       {
-        "type": "PATTERN",
-        "value": "require_once",
-        "flags": "i"
+        "type": "STRING",
+        "value": "REQUIRE_ONCE"
       },
       {
-        "type": "PATTERN",
-        "value": "return",
-        "flags": "i"
+        "type": "STRING",
+        "value": "RETURN"
       },
       {
-        "type": "PATTERN",
-        "value": "static",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STATIC"
       },
       {
-        "type": "PATTERN",
-        "value": "switch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "SWITCH"
       },
       {
-        "type": "PATTERN",
-        "value": "throw",
-        "flags": "i"
+        "type": "STRING",
+        "value": "THROW"
       },
       {
-        "type": "PATTERN",
-        "value": "trait",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRAIT"
       },
       {
-        "type": "PATTERN",
-        "value": "try",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRY"
       },
       {
-        "type": "PATTERN",
-        "value": "unset",
-        "flags": "i"
+        "type": "STRING",
+        "value": "UNSET"
       },
       {
-        "type": "PATTERN",
-        "value": "use",
-        "flags": "i"
+        "type": "STRING",
+        "value": "USE"
       },
       {
-        "type": "PATTERN",
-        "value": "var",
-        "flags": "i"
+        "type": "STRING",
+        "value": "VAR"
       },
       {
-        "type": "PATTERN",
-        "value": "while",
-        "flags": "i"
+        "type": "STRING",
+        "value": "WHILE"
       },
       {
-        "type": "PATTERN",
-        "value": "xor",
-        "flags": "i"
+        "type": "STRING",
+        "value": "XOR"
       },
       {
         "type": "PATTERN",
@@ -12753,326 +12359,262 @@
         "flags": "i"
       },
       {
-        "type": "PATTERN",
-        "value": "yield",
-        "flags": "i"
+        "type": "STRING",
+        "value": "YIELD"
       }
     ],
     "classes": [
       {
-        "type": "PATTERN",
-        "value": "abstract",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ABSTRACT"
       },
       {
-        "type": "PATTERN",
-        "value": "and",
-        "flags": "i"
+        "type": "STRING",
+        "value": "AND"
       },
       {
-        "type": "PATTERN",
-        "value": "array",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ARRAY"
       },
       {
-        "type": "PATTERN",
-        "value": "as",
-        "flags": "i"
+        "type": "STRING",
+        "value": "AS"
       },
       {
-        "type": "PATTERN",
-        "value": "break",
-        "flags": "i"
+        "type": "STRING",
+        "value": "BREAK"
       },
       {
-        "type": "PATTERN",
-        "value": "callable",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CALLABLE"
       },
       {
-        "type": "PATTERN",
-        "value": "case",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CASE"
       },
       {
-        "type": "PATTERN",
-        "value": "catch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CATCH"
       },
       {
-        "type": "PATTERN",
-        "value": "class",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CLASS"
       },
       {
-        "type": "PATTERN",
-        "value": "clone",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CLONE"
       },
       {
-        "type": "PATTERN",
-        "value": "const",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CONST"
       },
       {
-        "type": "PATTERN",
-        "value": "continue",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CONTINUE"
       },
       {
-        "type": "PATTERN",
-        "value": "declare",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DECLARE"
       },
       {
-        "type": "PATTERN",
-        "value": "default",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DEFAULT"
       },
       {
-        "type": "PATTERN",
-        "value": "do",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DO"
       },
       {
-        "type": "PATTERN",
-        "value": "echo",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ECHO"
       },
       {
-        "type": "PATTERN",
-        "value": "else",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ELSE"
       },
       {
-        "type": "PATTERN",
-        "value": "elseif",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ELSEIF"
       },
       {
-        "type": "PATTERN",
-        "value": "enddeclare",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDDECLARE"
       },
       {
-        "type": "PATTERN",
-        "value": "endfor",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDFOR"
       },
       {
-        "type": "PATTERN",
-        "value": "endforeach",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDFOREACH"
       },
       {
-        "type": "PATTERN",
-        "value": "endif",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDIF"
       },
       {
-        "type": "PATTERN",
-        "value": "endswitch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDSWITCH"
       },
       {
-        "type": "PATTERN",
-        "value": "endwhile",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDWHILE"
       },
       {
-        "type": "PATTERN",
-        "value": "extends",
-        "flags": "i"
+        "type": "STRING",
+        "value": "EXTENDS"
       },
       {
-        "type": "PATTERN",
-        "value": "final",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINAL"
       },
       {
-        "type": "PATTERN",
-        "value": "finally",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINALLY"
       },
       {
-        "type": "PATTERN",
-        "value": "fn",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FN"
       },
       {
-        "type": "PATTERN",
-        "value": "for",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FOR"
       },
       {
-        "type": "PATTERN",
-        "value": "foreach",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FOREACH"
       },
       {
-        "type": "PATTERN",
-        "value": "function",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FUNCTION"
       },
       {
-        "type": "PATTERN",
-        "value": "global",
-        "flags": "i"
+        "type": "STRING",
+        "value": "GLOBAL"
       },
       {
-        "type": "PATTERN",
-        "value": "goto",
-        "flags": "i"
+        "type": "STRING",
+        "value": "GOTO"
       },
       {
-        "type": "PATTERN",
-        "value": "if",
-        "flags": "i"
+        "type": "STRING",
+        "value": "IF"
       },
       {
-        "type": "PATTERN",
-        "value": "implements",
-        "flags": "i"
+        "type": "STRING",
+        "value": "IMPLEMENTS"
       },
       {
-        "type": "PATTERN",
-        "value": "include",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INCLUDE"
       },
       {
-        "type": "PATTERN",
-        "value": "include_once",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INCLUDE_ONCE"
       },
       {
-        "type": "PATTERN",
-        "value": "instanceof",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INSTANCEOF"
       },
       {
-        "type": "PATTERN",
-        "value": "insteadof",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INSTEADOF"
       },
       {
-        "type": "PATTERN",
-        "value": "interface",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INTERFACE"
       },
       {
-        "type": "PATTERN",
-        "value": "list",
-        "flags": "i"
+        "type": "STRING",
+        "value": "LIST"
       },
       {
-        "type": "PATTERN",
-        "value": "match",
-        "flags": "i"
+        "type": "STRING",
+        "value": "MATCH"
       },
       {
-        "type": "PATTERN",
-        "value": "namespace",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NAMESPACE"
       },
       {
-        "type": "PATTERN",
-        "value": "new",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NEW"
       },
       {
-        "type": "PATTERN",
-        "value": "or",
-        "flags": "i"
+        "type": "STRING",
+        "value": "OR"
       },
       {
-        "type": "PATTERN",
-        "value": "print",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRINT"
       },
       {
-        "type": "PATTERN",
-        "value": "private",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRIVATE"
       },
       {
-        "type": "PATTERN",
-        "value": "protected",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PROTECTED"
       },
       {
-        "type": "PATTERN",
-        "value": "public",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PUBLIC"
       },
       {
-        "type": "PATTERN",
-        "value": "readonly",
-        "flags": "i"
+        "type": "STRING",
+        "value": "READONLY"
       },
       {
-        "type": "PATTERN",
-        "value": "require",
-        "flags": "i"
+        "type": "STRING",
+        "value": "REQUIRE"
       },
       {
-        "type": "PATTERN",
-        "value": "require_once",
-        "flags": "i"
+        "type": "STRING",
+        "value": "REQUIRE_ONCE"
       },
       {
-        "type": "PATTERN",
-        "value": "return",
-        "flags": "i"
+        "type": "STRING",
+        "value": "RETURN"
       },
       {
-        "type": "PATTERN",
-        "value": "static",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STATIC"
       },
       {
-        "type": "PATTERN",
-        "value": "switch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "SWITCH"
       },
       {
-        "type": "PATTERN",
-        "value": "throw",
-        "flags": "i"
+        "type": "STRING",
+        "value": "THROW"
       },
       {
-        "type": "PATTERN",
-        "value": "trait",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRAIT"
       },
       {
-        "type": "PATTERN",
-        "value": "try",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRY"
       },
       {
-        "type": "PATTERN",
-        "value": "unset",
-        "flags": "i"
+        "type": "STRING",
+        "value": "UNSET"
       },
       {
-        "type": "PATTERN",
-        "value": "use",
-        "flags": "i"
+        "type": "STRING",
+        "value": "USE"
       },
       {
-        "type": "PATTERN",
-        "value": "var",
-        "flags": "i"
+        "type": "STRING",
+        "value": "VAR"
       },
       {
-        "type": "PATTERN",
-        "value": "while",
-        "flags": "i"
+        "type": "STRING",
+        "value": "WHILE"
       },
       {
-        "type": "PATTERN",
-        "value": "xor",
-        "flags": "i"
+        "type": "STRING",
+        "value": "XOR"
       },
       {
         "type": "PATTERN",
@@ -13080,424 +12622,341 @@
         "flags": "i"
       },
       {
-        "type": "PATTERN",
-        "value": "yield",
-        "flags": "i"
+        "type": "STRING",
+        "value": "YIELD"
       },
       {
-        "type": "PATTERN",
-        "value": "bool",
-        "flags": "i"
+        "type": "STRING",
+        "value": "BOOL"
       },
       {
-        "type": "PATTERN",
-        "value": "float",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FLOAT"
       },
       {
-        "type": "PATTERN",
-        "value": "int",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INT"
       },
       {
-        "type": "PATTERN",
-        "value": "object",
-        "flags": "i"
+        "type": "STRING",
+        "value": "OBJECT"
       },
       {
-        "type": "PATTERN",
-        "value": "string",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STRING"
       },
       {
-        "type": "PATTERN",
-        "value": "false",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FALSE"
       },
       {
-        "type": "PATTERN",
-        "value": "iterable",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ITERABLE"
       },
       {
-        "type": "PATTERN",
-        "value": "mixed",
-        "flags": "i"
+        "type": "STRING",
+        "value": "MIXED"
       },
       {
-        "type": "PATTERN",
-        "value": "never",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NEVER"
       },
       {
-        "type": "PATTERN",
-        "value": "null",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NULL"
       },
       {
-        "type": "PATTERN",
-        "value": "true",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRUE"
       },
       {
-        "type": "PATTERN",
-        "value": "void",
-        "flags": "i"
+        "type": "STRING",
+        "value": "VOID"
       }
     ],
     "nothing": [],
     "trait_alias": [
       {
-        "type": "PATTERN",
-        "value": "abstract",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ABSTRACT"
       },
       {
-        "type": "PATTERN",
-        "value": "final",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINAL"
       },
       {
-        "type": "PATTERN",
-        "value": "private",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRIVATE"
       },
       {
-        "type": "PATTERN",
-        "value": "protected",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PROTECTED"
       },
       {
-        "type": "PATTERN",
-        "value": "public",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PUBLIC"
       },
       {
-        "type": "PATTERN",
-        "value": "readonly",
-        "flags": "i"
+        "type": "STRING",
+        "value": "READONLY"
       },
       {
-        "type": "PATTERN",
-        "value": "static",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STATIC"
       }
     ],
     "operand_keywords": [
       {
-        "type": "PATTERN",
-        "value": "abstract",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ABSTRACT"
       },
       {
-        "type": "PATTERN",
-        "value": "and",
-        "flags": "i"
+        "type": "STRING",
+        "value": "AND"
       },
       {
-        "type": "PATTERN",
-        "value": "array",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ARRAY"
       },
       {
-        "type": "PATTERN",
-        "value": "as",
-        "flags": "i"
+        "type": "STRING",
+        "value": "AS"
       },
       {
-        "type": "PATTERN",
-        "value": "break",
-        "flags": "i"
+        "type": "STRING",
+        "value": "BREAK"
       },
       {
-        "type": "PATTERN",
-        "value": "callable",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CALLABLE"
       },
       {
-        "type": "PATTERN",
-        "value": "case",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CASE"
       },
       {
-        "type": "PATTERN",
-        "value": "catch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CATCH"
       },
       {
-        "type": "PATTERN",
-        "value": "class",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CLASS"
       },
       {
-        "type": "PATTERN",
-        "value": "clone",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CLONE"
       },
       {
-        "type": "PATTERN",
-        "value": "const",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CONST"
       },
       {
-        "type": "PATTERN",
-        "value": "continue",
-        "flags": "i"
+        "type": "STRING",
+        "value": "CONTINUE"
       },
       {
-        "type": "PATTERN",
-        "value": "declare",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DECLARE"
       },
       {
-        "type": "PATTERN",
-        "value": "default",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DEFAULT"
       },
       {
-        "type": "PATTERN",
-        "value": "do",
-        "flags": "i"
+        "type": "STRING",
+        "value": "DO"
       },
       {
-        "type": "PATTERN",
-        "value": "echo",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ECHO"
       },
       {
-        "type": "PATTERN",
-        "value": "else",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ELSE"
       },
       {
-        "type": "PATTERN",
-        "value": "elseif",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ELSEIF"
       },
       {
-        "type": "PATTERN",
-        "value": "enddeclare",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDDECLARE"
       },
       {
-        "type": "PATTERN",
-        "value": "endfor",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDFOR"
       },
       {
-        "type": "PATTERN",
-        "value": "endforeach",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDFOREACH"
       },
       {
-        "type": "PATTERN",
-        "value": "endif",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDIF"
       },
       {
-        "type": "PATTERN",
-        "value": "endswitch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDSWITCH"
       },
       {
-        "type": "PATTERN",
-        "value": "endwhile",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ENDWHILE"
       },
       {
-        "type": "PATTERN",
-        "value": "extends",
-        "flags": "i"
+        "type": "STRING",
+        "value": "EXTENDS"
       },
       {
-        "type": "PATTERN",
-        "value": "final",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINAL"
       },
       {
-        "type": "PATTERN",
-        "value": "finally",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FINALLY"
       },
       {
-        "type": "PATTERN",
-        "value": "fn",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FN"
       },
       {
-        "type": "PATTERN",
-        "value": "for",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FOR"
       },
       {
-        "type": "PATTERN",
-        "value": "foreach",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FOREACH"
       },
       {
-        "type": "PATTERN",
-        "value": "function",
-        "flags": "i"
+        "type": "STRING",
+        "value": "FUNCTION"
       },
       {
-        "type": "PATTERN",
-        "value": "global",
-        "flags": "i"
+        "type": "STRING",
+        "value": "GLOBAL"
       },
       {
-        "type": "PATTERN",
-        "value": "goto",
-        "flags": "i"
+        "type": "STRING",
+        "value": "GOTO"
       },
       {
-        "type": "PATTERN",
-        "value": "if",
-        "flags": "i"
+        "type": "STRING",
+        "value": "IF"
       },
       {
-        "type": "PATTERN",
-        "value": "implements",
-        "flags": "i"
+        "type": "STRING",
+        "value": "IMPLEMENTS"
       },
       {
-        "type": "PATTERN",
-        "value": "include",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INCLUDE"
       },
       {
-        "type": "PATTERN",
-        "value": "include_once",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INCLUDE_ONCE"
       },
       {
-        "type": "PATTERN",
-        "value": "instanceof",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INSTANCEOF"
       },
       {
-        "type": "PATTERN",
-        "value": "insteadof",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INSTEADOF"
       },
       {
-        "type": "PATTERN",
-        "value": "interface",
-        "flags": "i"
+        "type": "STRING",
+        "value": "INTERFACE"
       },
       {
-        "type": "PATTERN",
-        "value": "list",
-        "flags": "i"
+        "type": "STRING",
+        "value": "LIST"
       },
       {
-        "type": "PATTERN",
-        "value": "match",
-        "flags": "i"
+        "type": "STRING",
+        "value": "MATCH"
       },
       {
-        "type": "PATTERN",
-        "value": "namespace",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NAMESPACE"
       },
       {
-        "type": "PATTERN",
-        "value": "new",
-        "flags": "i"
+        "type": "STRING",
+        "value": "NEW"
       },
       {
-        "type": "PATTERN",
-        "value": "or",
-        "flags": "i"
+        "type": "STRING",
+        "value": "OR"
       },
       {
-        "type": "PATTERN",
-        "value": "print",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRINT"
       },
       {
-        "type": "PATTERN",
-        "value": "private",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PRIVATE"
       },
       {
-        "type": "PATTERN",
-        "value": "protected",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PROTECTED"
       },
       {
-        "type": "PATTERN",
-        "value": "public",
-        "flags": "i"
+        "type": "STRING",
+        "value": "PUBLIC"
       },
       {
-        "type": "PATTERN",
-        "value": "readonly",
-        "flags": "i"
+        "type": "STRING",
+        "value": "READONLY"
       },
       {
-        "type": "PATTERN",
-        "value": "require",
-        "flags": "i"
+        "type": "STRING",
+        "value": "REQUIRE"
       },
       {
-        "type": "PATTERN",
-        "value": "require_once",
-        "flags": "i"
+        "type": "STRING",
+        "value": "REQUIRE_ONCE"
       },
       {
-        "type": "PATTERN",
-        "value": "return",
-        "flags": "i"
+        "type": "STRING",
+        "value": "RETURN"
       },
       {
-        "type": "PATTERN",
-        "value": "static",
-        "flags": "i"
+        "type": "STRING",
+        "value": "STATIC"
       },
       {
-        "type": "PATTERN",
-        "value": "switch",
-        "flags": "i"
+        "type": "STRING",
+        "value": "SWITCH"
       },
       {
-        "type": "PATTERN",
-        "value": "throw",
-        "flags": "i"
+        "type": "STRING",
+        "value": "THROW"
       },
       {
-        "type": "PATTERN",
-        "value": "trait",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRAIT"
       },
       {
-        "type": "PATTERN",
-        "value": "try",
-        "flags": "i"
+        "type": "STRING",
+        "value": "TRY"
       },
       {
-        "type": "PATTERN",
-        "value": "unset",
-        "flags": "i"
+        "type": "STRING",
+        "value": "UNSET"
       },
       {
-        "type": "PATTERN",
-        "value": "use",
-        "flags": "i"
+        "type": "STRING",
+        "value": "USE"
       },
       {
-        "type": "PATTERN",
-        "value": "var",
-        "flags": "i"
+        "type": "STRING",
+        "value": "VAR"
       },
       {
-        "type": "PATTERN",
-        "value": "while",
-        "flags": "i"
+        "type": "STRING",
+        "value": "WHILE"
       },
       {
-        "type": "PATTERN",
-        "value": "xor",
-        "flags": "i"
+        "type": "STRING",
+        "value": "XOR"
       },
       {
         "type": "PATTERN",
@@ -13505,24 +12964,20 @@
         "flags": "i"
       },
       {
-        "type": "PATTERN",
-        "value": "yield",
-        "flags": "i"
+        "type": "STRING",
+        "value": "YIELD"
       },
       {
-        "type": "PATTERN",
-        "value": "empty",
-        "flags": "i"
+        "type": "STRING",
+        "value": "EMPTY"
       },
       {
-        "type": "PATTERN",
-        "value": "eval",
-        "flags": "i"
+        "type": "STRING",
+        "value": "EVAL"
       },
       {
-        "type": "PATTERN",
-        "value": "isset",
-        "flags": "i"
+        "type": "STRING",
+        "value": "ISSET"
       }
     ]
   }

@@ -354,7 +354,7 @@ Null type
 class Nil {
     public null $nil = null;
 
-    public function foo(null $v): null { }
+    public function foo(nUlL $v): NULL { }
 }
 
 ---

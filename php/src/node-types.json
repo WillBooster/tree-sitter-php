@@ -5932,6 +5932,66 @@
     "named": false
   },
   {
+    "type": "ARRAY",
+    "named": false
+  },
+  {
+    "type": "BOOL",
+    "named": false
+  },
+  {
+    "type": "CALLABLE",
+    "named": false
+  },
+  {
+    "type": "FALSE",
+    "named": false
+  },
+  {
+    "type": "FLOAT",
+    "named": false
+  },
+  {
+    "type": "INT",
+    "named": false
+  },
+  {
+    "type": "ITERABLE",
+    "named": false
+  },
+  {
+    "type": "MIXED",
+    "named": false
+  },
+  {
+    "type": "NULL",
+    "named": false
+  },
+  {
+    "type": "OBJECT",
+    "named": false
+  },
+  {
+    "type": "STATIC",
+    "named": false
+  },
+  {
+    "type": "STRING",
+    "named": false
+  },
+  {
+    "type": "TRUE",
+    "named": false
+  },
+  {
+    "type": "VAR",
+    "named": false
+  },
+  {
+    "type": "VOID",
+    "named": false
+  },
+  {
     "type": "[",
     "named": false
   },
@@ -6170,10 +6230,6 @@
   {
     "type": "nowdoc_string",
     "named": true
-  },
-  {
-    "type": "null",
-    "named": false
   },
   {
     "type": "operation",

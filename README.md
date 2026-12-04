@@ -17,8 +17,7 @@ and asymmetric visibility in constructor property promotion.
 Its external scanner supports heredoc and nowdoc labels without a fixed length limit. It generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The parsers carry that fork's own ABI
 number (`0x5742000e`), which upstream Tree-sitter runtimes and WillBooster runtimes prior to 23.1.0 reject, and that fork's runtime loads no parser that
-upstream's generator wrote. This package targets and is tested with the `WillBooster/tree-sitter` runtime
-(`willbooster-tree-sitter`, `@willbooster/web-tree-sitter`) version 23.1.0 or later in the 23.x series.
+upstream's generator wrote. See [Usage](#usage) for the supported web and Rust runtimes.
 
 It holds two grammars, as upstream does: `php` parses PHP embedded in text, which starts in text mode and enters PHP at
 an opening tag such as `<?php`, and `php_only` parses PHP code on its own, where the opening tag is optional.
@@ -35,7 +34,7 @@ new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-php.wasm` and `tree-sitter-php_only.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 23.1.0 or later in the 23.x series, which runs in Node.js, Bun, browsers, and Cloudflare Workers. In Node.js and Bun, load the grammar from its path:
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) versions 23.1.0 through 23.x or 26.3.0 through 27.x, which run in Node.js, Bun, browsers, and Cloudflare Workers. In Node.js and Bun, load the grammar from its path:
 
 ```js
 import { fileURLToPath } from 'node:url';
@@ -78,11 +77,10 @@ The package also ships the grammar definitions (`common/define-grammar.js`, `php
 `php_only/grammar.js`) and the node types in `php/src/node-types.json` and `php_only/src/node-types.json`.
 
 In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-php) and on
-[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter), the runtime this package is tested and
-fuzzed with:
+[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 26.3.0 through 27.x. This package is tested and fuzzed with 27.0.0:
 
 ```sh
-cargo add willbooster-tree-sitter@23.1.1 --rename tree-sitter
+cargo add willbooster-tree-sitter@27.0.0 --rename tree-sitter
 cargo add willbooster-tree-sitter-php --rename tree-sitter-php
 ```
 
