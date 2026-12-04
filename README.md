@@ -17,7 +17,7 @@ and asymmetric visibility in constructor property promotion.
 Its external scanner supports heredoc and nowdoc labels without a fixed length limit. It generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The parsers carry that fork's own ABI
 number (`0x5742000e`), which upstream Tree-sitter runtimes and WillBooster runtimes prior to 23.1.0 reject, and that fork's runtime loads no parser that
-upstream's generator wrote. This package targets and is tested with the `WillBooster/tree-sitter` runtime
+upstream's generator wrote. This package supports the `WillBooster/tree-sitter` runtime
 (`willbooster-tree-sitter`, `@willbooster/web-tree-sitter`) version 26.3.0 through 27.x.
 
 It holds two grammars, as upstream does: `php` parses PHP embedded in text, which starts in text mode and enters PHP at

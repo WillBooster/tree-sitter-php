@@ -1,7 +1,7 @@
 //! This crate provides PHP language support for the [tree-sitter] parsing library.
 //!
 //! The grammars carry the `WillBooster/tree-sitter` ABI (`0x5742000e`), which upstream
-//! `tree-sitter` runtimes and WillBooster runtimes prior to 23.1.0 reject. This crate targets and is tested with
+//! `tree-sitter` runtimes and WillBooster runtimes prior to 23.1.0 reject. This crate supports
 //! [willbooster-tree-sitter] version 26.3.0 through 27.x.
 //!
 //! Typically, you will use the [`LANGUAGE_PHP`] constant to add this language to a
