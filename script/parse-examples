@@ -15,15 +15,28 @@ fi
 # examples/ belong to this script: local changes there are discarded so that the pinned files are parsed.
 # The hosts occasionally answer with a server error, so each fetch is retried in place.
 clone() {
-  local dir=examples/$1
-  if [[ $(git -C "$dir" rev-parse HEAD 2> /dev/null) != "$3" ]]; then
-    if [[ ! -d $dir/.git ]]; then
-      rm -rf "$dir"
-      git init -q "$dir"
+  local dir=examples/$1 url=$2 commit=$3
+  shift 3
+  if [[ $(git -C "$dir" rev-parse --show-toplevel 2> /dev/null) != "$(pwd -P)/$dir" ]]; then
+    rm -rf "$dir"
+    git init -q "$dir"
+  fi
+  if [[ $# -gt 0 ]]; then
+    if git -C "$dir" remote get-url origin > /dev/null 2>&1; then
+      git -C "$dir" remote set-url origin "$url"
+    else
+      git -C "$dir" remote add origin "$url"
     fi
+    git -C "$dir" sparse-checkout set --no-cone "$@"
+    set -- --filter=blob:none origin
+  else
+    set -- "$url"
+  fi
+  if [[ $(git -C "$dir" rev-parse HEAD 2> /dev/null) != "$commit" ]]; then
     local attempt
     for attempt in 1 2 3 4; do
-      if git -C "$dir" fetch -q --depth=1 "$2" "$3"; then
+      if git -C "$dir" fetch -q --depth=1 "$@" "$commit" &&
+        git -C "$dir" checkout -q -f --detach "$commit"; then
         break
       fi
       if [[ $attempt == 4 ]]; then
@@ -31,7 +44,6 @@ clone() {
       fi
       sleep $((attempt * 15))
     done
-    git -C "$dir" checkout -q -f --detach "$3"
   fi
   git -C "$dir" reset -q --hard
   git -C "$dir" clean -q -ffdx
@@ -42,6 +54,14 @@ cd "$(dirname "$0")/.."
 clone framework https://github.com/laravel/framework a413a9da94884e5e9d58f4e6612884f712827804
 clone phpunit https://github.com/sebastianbergmann/phpunit ccde40327c501eebff192614b0dcf11806418901
 clone WordPress https://github.com/WordPress/WordPress fc9832bef919c2a08541248db23af90d14ffb082
+
+# MIT
+clone symfony https://github.com/symfony/symfony d28321c30f3cbbbb41f8920772b1d336b95315de \
+  '/src/Symfony/Component/Console/**/*.php' '/src/Symfony/Component/TypeInfo/**/*.php' \
+  '!/src/Symfony/Component/Console/Tests/**' '!/src/Symfony/Component/TypeInfo/Tests/**'
+# AGPL-3.0-only and AGPL-3.0-or-later (per file)
+clone nextcloud https://github.com/nextcloud/server bb9413c29fdaaabdd7b1a0ab008a3f2e9f3bcccb \
+  '/apps/files/lib/**/*.php'
 
 files=$(mktemp)
 output=$(mktemp)
