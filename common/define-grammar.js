@@ -64,11 +64,11 @@ const BASE_RESERVED_KEYWORDS = [
   'trait', 'try', 'unset', 'use', 'var', 'while', 'xor', 'yield from', 'yield',
 ];
 
-const BASE_RESERVED_KEYWORD_SET = BASE_RESERVED_KEYWORDS.map(word => keyword(word, false));
+const BASE_RESERVED_KEYWORD_SET = BASE_RESERVED_KEYWORDS.map(keywordToken);
 
-const BOOLEAN_KEYWORDS = ['true', 'false'].map(word => keyword(word, false));
-const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].map(word => keyword(word, false));
-const [EMPTY, EVAL, ISSET] = ['empty', 'eval', 'isset'].map(word => keyword(word, false));
+const BOOLEAN_KEYWORDS = ['true', 'false'].map(keywordToken);
+const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].map(keywordToken);
+const [EMPTY, EVAL, ISSET] = ['empty', 'eval', 'isset'].map(keywordToken);
 const EXPRESSION_INTRINSICS = [EMPTY, EVAL, ISSET];
 const TRAIT_ALIAS_MODIFIERS = ['abstract', 'final', 'private', 'protected', 'public', 'readonly', 'static'];
 
@@ -77,7 +77,7 @@ const TRAIT_ALIAS_MODIFIERS = ['abstract', 'final', 'private', 'protected', 'pub
  */
 const OTHER_RESERVED_KEYWORD_SET = [
   ...IDENTIFIER_TYPE_KEYWORDS,
-  ...['false', 'iterable', 'mixed', 'never', 'null', 'true', 'void'].map(word => keyword(word, false)),
+  ...['false', 'iterable', 'mixed', 'never', 'null', 'true', 'void'].map(keywordToken),
 ];
 
 module.exports = function defineGrammar(dialect) {
@@ -158,7 +158,7 @@ module.exports = function defineGrammar(dialect) {
         ...OTHER_RESERVED_KEYWORD_SET,
       ],
       nothing: _ => [],
-      trait_alias: _ => TRAIT_ALIAS_MODIFIERS.map(word => keyword(word, false)),
+      trait_alias: _ => TRAIT_ALIAS_MODIFIERS.map(keywordToken),
       operand_keywords: _ => [...BASE_RESERVED_KEYWORD_SET, ...EXPRESSION_INTRINSICS],
     },
 
@@ -341,7 +341,7 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       _name: $ => choice(
-        alias(keyword('static', false), $.name),
+        alias(keywordToken('static'), $.name),
         alias(choice(...IDENTIFIER_TYPE_KEYWORDS), $.name),
         reserved('classes', $.name),
         $.qualified_name,
@@ -362,7 +362,7 @@ module.exports = function defineGrammar(dialect) {
         reserved('nothing', $.name),
         alias($.primitive_type, $.name),
         alias($._static_type, $.name),
-        alias(choice(...BASE_RESERVED_KEYWORDS.filter(word => !['array', 'callable', 'namespace', 'static', 'yield from'].includes(word)).map(word => keyword(word, false))), $.name),
+        alias(choice(...BASE_RESERVED_KEYWORDS.filter(word => !['array', 'callable', 'namespace', 'static', 'yield from'].includes(word)).map(keywordToken)), $.name),
       ),
 
       namespace_name: $ => seq(
@@ -409,7 +409,7 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         alias($._enum_declaration_keyword, 'enum'),
         field('name', reserved('classes', $.name)),
-        optional(seq(':', alias(choice(keyword('string', false), keyword('int', false)), $.primitive_type))),
+        optional(seq(':', alias(choice(keywordToken('string'), keywordToken('int')), $.primitive_type))),
         optional($.class_interface_clause),
         field('body', $.enum_declaration_list),
       )),
@@ -534,7 +534,7 @@ module.exports = function defineGrammar(dialect) {
         ),
       ),
 
-      var_modifier: _ => keyword('var', false),
+      var_modifier: _ => keywordToken('var'),
       static_modifier: _ => keyword('static'),
 
       use_declaration: $ => seq(
@@ -569,7 +569,7 @@ module.exports = function defineGrammar(dialect) {
           seq(
             field('modifier', choice(
               $.final_modifier,
-              alias(choice(keyword('private', false), keyword('protected', false), keyword('public', false)), $.visibility_modifier),
+              alias(choice(keywordToken('private'), keywordToken('protected'), keywordToken('public')), $.visibility_modifier),
             )),
             optional(field('alias', $._unreserved_identifier)),
           ),
@@ -596,7 +596,7 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         keyword('function'),
         optional($.reference_modifier),
-        field('name', choice($._identifier, alias(keyword('readonly', false), $.name))),
+        field('name', choice($._identifier, alias(keywordToken('readonly'), $.name))),
         field('parameters', $.formal_parameters),
         optional($._return_type),
         field('body', $.compound_statement),
@@ -702,7 +702,7 @@ module.exports = function defineGrammar(dialect) {
         $.primitive_type,
       ),
 
-      _static_type: _ => prec(-1, keyword('static', false)),
+      _static_type: _ => prec(-1, keywordToken('static')),
 
       _class_const_type: $ => choice(
         $._class_const_types,
@@ -750,7 +750,7 @@ module.exports = function defineGrammar(dialect) {
         ),
       ),
 
-      bottom_type: _ => keyword('never', false),
+      bottom_type: _ => keywordToken('never'),
 
       union_type: $ => pipeSep1($._types),
 
@@ -763,14 +763,14 @@ module.exports = function defineGrammar(dialect) {
 
       primitive_type: _ => choice(
         ...IDENTIFIER_TYPE_KEYWORDS,
-        keyword('array', false),
-        keyword('callable', false), // not legal in property types
-        keyword('false', false),
-        keyword('iterable', false),
-        keyword('mixed', false),
-        keyword('null', false),
-        keyword('true', false),
-        keyword('void', false),
+        keywordToken('array'),
+        keywordToken('callable'), // not legal in property types
+        keywordToken('false'),
+        keywordToken('iterable'),
+        keywordToken('mixed'),
+        keywordToken('null'),
+        keywordToken('true'),
+        keywordToken('void'),
       ),
 
       _return_type: $ => seq(':', field('return_type', choice($.type, $.bottom_type))),
@@ -778,7 +778,7 @@ module.exports = function defineGrammar(dialect) {
       _const_element: $ => seq(
         choice(
           $._identifier,
-          alias(choice(...['iterable', 'mixed', 'void'].map(type => keyword(type, false))), $.name),
+          alias(choice(...['iterable', 'mixed', 'void'].map(keywordToken)), $.name),
         ),
         '=',
         $.expression,
@@ -788,7 +788,7 @@ module.exports = function defineGrammar(dialect) {
           reserved('nothing', $.name),
           alias($.primitive_type, $.name),
           alias($._static_type, $.name),
-          alias(choice(...BASE_RESERVED_KEYWORDS.filter(word => !['array', 'callable', 'static', 'yield from'].includes(word)).map(word => keyword(word, false))), $.name),
+          alias(choice(...BASE_RESERVED_KEYWORDS.filter(word => !['array', 'callable', 'static', 'yield from'].includes(word)).map(keywordToken)), $.name),
         ),
         '=',
         $.expression,
@@ -1414,7 +1414,7 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       _exit_call: $ => prec(PREC.CALL, seq(
-        field('function', alias(choice(keyword('exit', false), keyword('die', false)), $.name)),
+        field('function', alias(choice(keywordToken('exit'), keywordToken('die')), $.name)),
         field('arguments', $.arguments),
       )),
 
@@ -1507,11 +1507,11 @@ module.exports = function defineGrammar(dialect) {
         field('name', alias(
           choice(
             $._unreserved_identifier,
-            ...BASE_RESERVED_KEYWORDS.filter(word => word !== 'yield from').map(word => keyword(word, false)),
+            ...BASE_RESERVED_KEYWORDS.filter(word => word !== 'yield from').map(keywordToken),
             ...EXPRESSION_INTRINSICS,
-            keyword('null', false),
-            keyword('parent', false),
-            keyword('self', false),
+            keywordToken('null'),
+            keywordToken('parent'),
+            keywordToken('self'),
             ...BOOLEAN_KEYWORDS,
           ),
           $.name,
@@ -1757,7 +1757,7 @@ module.exports = function defineGrammar(dialect) {
 
       boolean: _ => choice(...BOOLEAN_KEYWORDS),
 
-      null: _ => keyword('null', false),
+      null: _ => keywordToken('null'),
 
       _string: $ => choice($.encapsed_string, $.string, $.heredoc, $.nowdoc),
 
@@ -1861,7 +1861,7 @@ module.exports = function defineGrammar(dialect) {
 
       _unreserved_identifier: $ => choice(
         reserved('nothing', $.name),
-        alias(choice(...IDENTIFIER_TYPE_KEYWORDS, keyword('unset', false), keyword('exit', false), keyword('die', false)), $.name),
+        alias(choice(...IDENTIFIER_TYPE_KEYWORDS, keywordToken('unset'), keywordToken('exit'), keywordToken('die')), $.name),
       ),
 
       _identifier: $ => choice(
@@ -1894,15 +1894,14 @@ module.exports = function defineGrammar(dialect) {
   });
 };
 
-/**
- * @param {string} word
- * @param {boolean} aliasAsWord
- *
- * @returns {string|RegExp|AliasRule}
- */
-function keyword(word, aliasAsWord = true) {
-  const literal = /^[a-z][a-z0-9_]*$/i.test(word) ? word.toUpperCase() : new RegExp(word, 'i');
-  return aliasAsWord ? alias(literal, word) : literal;
+/** @param {string} word */
+function keyword(word) {
+  return alias(keywordToken(word), word);
+}
+
+/** @param {string} word */
+function keywordToken(word) {
+  return word === 'yield from' ? /yield from/i : word.toUpperCase();
 }
 
 /**
