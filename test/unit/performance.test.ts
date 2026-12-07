@@ -4,8 +4,6 @@ import path from 'node:path';
 import { Language, Parser } from '@willbooster/web-tree-sitter';
 import { describe, expect, test } from 'vitest';
 
-import { generationInputMtime } from '../helpers/generationInputs.js';
-
 const Root = path.join(import.meta.dirname, '../..');
 const Prefixes = { php: '<?php\n', php_only: '' };
 const ErrorLine = '$ a\n';
@@ -21,6 +19,7 @@ for (const [grammar, prefix] of Object.entries(Prefixes)) {
     // linear.
     test('uses a Wasm build built from the current parser', () => {
       const sources = [
+        'tree-sitter.json',
         'common/define-grammar.js',
         'common/scanner.h',
         `${grammar}/grammar.js`,
@@ -29,7 +28,7 @@ for (const [grammar, prefix] of Object.entries(Prefixes)) {
         `${grammar}/src/tree_sitter/parser.h`,
       ].map((name) => fs.statSync(path.join(Root, name)).mtimeMs);
       expect(
-        Math.max(generationInputMtime(Root), ...sources) > fs.statSync(wasmPath).mtimeMs,
+        Math.max(...sources) > fs.statSync(wasmPath).mtimeMs,
         `generation inputs or ${grammar}/src/ changed after the Wasm build was built; run \`bun run build/ci\``
       ).toBe(false);
     });
