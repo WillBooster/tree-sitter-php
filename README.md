@@ -131,7 +131,7 @@ After changing the grammar or `tree-sitter.json`, run `bun run generate` and com
 The tests compile the parsers into `.tmp/tree-sitter-lib` rather than the CLI's cache shared by every checkout;
 `script/parse-examples` builds a parser of its own in `.tmp/` for each run and deletes it afterwards.
 
-CI also runs these tests on Linux arm64 and macOS, where the CLI compiles the parsers and the scanner natively, and
+CI also runs these tests on Linux arm64, where the CLI compiles the parsers and the scanner natively, and
 fuzzes both parsers with libFuzzer and sanitizers (`.github/workflows/robustness.yml`).
 
 ### References
