@@ -25,6 +25,8 @@ enum TokenType {
     EXIT_INTERPOLATION_IDENTIFIER,
     LINE_COMMENT_BODY,
     HASH_COMMENT_BODY,
+    BLOCK_COMMENT,
+    SINGLE_QUOTE_CONTEXT,
     PHP_ECHO_TAG,
     SHORT_ECHO_KEYWORD,
     ADJACENT_PHP_BLOCKS,
@@ -406,11 +408,15 @@ static bool scan_php_open_tag(Scanner *scanner, TSLexer *lexer, const bool *vali
 
 static bool scan_php_keyword(TSLexer *lexer);
 
+static bool scan_block_comment(TSLexer *lexer);
+
 static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_adjacent_php_blocks(TSLexer *lexer);
 
 static bool scan_exit_interpolation_identifier(TSLexer *lexer);
+
+static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
 
 // code-gauge-allow functionCognitiveComplexity -- Selects a lexical state before consuming input.
 // code-gauge-allow functionNcss -- Dispatches the scanner states in lexical precedence order.
@@ -469,9 +475,18 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         return scan_heredoc_end(scanner, lexer);
     }
 
+    return scan_code(scanner, lexer, valid_symbols);
+}
+
+static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     PrefixScanResult prefix = scan_operand_prefix(lexer, valid_symbols);
     if (prefix != NoPrefix) {
         return prefix == PrefixAccepted;
+    }
+
+    if (valid_symbols[BLOCK_COMMENT] && !valid_symbols[PHP_TAG] && !valid_symbols[SINGLE_QUOTE_CONTEXT]) {
+        while (is_php_whitespace(lexer->lookahead)) skip(lexer);
+        if (lexer->lookahead == '/') return scan_block_comment(lexer);
     }
 
     if (valid_symbols[EOF_TOKEN]) {
@@ -487,6 +502,16 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
 
     return scan_close_semicolon(lexer, valid_symbols);
+}
+
+static bool scan_block_comment(TSLexer *lexer) {
+    advance(lexer);
+    if (lexer->lookahead != '*') return false;
+    advance(lexer);
+    lexer->scan_block_comment(lexer, TSCommentStopLF | TSCommentStopCR);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = BLOCK_COMMENT;
+    return true;
 }
 
 static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols) {
