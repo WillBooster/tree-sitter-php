@@ -400,8 +400,6 @@ static bool scan_comment_tail(TSLexer *lexer, enum TokenType type);
 
 static bool scan_line_comment_body(TSLexer *lexer, bool emit);
 
-static bool scan_block_comment(TSLexer *lexer);
-
 static bool scan_directive_name(TSLexer *lexer);
 
 static bool scan_php_open_tag(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
@@ -820,7 +818,7 @@ static bool scan_php_gap_comment(TSLexer *lexer) {
         return false;
     }
     advance(lexer);
-    return scan_block_comment(lexer);
+    return lexer->scan_block_comment(lexer, TSCommentStopLF | TSCommentStopCR) == TSBlockCommentClosed;
 }
 
 static bool scan_comment_tail(TSLexer *lexer, enum TokenType type) {
@@ -847,21 +845,6 @@ static bool scan_line_comment_body(TSLexer *lexer, bool emit) {
         lexer->mark_end(lexer);
     }
     return true;
-}
-
-static bool scan_block_comment(TSLexer *lexer) {
-    while (lexer->lookahead != 0) {
-        if (lexer->lookahead == '*') {
-            advance(lexer);
-            if (lexer->lookahead == '/') {
-                advance(lexer);
-                return true;
-            }
-        } else {
-            advance(lexer);
-        }
-    }
-    return false;
 }
 
 static bool scan_directive_name(TSLexer *lexer) {
