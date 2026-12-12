@@ -121,29 +121,6 @@ static inline bool is_php_whitespace(int32_t character) {
     return character == ' ' || character == '\t' || character == '\r' || character == '\n';
 }
 
-static inline bool scan_whitespace(TSLexer *lexer) {
-    for (;;) {
-        while (is_php_whitespace(lexer->lookahead)) {
-            advance(lexer);
-        }
-
-        if (lexer->lookahead == '/') {
-            advance(lexer);
-
-            if (lexer->lookahead == '/') {
-                advance(lexer);
-                while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
-                    advance(lexer);
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    }
-}
-
 static inline bool is_ascii_alpha(int32_t character) {
     return (((uint32_t)character | 32u) - 'a') < 26;
 }
@@ -478,23 +455,30 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_code(scanner, lexer, valid_symbols);
 }
 
+// code-gauge-allow functionCognitiveComplexity -- Slash lookahead must preserve the original token end for implicit semicolons.
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     PrefixScanResult prefix = scan_operand_prefix(lexer, valid_symbols);
     if (prefix != NoPrefix) {
         return prefix == PrefixAccepted;
     }
 
-    if (valid_symbols[BLOCK_COMMENT] && (PHP_ONLY || !valid_symbols[PHP_TAG]) && !valid_symbols[SINGLE_QUOTE_CONTEXT]) {
-        while (is_php_whitespace(lexer->lookahead)) skip(lexer);
-        if (lexer->lookahead == '/') return scan_block_comment(lexer);
-    }
+    if (valid_symbols[EOF_TOKEN]) return scan_eof(lexer);
 
-    if (valid_symbols[EOF_TOKEN]) {
-        return scan_eof(lexer);
-    }
-
-    if (!scan_whitespace(lexer)) {
-        return false;
+    bool allow_block = valid_symbols[BLOCK_COMMENT] && (PHP_ONLY || !valid_symbols[PHP_TAG]) &&
+                       !valid_symbols[SINGLE_QUOTE_CONTEXT];
+    for (;;) {
+        while (is_php_whitespace(lexer->lookahead)) advance(lexer);
+        if (lexer->lookahead != '/') break;
+        TSLexerCheckpoint start;
+        lexer->get_checkpoint(lexer, &start);
+        advance(lexer);
+        if (allow_block && lexer->lookahead == '*') {
+            lexer->mark_start(lexer, &start);
+            return scan_block_comment(lexer);
+        }
+        if (lexer->lookahead != '/') return false;
+        allow_block = false;
+        while (lexer->lookahead != 0 && lexer->lookahead != '\n') advance(lexer);
     }
 
     if (valid_symbols[HEREDOC_START]) {
@@ -505,8 +489,6 @@ static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbol
 }
 
 static bool scan_block_comment(TSLexer *lexer) {
-    advance(lexer);
-    if (lexer->lookahead != '*') return false;
     advance(lexer);
     lexer->scan_block_comment(lexer, TSCommentStopLF | TSCommentStopCR);
     lexer->mark_end(lexer);
