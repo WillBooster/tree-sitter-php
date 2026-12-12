@@ -396,7 +396,6 @@ static bool scan_exit_interpolation_identifier(TSLexer *lexer);
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
 
 // code-gauge-allow functionCognitiveComplexity -- Selects a lexical state before consuming input.
-// code-gauge-allow functionNcss -- Dispatches the scanner states in lexical precedence order.
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     if (valid_symbols[SENTINEL_ERROR]) {
         return false;
@@ -427,10 +426,6 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         return scan_comment_tail(lexer, valid_symbols[HASH_COMMENT_BODY] ? HASH_COMMENT_BODY : LINE_COMMENT_BODY);
     }
 
-    if (valid_symbols[DIRECTIVE_NAME]) {
-        return scan_directive_name(lexer);
-    }
-
     if (valid_symbols[HEREDOC_LINE_START]) {
         return scan_heredoc_line_start(scanner, lexer);
     }
@@ -455,8 +450,14 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_code(scanner, lexer, valid_symbols);
 }
 
+// code-gauge-allow functionNcss -- Code token dispatch shares the slash cursor with semicolon lookahead.
 // code-gauge-allow functionCognitiveComplexity -- Slash lookahead must preserve the original token end for implicit semicolons.
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+    if (valid_symbols[DIRECTIVE_NAME]) {
+        while (is_php_whitespace(lexer->lookahead)) skip(lexer);
+        if (is_valid_name_start(lexer)) return scan_directive_name(lexer);
+    }
+
     PrefixScanResult prefix = scan_operand_prefix(lexer, valid_symbols);
     if (prefix != NoPrefix) {
         return prefix == PrefixAccepted;
@@ -869,12 +870,6 @@ static bool scan_directive_name(TSLexer *lexer) {
         "__line__", "__file__", "__dir__", "__class__", "__trait__", "__method__", "__function__",
         "__namespace__", "__property__",
     };
-    while (is_php_whitespace(lexer->lookahead)) {
-        skip(lexer);
-    }
-    if (!is_valid_name_start(lexer)) {
-        return false;
-    }
     char name[32];
     size_t length = 0;
     bool overflow = false;
