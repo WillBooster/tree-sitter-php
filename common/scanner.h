@@ -484,7 +484,7 @@ static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbol
         return prefix == PrefixAccepted;
     }
 
-    if (valid_symbols[BLOCK_COMMENT] && !valid_symbols[PHP_TAG] && !valid_symbols[SINGLE_QUOTE_CONTEXT]) {
+    if (valid_symbols[BLOCK_COMMENT] && (PHP_ONLY || !valid_symbols[PHP_TAG]) && !valid_symbols[SINGLE_QUOTE_CONTEXT]) {
         while (is_php_whitespace(lexer->lookahead)) skip(lexer);
         if (lexer->lookahead == '/') return scan_block_comment(lexer);
     }
