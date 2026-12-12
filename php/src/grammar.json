@@ -124,6 +124,17 @@
               "value": 1,
               "content": {
                 "type": "PATTERN",
+                "value": "[#/][^<]*"
+              }
+            }
+          },
+          {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
                 "value": "[^ \\t\\n\\r<][^<]*"
               }
             }
@@ -9947,6 +9958,10 @@
               {
                 "type": "SYMBOL",
                 "name": "string_content"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_single_quote_context"
               }
             ]
           }
@@ -11836,24 +11851,8 @@
           ]
         },
         {
-          "type": "TOKEN",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "/*"
-              },
-              {
-                "type": "PATTERN",
-                "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
-              },
-              {
-                "type": "STRING",
-                "value": "/"
-              }
-            ]
-          }
+          "type": "SYMBOL",
+          "name": "_block_comment"
         }
       ]
     },
@@ -12035,6 +12034,14 @@
     {
       "type": "SYMBOL",
       "name": "_hash_comment_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_block_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_single_quote_context"
     },
     {
       "type": "SYMBOL",

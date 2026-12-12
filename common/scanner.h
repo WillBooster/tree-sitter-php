@@ -25,6 +25,8 @@ enum TokenType {
     EXIT_INTERPOLATION_IDENTIFIER,
     LINE_COMMENT_BODY,
     HASH_COMMENT_BODY,
+    BLOCK_COMMENT,
+    SINGLE_QUOTE_CONTEXT,
     PHP_ECHO_TAG,
     SHORT_ECHO_KEYWORD,
     ADJACENT_PHP_BLOCKS,
@@ -117,29 +119,6 @@ static Heredoc *current_heredoc(Scanner *scanner) {
 
 static inline bool is_php_whitespace(int32_t character) {
     return character == ' ' || character == '\t' || character == '\r' || character == '\n';
-}
-
-static inline bool scan_whitespace(TSLexer *lexer) {
-    for (;;) {
-        while (is_php_whitespace(lexer->lookahead)) {
-            advance(lexer);
-        }
-
-        if (lexer->lookahead == '/') {
-            advance(lexer);
-
-            if (lexer->lookahead == '/') {
-                advance(lexer);
-                while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
-                    advance(lexer);
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    }
 }
 
 static inline bool is_ascii_alpha(int32_t character) {
@@ -400,13 +379,13 @@ static bool scan_comment_tail(TSLexer *lexer, enum TokenType type);
 
 static bool scan_line_comment_body(TSLexer *lexer, bool emit);
 
-static bool scan_block_comment(TSLexer *lexer);
-
 static bool scan_directive_name(TSLexer *lexer);
 
 static bool scan_php_open_tag(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_php_keyword(TSLexer *lexer);
+
+static bool scan_block_comment(TSLexer *lexer);
 
 static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols);
 
@@ -414,8 +393,9 @@ static bool scan_adjacent_php_blocks(TSLexer *lexer);
 
 static bool scan_exit_interpolation_identifier(TSLexer *lexer);
 
+static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
+
 // code-gauge-allow functionCognitiveComplexity -- Selects a lexical state before consuming input.
-// code-gauge-allow functionNcss -- Dispatches the scanner states in lexical precedence order.
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     if (valid_symbols[SENTINEL_ERROR]) {
         return false;
@@ -446,10 +426,6 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         return scan_comment_tail(lexer, valid_symbols[HASH_COMMENT_BODY] ? HASH_COMMENT_BODY : LINE_COMMENT_BODY);
     }
 
-    if (valid_symbols[DIRECTIVE_NAME]) {
-        return scan_directive_name(lexer);
-    }
-
     if (valid_symbols[HEREDOC_LINE_START]) {
         return scan_heredoc_line_start(scanner, lexer);
     }
@@ -471,17 +447,39 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         return scan_heredoc_end(scanner, lexer);
     }
 
+    return scan_code(scanner, lexer, valid_symbols);
+}
+
+// code-gauge-allow functionNcss -- Code token dispatch shares the slash cursor with semicolon lookahead.
+// code-gauge-allow functionCognitiveComplexity -- Slash lookahead must preserve the original token end for implicit semicolons.
+static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+    if (valid_symbols[DIRECTIVE_NAME]) {
+        while (is_php_whitespace(lexer->lookahead)) skip(lexer);
+        if (is_valid_name_start(lexer)) return scan_directive_name(lexer);
+    }
+
     PrefixScanResult prefix = scan_operand_prefix(lexer, valid_symbols);
     if (prefix != NoPrefix) {
         return prefix == PrefixAccepted;
     }
 
-    if (valid_symbols[EOF_TOKEN]) {
-        return scan_eof(lexer);
-    }
+    if (valid_symbols[EOF_TOKEN]) return scan_eof(lexer);
 
-    if (!scan_whitespace(lexer)) {
-        return false;
+    bool allow_block = valid_symbols[BLOCK_COMMENT] && (PHP_ONLY || !valid_symbols[PHP_TAG]) &&
+                       !valid_symbols[SINGLE_QUOTE_CONTEXT];
+    for (;;) {
+        while (is_php_whitespace(lexer->lookahead)) advance(lexer);
+        if (lexer->lookahead != '/') break;
+        TSLexerCheckpoint start;
+        lexer->get_checkpoint(lexer, &start);
+        advance(lexer);
+        if (allow_block && lexer->lookahead == '*') {
+            lexer->mark_start(lexer, &start);
+            return scan_block_comment(lexer);
+        }
+        if (lexer->lookahead != '/') return false;
+        allow_block = false;
+        while (lexer->lookahead != 0 && lexer->lookahead != '\n') advance(lexer);
     }
 
     if (valid_symbols[HEREDOC_START]) {
@@ -489,6 +487,14 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
 
     return scan_close_semicolon(lexer, valid_symbols);
+}
+
+static bool scan_block_comment(TSLexer *lexer) {
+    advance(lexer);
+    lexer->scan_block_comment(lexer, TSCommentStopLF | TSCommentStopCR);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = BLOCK_COMMENT;
+    return true;
 }
 
 static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols) {
@@ -820,7 +826,7 @@ static bool scan_php_gap_comment(TSLexer *lexer) {
         return false;
     }
     advance(lexer);
-    return scan_block_comment(lexer);
+    return lexer->scan_block_comment(lexer, TSCommentStopLF | TSCommentStopCR) == TSBlockCommentClosed;
 }
 
 static bool scan_comment_tail(TSLexer *lexer, enum TokenType type) {
@@ -849,21 +855,6 @@ static bool scan_line_comment_body(TSLexer *lexer, bool emit) {
     return true;
 }
 
-static bool scan_block_comment(TSLexer *lexer) {
-    while (lexer->lookahead != 0) {
-        if (lexer->lookahead == '*') {
-            advance(lexer);
-            if (lexer->lookahead == '/') {
-                advance(lexer);
-                return true;
-            }
-        } else {
-            advance(lexer);
-        }
-    }
-    return false;
-}
-
 static bool scan_directive_name(TSLexer *lexer) {
     static const char *const keywords[] = {
         "abstract", "and", "array", "as", "break", "callable", "case",
@@ -879,12 +870,6 @@ static bool scan_directive_name(TSLexer *lexer) {
         "__line__", "__file__", "__dir__", "__class__", "__trait__", "__method__", "__function__",
         "__namespace__", "__property__",
     };
-    while (is_php_whitespace(lexer->lookahead)) {
-        skip(lexer);
-    }
-    if (!is_valid_name_start(lexer)) {
-        return false;
-    }
     char name[32];
     size_t length = 0;
     bool overflow = false;

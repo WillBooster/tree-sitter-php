@@ -128,6 +128,8 @@ module.exports = function defineGrammar(dialect) {
       $._exit_interpolation_identifier,
       $._line_comment_body,
       $._hash_comment_body,
+      $._block_comment,
+      $._single_quote_context,
       $._php_echo_tag,
       $._short_echo_keyword,
       $._adjacent_php_blocks,
@@ -204,7 +206,8 @@ module.exports = function defineGrammar(dialect) {
 
       text: _ => repeat1(choice(
         token(prec(-1, /</)),
-        token(prec(1, /[^ \t\n\r<][^<]*/)),
+        token(prec(1, /[#/][^<]*/)),
+        token(prec(-1, /[^ \t\n\r<][^<]*/)),
       )),
 
       statement: $ => choice(
@@ -1685,6 +1688,7 @@ module.exports = function defineGrammar(dialect) {
         repeat(choice(
           alias(token(choice('\\\\', '\\\'')), $.escape_sequence),
           $.string_content,
+          $._single_quote_context,
         )),
         '\'',
       ),
@@ -1874,11 +1878,7 @@ module.exports = function defineGrammar(dialect) {
       comment: $ => choice(
         seq($._slash_comment_start, $._line_comment_body),
         seq($._hash_comment_start, $._hash_comment_body),
-        token(seq(
-          '/*',
-          /[^*]*\*+([^/*][^*]*\*+)*/,
-          '/',
-        )),
+        $._block_comment,
       ),
 
       _slash_comment_start: _ => /\/\//,
