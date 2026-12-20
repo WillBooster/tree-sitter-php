@@ -123,7 +123,7 @@ After changing the grammar or `tree-sitter.json`, run `bun run generate` and com
 - a performance check (`test/unit/performance.test.ts`) that recovering from an error on each line takes linear
   time with both grammars, since consumers parse files while they are being edited. It loads the Wasm builds through
   @willbooster/web-tree-sitter, which `bun run build/ci` rebuilds after regenerating the parsers;
-- a check (`test/unit/runtimeVersion.test.ts`) that `@willbooster/web-tree-sitter` in `package.json` and
+- a check (`script/runtime-version`) that `@willbooster/web-tree-sitter` in `package.json` and
   `willbooster-tree-sitter` in `Cargo.lock` are the same version, since the Wasm tests run on the former and the Rust
   tests, the fuzzer, and the CLI on the latter;
 - tests that load the Wasm builds with @willbooster/web-tree-sitter in Chromium (`test/e2e/browser.test.ts`) and in
