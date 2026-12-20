@@ -35,7 +35,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-php.wasm` and `tree-sitter-php_only.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) versions 33.4.0 through 33.x, which run in Node.js, Bun, browsers, and Cloudflare Workers. In Node.js and Bun, load the grammar from its path:
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) versions `^33.4.0 || ^36.0.3`, which run in Node.js, Bun, browsers, and Cloudflare Workers. In Node.js and Bun, load the grammar from its path:
 
 ```js
 import { fileURLToPath } from 'node:url';
@@ -78,10 +78,10 @@ The package also ships the grammar definitions (`common/define-grammar.js`, `php
 `php_only/grammar.js`) and the node types in `php/src/node-types.json` and `php_only/src/node-types.json`.
 
 In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-php) and on
-[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 33.4.0 through 33.x. This package is tested and fuzzed with 33.4.0:
+[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 36.0.3. This package is tested and fuzzed with 36.0.3:
 
 ```sh
-cargo add willbooster-tree-sitter@33.4.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@36.0.3 --rename tree-sitter
 cargo add willbooster-tree-sitter-php --rename tree-sitter-php
 ```
 
@@ -123,7 +123,7 @@ After changing the grammar or `tree-sitter.json`, run `bun run generate` and com
 - a performance check (`test/unit/performance.test.ts`) that recovering from an error on each line takes linear
   time with both grammars, since consumers parse files while they are being edited. It loads the Wasm builds through
   @willbooster/web-tree-sitter, which `bun run build/ci` rebuilds after regenerating the parsers;
-- a check (`test/unit/runtimeVersion.test.ts`) that `@willbooster/web-tree-sitter` in `package.json` and
+- a check (`script/runtime-version`) that `@willbooster/web-tree-sitter` in `package.json` and
   `willbooster-tree-sitter` in `Cargo.lock` are the same version, since the Wasm tests run on the former and the Rust
   tests, the fuzzer, and the CLI on the latter;
 - tests that load the Wasm builds with @willbooster/web-tree-sitter in Chromium (`test/e2e/browser.test.ts`) and in
