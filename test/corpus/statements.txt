@@ -556,3 +556,52 @@ try {} catch (Object $e) {} catch (Float) {} catch (Foo | String $e) {} catch (i
       type: (type_list (named_type (name)) (named_type (name)) (named_type (name)) (named_type (name)))
       name: (variable_name (name))
       body: (compound_statement))))
+
+==============================
+Halt compiler data
+==============================
+
+<?php
+namespace App;
+$a->__halt_compiler();
+__HALT_COMPILER /* a */ ( ) ;
+?> <?php } /* "
+
+---
+
+(program
+  (php_tag)
+  (namespace_definition
+    name: (namespace_name (name)))
+  (expression_statement
+    (member_call_expression
+      object: (variable_name (name))
+      name: (name)
+      arguments: (arguments)))
+  (halt_compiler_statement))
+
+==============================
+Halt compiler closed by an end tag
+==============================
+
+<p><?php __halt_compiler() ?>
+<?php }
+
+---
+
+(program
+  (text)
+  (php_tag)
+  (halt_compiler_statement))
+
+==============================
+Halt compiler at the end of input
+==============================
+
+<?php
+__halt_compiler();
+---
+
+(program
+  (php_tag)
+  (halt_compiler_statement))

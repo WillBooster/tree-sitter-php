@@ -141,6 +141,7 @@ module.exports = function defineGrammar(dialect) {
       $._expression_open_parenthesis,
       $.cast_type,
       $._void_cast_type,
+      $.halt_compiler_statement,
       $.sentinel_error, // Unused token used to indicate error recovery mode
     ],
 
@@ -240,6 +241,7 @@ module.exports = function defineGrammar(dialect) {
         $.namespace_use_declaration,
         $.global_declaration,
         $.function_static_declaration,
+        $.halt_compiler_statement,
       ),
 
       _statement_list_item: $ => dialect === 'php' ? choice($.statement, $.text_interpolation) : $.statement,

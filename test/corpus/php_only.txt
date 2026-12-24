@@ -58,3 +58,20 @@ class A {
     )
   )
 )
+
+==============================
+Halt compiler data
+:language(php_only)
+==============================
+
+f();
+__halt_compiler(); }{ <?php "
+
+---
+
+(program
+  (expression_statement
+    (function_call_expression
+      (name)
+      (arguments)))
+  (halt_compiler_statement))

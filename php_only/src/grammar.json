@@ -255,6 +255,10 @@
         {
           "type": "SYMBOL",
           "name": "function_static_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "halt_compiler_statement"
         }
       ]
     },
@@ -12075,6 +12079,10 @@
     {
       "type": "SYMBOL",
       "name": "_void_cast_type"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "halt_compiler_statement"
     },
     {
       "type": "SYMBOL",
