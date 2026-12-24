@@ -65,6 +65,7 @@ clone nextcloud https://github.com/nextcloud/server bb9413c29fdaaabdd7b1a0ab008a
 
 # Apache-2.0
 clone tools-cli https://github.com/chajr/tools-cli 9f653e182fde9126a08838282e6a94c163a4ed98 '/src/Console/Installer.php'
+clone GeoIP2-php https://github.com/maxmind/GeoIP2-php 9733829b74ea19fdb15306df43eba2d484969538 '/phar-stub.php'
 
 files=$(mktemp)
 output=$(mktemp)
