@@ -63,9 +63,12 @@ clone symfony https://github.com/symfony/symfony d28321c30f3cbbbb41f8920772b1d33
 clone nextcloud https://github.com/nextcloud/server bb9413c29fdaaabdd7b1a0ab008a3f2e9f3bcccb \
   '/apps/files/lib/**/*.php'
 
+# MIT
+clone boson https://github.com/boson-php/boson b5d86342aced262f41d0a4fe77eb9fbc80ea5747 \
+  '/libs/component/saucer/src/Saucer.php'
+
 # Apache-2.0
 clone tools-cli https://github.com/chajr/tools-cli 9f653e182fde9126a08838282e6a94c163a4ed98 '/src/Console/Installer.php'
-clone GeoIP2-php https://github.com/maxmind/GeoIP2-php 9733829b74ea19fdb15306df43eba2d484969538 '/phar-stub.php'
 
 files=$(mktemp)
 output=$(mktemp)
