@@ -127,7 +127,8 @@ module.exports = function defineGrammar(dialect) {
     ],
 
     // The scanner emits each of these wherever it is valid, even where a token in `unless` should be read instead: a
-    // cast before the parenthesis of `array(INT)`, and a called `readonly` before the modifier of `readonly (A&B)|null`.
+    // cast before the parenthesis of `array(INT)`, a called `readonly` before the modifier of `readonly (A&B)|null`, and
+    // the namespaced name `a\n` in the string `"$a\n"`.
     // It never emits a sign for `++`, `+=`, `->` and the like, and `_short_echo_keyword` only right after `<?=`.
     mergeableExternals: $ => [
       { token: $._expression_open_parenthesis, unless: ['('] },
