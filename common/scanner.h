@@ -21,7 +21,6 @@ enum TokenType {
     QUALIFIED_NAME_PREFIX,
     NAMESPACE_USE_PREFIX,
     NAMESPACE_USE_SEPARATOR,
-    DIRECTIVE_NAME,
     INTERPOLATED_NAME,
     LINE_COMMENT_BODY,
     HASH_COMMENT_BODY,
@@ -382,8 +381,6 @@ static bool scan_comment_tail(TSLexer *lexer, enum TokenType type);
 
 static bool scan_line_comment_body(TSLexer *lexer, bool emit);
 
-static bool scan_directive_name(TSLexer *lexer);
-
 static bool scan_php_open_tag(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_php_keyword(TSLexer *lexer);
@@ -452,14 +449,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_code(scanner, lexer, valid_symbols);
 }
 
-// code-gauge-allow functionNcss -- Code token dispatch shares the slash cursor with semicolon lookahead.
 // code-gauge-allow functionCognitiveComplexity -- Slash lookahead must preserve the original token end for implicit semicolons.
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
-    if (valid_symbols[DIRECTIVE_NAME]) {
-        while (is_php_whitespace(lexer->lookahead)) skip(lexer);
-        if (is_valid_name_start(lexer)) return scan_directive_name(lexer);
-    }
-
     PrefixScanResult prefix = scan_operand_prefix(lexer, valid_symbols);
     if (prefix != NoPrefix) {
         return prefix == PrefixAccepted;
@@ -884,45 +875,6 @@ static bool scan_line_comment_body(TSLexer *lexer, bool emit) {
     if (emit) {
         lexer->mark_end(lexer);
     }
-    return true;
-}
-
-static bool scan_directive_name(TSLexer *lexer) {
-    static const char *const keywords[] = {
-        "abstract", "and", "array", "as", "break", "callable", "case",
-        "catch", "class", "clone", "const", "continue", "declare", "default",
-        "do", "echo", "else", "elseif", "enddeclare", "endfor", "endforeach",
-        "endif", "endswitch", "endwhile", "extends", "final", "finally", "fn",
-        "for", "foreach", "function", "global", "goto", "if", "implements",
-        "include", "include_once", "instanceof", "insteadof", "interface", "match", "namespace",
-        "new", "or", "print", "private", "protected", "public", "readonly",
-        "require", "require_once", "return", "static", "switch", "throw", "trait",
-        "try", "unset", "use", "var", "while", "xor", "yield",
-        "list", "empty", "eval", "isset", "exit", "die", "__halt_compiler",
-        "__line__", "__file__", "__dir__", "__class__", "__trait__", "__method__", "__function__",
-        "__namespace__", "__property__",
-    };
-    char name[32];
-    size_t length = 0;
-    bool overflow = false;
-    do {
-        if (length < sizeof(name) - 1) {
-            name[length++] = lexer->lookahead < 128 ? (char)ascii_tolower(lexer->lookahead) : '\x7f';
-        } else {
-            overflow = true;
-        }
-        advance(lexer);
-    } while (is_valid_name_char(lexer));
-    name[length] = '\0';
-    if (!overflow) {
-        for (size_t index = 0; index < sizeof(keywords) / sizeof(keywords[0]); index++) {
-            if (strcmp(name, keywords[index]) == 0) {
-                return false;
-            }
-        }
-    }
-    lexer->mark_end(lexer);
-    lexer->result_symbol = DIRECTIVE_NAME;
     return true;
 }
 

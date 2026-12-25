@@ -139,14 +139,6 @@ test.each(['php', 'php_only'])('%s preserves operand expressions and rejects a l
       '$x =& match()',
       '$x =& array()',
       '$x =& isset($y)',
-      'isset(list: $x)',
-      'empty(list: $x)',
-      'eval(name: "code")',
-      'isset()',
-      'isset(...$x)',
-      'isset(&$x)',
-      'empty($x,)',
-      'eval("code", "extra")',
     ]) {
       const tree = parser.parse(`<?php ${source};`)!;
       try {

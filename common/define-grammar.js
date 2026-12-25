@@ -16,7 +16,6 @@ const NAME_PATTERN = /[_a-zA-Z\u0080-\u{10ffff}][_a-zA-Z0-9\u0080-\u{10ffff}]*/u
 
 const PREC = {
   COMMA: -1,
-  CAST: -1,
   LOGICAL_OR_2: 1,
   LOGICAL_XOR: 2,
   LOGICAL_AND_2: 3,
@@ -68,8 +67,7 @@ const BASE_RESERVED_KEYWORD_SET = BASE_RESERVED_KEYWORDS.map(keywordToken);
 
 const BOOLEAN_KEYWORDS = ['true', 'false'].map(keywordToken);
 const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].map(keywordToken);
-const [EMPTY, EVAL, ISSET] = ['empty', 'eval', 'isset'].map(keywordToken);
-const EXPRESSION_INTRINSICS = [EMPTY, EVAL, ISSET];
+const EXPRESSION_INTRINSICS = ['empty', 'eval', 'isset'].map(keywordToken);
 const TRAIT_ALIAS_MODIFIERS = ['abstract', 'final', 'private', 'protected', 'public', 'readonly', 'static'];
 
 /**
@@ -97,13 +95,10 @@ module.exports = function defineGrammar(dialect) {
       [$.type, $.union_type, $.intersection_type, $.disjunctive_normal_form_type],
       [$.union_type, $.disjunctive_normal_form_type],
       [$.intersection_type],
-      [$._class_const_type, $._class_const_union_type, $._class_const_intersection_type, $._class_const_dnf_type],
-      [$._class_const_union_type, $._class_const_dnf_type],
       [$.if_statement],
 
       [$.namespace_name],
       [$._following_namespace_name],
-      [$._class_const_namespace_name],
       [$.heredoc_body],
       [$.parenthesized_expression, $.argument],
     ],
@@ -124,7 +119,6 @@ module.exports = function defineGrammar(dialect) {
       $._qualified_name_prefix,
       $._namespace_use_prefix,
       $._namespace_use_separator,
-      $._directive_name,
       $._interpolated_name,
       $._line_comment_body,
       $._hash_comment_body,
@@ -170,7 +164,6 @@ module.exports = function defineGrammar(dialect) {
       $.expression,
       $.primary_expression,
       $.type,
-      $._class_const_type,
       $.literal,
     ],
 
@@ -359,23 +352,6 @@ module.exports = function defineGrammar(dialect) {
         $.relative_name,
       ),
 
-      _class_const_qualified_name: $ => seq(
-        field('prefix', seq(optional('\\'), optional(alias($._class_const_namespace_name, $.namespace_name)), '\\')),
-        $._class_const_namespace_identifier,
-      ),
-
-      _class_const_namespace_name: $ => seq(
-        $._class_const_namespace_identifier,
-        repeat(seq('\\', $._class_const_namespace_identifier)),
-      ),
-
-      _class_const_namespace_identifier: $ => choice(
-        reserved('nothing', $.name),
-        alias($.primitive_type, $.name),
-        alias($._static_type, $.name),
-        alias(choice(...BASE_RESERVED_KEYWORDS.filter(word => !['array', 'callable', 'namespace', 'static', 'yield from'].includes(word)).map(keywordToken)), $.name),
-      ),
-
       namespace_name: $ => seq(
         choice(
           $._unreserved_identifier,
@@ -477,9 +453,7 @@ module.exports = function defineGrammar(dialect) {
 
       const_declaration: $ => seq(
         optional(field('attributes', $.attribute_list)),
-        repeat($._modifier),
         keyword('const'),
-        optional(field('type', $.type)),
         commaSep1(alias($._const_element, $.const_element)),
         $._semicolon,
       ),
@@ -492,7 +466,7 @@ module.exports = function defineGrammar(dialect) {
 
       _class_const_rest: $ => seq(
         keyword('const'),
-        optional(field('type', alias($._class_const_type, $.type))),
+        optional(field('type', $.type)),
         $._class_const_elements,
       ),
 
@@ -740,41 +714,8 @@ module.exports = function defineGrammar(dialect) {
         $.primitive_type,
       ),
 
-      _static_type: _ => prec(-1, keywordToken('static')),
-
-      _class_const_type: $ => choice(
-        $._class_const_types,
-        alias($._class_const_union_type, $.union_type),
-        alias($._class_const_intersection_type, $.intersection_type),
-        alias($._class_const_dnf_type, $.disjunctive_normal_form_type),
-      ),
-
-      _class_const_types: $ => choice(
-        alias($._class_const_named_type, $.named_type),
-        alias($._class_const_optional_type, $.optional_type),
-        $.primitive_type,
-      ),
-
-      _class_const_named_type: $ => choice(
-        alias($._static_type, $.name),
-        reserved('classes', $.name),
-        alias($._class_const_qualified_name, $.qualified_name),
-        $.relative_name,
-      ),
-
-      _class_const_optional_type: $ => seq('?', choice(
-        alias($._class_const_named_type, $.named_type),
-        $.primitive_type,
-      )),
-
-      _class_const_union_type: $ => pipeSep1($._class_const_types),
-      _class_const_intersection_type: $ => ampSep1($._class_const_types),
-      _class_const_dnf_type: $ => prec.dynamic(-1, pipeSep1(choice(
-        seq('(', alias($._class_const_intersection_type, $.intersection_type), ')'),
-        $._class_const_types,
-      ))),
-
       named_type: $ => choice(
+        prec(-1, alias(keywordToken('static'), $.name)),
         reserved('classes', $.name),
         $.qualified_name,
         $.relative_name,
@@ -825,8 +766,7 @@ module.exports = function defineGrammar(dialect) {
         choice(
           reserved('nothing', $.name),
           alias($.primitive_type, $.name),
-          alias($._static_type, $.name),
-          alias(choice(...BASE_RESERVED_KEYWORDS.filter(word => !['array', 'callable', 'static', 'yield from'].includes(word)).map(keywordToken)), $.name),
+          alias(choice(keywordToken('static'), keywordToken('exit'), keywordToken('die'), keywordToken('unset'), keywordToken('namespace')), $.name),
         ),
         '=',
         $.expression,
@@ -863,7 +803,7 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       declare_directive: $ => seq(
-        field('name', alias($._directive_name, $.name)),
+        field('name', $._identifier),
         '=',
         field('value', $.expression),
       ),
@@ -1217,10 +1157,8 @@ module.exports = function defineGrammar(dialect) {
         alias(choice(...IDENTIFIER_TYPE_KEYWORDS), $.name),
         $.array_creation_expression,
         $.print_intrinsic,
-        alias($._single_operand_intrinsic, $.function_call_expression),
-        alias($._isset_call, $.function_call_expression),
+        alias($._intrinsic_call, $.function_call_expression),
         $.exit_expression,
-        alias($._exit_call, $.function_call_expression),
         $.anonymous_function,
         $.arrow_function,
         $.object_creation_expression,
@@ -1287,27 +1225,7 @@ module.exports = function defineGrammar(dialect) {
         ));
       },
 
-      cast_expression: $ => prec(PREC.CAST, seq(
-        field('type', $.cast_type),
-        field('value', choice(
-          $._assignment_expression,
-          $._unary_expression,
-          alias($._cast_exponential_expression, $.binary_expression),
-          $.match_expression,
-          $.yield_expression,
-          $.include_expression,
-          $.include_once_expression,
-          $.require_expression,
-          $.require_once_expression,
-          $.error_suppression_expression,
-        )),
-      )),
-
-      _cast_exponential_expression: $ => prec.right(PREC.EXPONENTIAL, seq(
-        field('left', choice($._unary_expression, $.match_expression, $.reference_assignment_expression)),
-        field('operator', '**'),
-        field('right', $.expression),
-      )),
+      cast_expression: $ => prec(PREC.NEG, seq(field('type', $.cast_type), field('value', $.expression))),
 
       assignment_expression: $ => prec.right(PREC.ASSIGNMENT, seq(
         field('left', choice(
@@ -1444,33 +1362,10 @@ module.exports = function defineGrammar(dialect) {
         ),
       ),
 
-      _exit_call: $ => prec(PREC.CALL, seq(
-        field('function', alias(choice(keywordToken('exit'), keywordToken('die')), $.name)),
+      _intrinsic_call: $ => prec(PREC.CALL, seq(
+        field('function', alias(choice(...EXPRESSION_INTRINSICS, keywordToken('exit'), keywordToken('die')), $.name)),
         field('arguments', $.arguments),
       )),
-
-      _single_operand_intrinsic: $ => prec(PREC.CALL, seq(
-        field('function', alias(choice(EMPTY, EVAL), $.name)),
-        field('arguments', alias($._single_intrinsic_argument, $.arguments)),
-      )),
-
-      _isset_call: $ => prec(PREC.CALL, seq(
-        field('function', alias(ISSET, $.name)),
-        field('arguments', alias($._isset_arguments, $.arguments)),
-      )),
-
-      _single_intrinsic_argument: $ => seq(
-        alias($._expression_open_parenthesis, '('), alias($._intrinsic_argument, $.argument), ')',
-      ),
-
-      _isset_arguments: $ => seq(
-        alias($._expression_open_parenthesis, '('),
-        commaSep1(alias($._intrinsic_argument, $.argument)),
-        optional(','),
-        ')',
-      ),
-
-      _intrinsic_argument: $ => seq($.expression),
 
       function_call_expression: $ => prec(PREC.CALL, seq(
         field('function', choice(
@@ -1516,10 +1411,7 @@ module.exports = function defineGrammar(dialect) {
 
       arguments: $ => seq(
         alias($._expression_open_parenthesis, '('),
-        optional(choice(
-          $.variadic_placeholder,
-          seq(commaSep1($.argument), optional(choice(',', seq(',', $.variadic_placeholder, optional(','))))),
-        )),
+        optional(seq(commaSep1(choice($.argument, $.variadic_placeholder)), optional(','))),
         ')',
       ),
 
