@@ -344,10 +344,6 @@
     "named": true,
     "subtypes": [
       {
-        "type": "disjunctive_normal_form_type",
-        "named": true
-      },
-      {
         "type": "intersection_type",
         "named": true
       },
@@ -906,56 +902,8 @@
         "required": true,
         "types": [
           {
-            "type": "%=",
-            "named": false
-          },
-          {
-            "type": "&=",
-            "named": false
-          },
-          {
-            "type": "**=",
-            "named": false
-          },
-          {
-            "type": "*=",
-            "named": false
-          },
-          {
-            "type": "+=",
-            "named": false
-          },
-          {
-            "type": "-=",
-            "named": false
-          },
-          {
-            "type": ".=",
-            "named": false
-          },
-          {
-            "type": "/=",
-            "named": false
-          },
-          {
-            "type": "<<=",
-            "named": false
-          },
-          {
-            "type": ">>=",
-            "named": false
-          },
-          {
-            "type": "??=",
-            "named": false
-          },
-          {
-            "type": "^=",
-            "named": false
-          },
-          {
-            "type": "|=",
-            "named": false
+            "type": "assignment_operator",
+            "named": true
           }
         ]
       },
@@ -1826,33 +1774,6 @@
       "types": [
         {
           "type": "statement",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "disjunctive_normal_form_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "intersection_type",
-          "named": true
-        },
-        {
-          "type": "named_type",
-          "named": true
-        },
-        {
-          "type": "optional_type",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         }
       ]
@@ -5071,6 +4992,10 @@
       "required": true,
       "types": [
         {
+          "type": "intersection_type",
+          "named": true
+        },
+        {
           "type": "named_type",
           "named": true
         },
@@ -5529,19 +5454,11 @@
     "named": false
   },
   {
-    "type": "%=",
-    "named": false
-  },
-  {
     "type": "&",
     "named": false
   },
   {
     "type": "&&",
-    "named": false
-  },
-  {
-    "type": "&=",
     "named": false
   },
   {
@@ -5565,23 +5482,11 @@
     "named": false
   },
   {
-    "type": "**=",
-    "named": false
-  },
-  {
-    "type": "*=",
-    "named": false
-  },
-  {
     "type": "+",
     "named": false
   },
   {
     "type": "++",
-    "named": false
-  },
-  {
-    "type": "+=",
     "named": false
   },
   {
@@ -5597,10 +5502,6 @@
     "named": false
   },
   {
-    "type": "-=",
-    "named": false
-  },
-  {
     "type": "->",
     "named": false
   },
@@ -5613,15 +5514,7 @@
     "named": false
   },
   {
-    "type": ".=",
-    "named": false
-  },
-  {
     "type": "/",
-    "named": false
-  },
-  {
-    "type": "/=",
     "named": false
   },
   {
@@ -5646,10 +5539,6 @@
   },
   {
     "type": "<<<",
-    "named": false
-  },
-  {
-    "type": "<<=",
     "named": false
   },
   {
@@ -5693,10 +5582,6 @@
     "named": false
   },
   {
-    "type": ">>=",
-    "named": false
-  },
-  {
     "type": "?",
     "named": false
   },
@@ -5706,10 +5591,6 @@
   },
   {
     "type": "??",
-    "named": false
-  },
-  {
-    "type": "??=",
     "named": false
   },
   {
@@ -5789,10 +5670,6 @@
     "named": false
   },
   {
-    "type": "^=",
-    "named": false
-  },
-  {
     "type": "`",
     "named": false
   },
@@ -5811,6 +5688,10 @@
   {
     "type": "as",
     "named": false
+  },
+  {
+    "type": "assignment_operator",
+    "named": true
   },
   {
     "type": "bottom_type",
@@ -6130,10 +6011,6 @@
   },
   {
     "type": "|",
-    "named": false
-  },
-  {
-    "type": "|=",
     "named": false
   },
   {

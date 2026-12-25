@@ -14,9 +14,6 @@
 // https://www.php.net/manual/en/language.variables.basics.php
 const NAME_PATTERN = /[_a-zA-Z\u0080-\u{10ffff}][_a-zA-Z0-9\u0080-\u{10ffff}]*/u;
 
-// PHP lexes a namespaced name as one token, so its parts may be keywords but not separated by whitespace.
-const NAMESPACE_PATH = repeat1(seq('\\', NAME_PATTERN));
-
 const PREC = {
   COMMA: -1,
   LOGICAL_OR_2: 1,
@@ -87,8 +84,7 @@ module.exports = function defineGrammar(dialect) {
       [$._array_destructing_element, $.array_element_initializer],
       [$.primary_expression, $._array_destructing_element],
 
-      [$.type, $.union_type, $.intersection_type, $.disjunctive_normal_form_type],
-      [$.union_type, $.disjunctive_normal_form_type],
+      [$.type, $.intersection_type],
       [$.intersection_type],
 
       [$.parenthesized_expression, $.argument],
@@ -124,11 +120,15 @@ module.exports = function defineGrammar(dialect) {
       $.cast_type,
       $._void_cast_type,
       $.halt_compiler_statement,
+      $.qualified_name,
+      $.relative_name,
+      $.assignment_operator,
       $.sentinel_error, // Unused token used to indicate error recovery mode
     ],
 
     // The scanner emits each of these wherever it is valid, even where a token in `unless` should be read instead: a
-    // cast before the parenthesis of `array(INT)`, and a called `readonly` before the modifier of `readonly (A&B)|null`.
+    // cast before the parenthesis of `array(INT)`, a called `readonly` before the modifier of `readonly (A&B)|null`, and
+    // the namespaced name `a\n` in the string `"$a\n"`.
     // It never emits a sign for `++`, `+=`, `->` and the like, and `_short_echo_keyword` only right after `<?=`.
     mergeableExternals: $ => [
       { token: $._expression_open_parenthesis, unless: ['('] },
@@ -142,6 +142,9 @@ module.exports = function defineGrammar(dialect) {
       { token: $._enum_declaration_keyword, unless: [$.name] },
       { token: $.halt_compiler_statement, unless: [$.name] },
       $._short_echo_keyword,
+      { token: $.qualified_name, unless: [$._immediate_name] },
+      { token: $.relative_name, unless: [$._immediate_name] },
+      $.assignment_operator,
     ],
 
     extras: $ => [$.comment, /[ \t\n\r]/],
@@ -301,10 +304,6 @@ module.exports = function defineGrammar(dialect) {
       _namespace_use_type: _ => choice(keyword('function'), keyword('const')),
 
       _namespace_name: $ => choice($._unreserved_identifier, $.qualified_name),
-
-      qualified_name: _ => token(seq(optional(NAME_PATTERN), NAMESPACE_PATH)),
-
-      relative_name: _ => token(prec(1, seq(/namespace/i, NAMESPACE_PATH))),
 
       _name: $ => choice(
         alias(keywordToken('static'), $.name),
@@ -656,7 +655,6 @@ module.exports = function defineGrammar(dialect) {
         $._types,
         $.union_type,
         $.intersection_type,
-        $.disjunctive_normal_form_type,
       ),
 
       _types: $ => choice(
@@ -682,14 +680,14 @@ module.exports = function defineGrammar(dialect) {
 
       bottom_type: _ => keywordToken('never'),
 
-      union_type: $ => pipeSep1($._types),
+      union_type: $ => seq(
+        $._union_member,
+        repeat1(seq('|', $._union_member)),
+      ),
 
-      intersection_type: $ => ampSep1($._types),
+      _union_member: $ => choice($._types, seq('(', $.intersection_type, ')')),
 
-      disjunctive_normal_form_type: $ => prec.dynamic(-1, pipeSep1(choice(
-        seq('(', $.intersection_type, ')'),
-        $._types,
-      ))),
+      intersection_type: $ => seq($._types, repeat1(seq(token('&'), $._types))),
 
       primitive_type: _ => choice(
         ...IDENTIFIER_TYPE_KEYWORDS,
@@ -1204,21 +1202,7 @@ module.exports = function defineGrammar(dialect) {
 
       augmented_assignment_expression: $ => prec.right(PREC.ASSIGNMENT, seq(
         field('left', $._variable),
-        field('operator', choice(
-          '**=',
-          '*=',
-          '/=',
-          '%=',
-          '+=',
-          '-=',
-          '.=',
-          '<<=',
-          '>>=',
-          '&=',
-          '^=',
-          '|=',
-          '??=',
-        )),
+        field('operator', $.assignment_operator),
         field('right', $.expression),
       )),
 
@@ -1462,13 +1446,13 @@ module.exports = function defineGrammar(dialect) {
       _simple_string_member_access_expression: $ => prec(PREC.MEMBER, seq(
         field('object', $.variable_name),
         '->',
-        field('name', $._unreserved_identifier),
+        field('name', alias($._immediate_name, $.name)),
       )),
 
       _simple_string_nullsafe_member_access_expression: $ => prec(PREC.MEMBER, seq(
         field('object', $.variable_name),
         '?->',
-        field('name', $._unreserved_identifier),
+        field('name', alias($._immediate_name, $.name)),
       )),
 
       _simple_string_subscript_unary_expression: $ => prec.left(seq('-', $.integer)),
@@ -1633,7 +1617,7 @@ module.exports = function defineGrammar(dialect) {
         $.scoped_call_expression,
       ),
 
-      variable_name: $ => seq('$', alias(token.immediate(NAME_PATTERN), $.name)),
+      variable_name: $ => seq('$', alias($._immediate_name, $.name)),
 
       by_ref: $ => seq('&', $._variable),
 
@@ -1719,6 +1703,8 @@ module.exports = function defineGrammar(dialect) {
 
       name: _ => NAME_PATTERN,
 
+      _immediate_name: _ => token.immediate(NAME_PATTERN),
+
       comment: $ => choice(
         seq($._slash_comment_start, $._line_comment_body),
         seq($._hash_comment_start, $._hash_comment_body),
@@ -1773,12 +1759,4 @@ function commaSep(rule) {
  */
 function pipeSep1(rule) {
   return seq(rule, repeat(seq('|', rule)));
-}
-
-/**
- * @param {Rule} rule
- * @returns {SeqRule}
- */
-function ampSep1(rule) {
-  return seq(rule, repeat(seq(token('&'), rule)));
 }

@@ -113,3 +113,71 @@ Shell command
   (php_tag)
   (expression_statement (shell_command_expression (string_content)))
   (expression_statement (shell_command_expression (string_content))))
+
+=========================================
+Backslashes after interpolated names
+=========================================
+
+<?php
+"$a\foo $a->b\bar ${A\B} $a[c]\baz";
+<<<EOT
+$a\foo $a->b\bar
+EOT;
+$a /= $b ??= $c /* x */ / $d // y
+  ?? ī\B;
+
+---
+
+(program
+  (php_tag)
+  (expression_statement
+    (encapsed_string
+      (variable_name
+        (name))
+      (escape_sequence)
+      (string_content)
+      (member_access_expression
+        (variable_name
+          (name))
+        (name))
+      (string_content)
+      (dynamic_variable_name
+        (qualified_name))
+      (string_content)
+      (subscript_expression
+        (variable_name
+          (name))
+        (name))
+      (string_content)))
+  (expression_statement
+    (heredoc
+      (heredoc_start)
+      (heredoc_body
+        (variable_name
+          (name))
+        (escape_sequence)
+        (string_content)
+        (member_access_expression
+          (variable_name
+            (name))
+          (name))
+        (string_content))
+      (heredoc_end)))
+  (expression_statement
+    (augmented_assignment_expression
+      (variable_name
+        (name))
+      (assignment_operator)
+      (augmented_assignment_expression
+        (variable_name
+          (name))
+        (assignment_operator)
+        (binary_expression
+          (binary_expression
+            (variable_name
+              (name))
+            (comment)
+            (variable_name
+              (name)))
+          (comment)
+          (qualified_name))))))

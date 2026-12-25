@@ -1071,62 +1071,84 @@ class User {
     (declaration_list
       (property_declaration
         (visibility_modifier)
-        (visibility_modifier (operation))
+        (visibility_modifier
+          (operation))
         (primitive_type)
         (property_element
-          (variable_name (name))))
+          (variable_name
+            (name))))
       (property_declaration
         (visibility_modifier)
-        (visibility_modifier (operation))
+        (visibility_modifier
+          (operation))
         (static_modifier)
         (primitive_type)
         (property_element
-          (variable_name (name))))
+          (variable_name
+            (name))))
       (property_declaration
-        (visibility_modifier (operation))
-        (disjunctive_normal_form_type
+        (visibility_modifier
+          (operation))
+        (union_type
           (intersection_type
-            (named_type (name))
-            (named_type (name)))
+            (named_type
+              (name))
+            (named_type
+              (name)))
           (primitive_type))
         (property_element
-          (variable_name (name))))
+          (variable_name
+            (name))))
       (property_declaration
         (visibility_modifier)
-        (disjunctive_normal_form_type
+        (union_type
           (intersection_type
-            (named_type (name))
-            (named_type (name)))
+            (named_type
+              (name))
+            (named_type
+              (name)))
           (primitive_type))
         (property_element
-          (variable_name (name))))
+          (variable_name
+            (name))))
       (property_declaration
         (visibility_modifier)
-        (visibility_modifier (operation))
+        (visibility_modifier
+          (operation))
         (primitive_type)
         (property_element
-          (variable_name (name))))
+          (variable_name
+            (name))))
       (property_declaration
-        (visibility_modifier (operation))
+        (visibility_modifier
+          (operation))
         (primitive_type)
         (property_element
-          (variable_name (name))))
+          (variable_name
+            (name))))
       (method_declaration
         (visibility_modifier)
         (name)
         (formal_parameters
           (property_promotion_parameter
-            (visibility_modifier (operation))
+            (visibility_modifier
+              (operation))
             (primitive_type)
-            (variable_name (name)))
+            (variable_name
+              (name)))
           (property_promotion_parameter
-            (visibility_modifier (operation))
-            (named_type (name))
-            (variable_name (name)))
+            (visibility_modifier
+              (operation))
+            (named_type
+              (name))
+            (variable_name
+              (name)))
           (property_promotion_parameter
-            (visibility_modifier (operation))
+            (visibility_modifier
+              (operation))
             (primitive_type)
-            (variable_name (name))))
+            (variable_name
+              (name))))
         (compound_statement)))))
 
 =========================================

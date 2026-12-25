@@ -30,31 +30,42 @@ $a ** $c = $b;
   (php_tag)
   (expression_statement
     (assignment_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (binary_expression
         left: (integer)
         right: (integer))))
   (expression_statement
     (assignment_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (integer)))
   (echo_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (unary_op_expression
-        argument: (variable_name (name)))))
+        argument: (variable_name
+          (name)))))
   (expression_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (augmented_assignment_expression
-        left: (variable_name (name))
-        right: (variable_name (name)))))
+        left: (variable_name
+          (name))
+        operator: (assignment_operator)
+        right: (variable_name
+          (name)))))
   (expression_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (assignment_expression
-        left: (variable_name (name))
-        right: (variable_name (name))))))
+        left: (variable_name
+          (name))
+        right: (variable_name
+          (name))))))
 
 ==========================
 Reserved Identifiers as Names
@@ -127,15 +138,19 @@ Cast expressions in assignments
     (cast_expression
       type: (cast_type)
       value: (assignment_expression
-        left: (variable_name (name))
+        left: (variable_name
+          (name))
         right: (cast_expression
           type: (cast_type)
-          value: (variable_name (name))))))
+          value: (variable_name
+            (name))))))
   (expression_statement
     (cast_expression
       type: (cast_type)
       value: (augmented_assignment_expression
-        left: (variable_name (name))
+        left: (variable_name
+          (name))
+        operator: (assignment_operator)
         right: (integer)))))
 
 =================================
@@ -513,32 +528,42 @@ $i .= "a" . "b";
     (augmented_assignment_expression
       (variable_name
         (name))
+      (assignment_operator)
       (assignment_expression
         (variable_name
           (name))
-        (encapsed_string (string_content)))))
+        (encapsed_string
+          (string_content)))))
   (expression_statement
     (augmented_assignment_expression
       (variable_name
         (name))
+      (assignment_operator)
       (augmented_assignment_expression
         (variable_name
           (name))
+        (assignment_operator)
         (integer))))
   (expression_statement
     (augmented_assignment_expression
       (variable_name
         (name))
+      (assignment_operator)
       (binary_expression
-        (encapsed_string (string_content))
-        (encapsed_string (string_content)))))
+        (encapsed_string
+          (string_content))
+        (encapsed_string
+          (string_content)))))
   (expression_statement
     (binary_expression
-      (encapsed_string (string_content))
+      (encapsed_string
+        (string_content))
       (augmented_assignment_expression
         (variable_name
           (name))
-        (encapsed_string (string_content))))))
+        (assignment_operator)
+        (encapsed_string
+          (string_content))))))
 
 =======================================
 Nested assignemnts
@@ -582,6 +607,7 @@ All binary op precedence levels
           (augmented_assignment_expression
             (variable_name
               (name))
+            (assignment_operator)
             (binary_expression
               (integer)
               (binary_expression
@@ -608,7 +634,7 @@ All binary op precedence levels
                                     (cast_expression
                                       (cast_type)
                                       (integer))
-                                      (name))))))))))))))))))
+                                    (name))))))))))))))))))
   (expression_statement
     (binary_expression
       (binary_expression
@@ -628,7 +654,7 @@ All binary op precedence levels
                                   (cast_expression
                                     (cast_type)
                                     (integer))
-                                    (name))
+                                  (name))
                                 (integer))
                               (integer))
                             (integer))
@@ -642,6 +668,7 @@ All binary op precedence levels
             (augmented_assignment_expression
               (variable_name
                 (name))
+              (assignment_operator)
               (integer)))
           (integer))
         (integer))
@@ -733,31 +760,57 @@ static function &($a) { return $a; };
           (anonymous_function
             parameters: (formal_parameters)
             body: (compound_statement
-              (echo_statement (encapsed_string (string_content)))))))))
+              (echo_statement
+                (encapsed_string
+                  (string_content)))))))))
   (expression_statement
     (function_call_expression
       function: (name)
       arguments: (arguments
         (argument
           (anonymous_function
-            parameters: (formal_parameters (simple_parameter name: (variable_name (name))))
-            (anonymous_function_use_clause (by_ref (variable_name (name))))
-            body: (compound_statement (expression_statement (augmented_assignment_expression
-              left: (variable_name (name))
-              right: (variable_name (name)))))))
-        (argument (integer)))))
+            parameters: (formal_parameters
+              (simple_parameter
+                name: (variable_name
+                  (name))))
+            (anonymous_function_use_clause
+              (by_ref
+                (variable_name
+                  (name))))
+            body: (compound_statement
+              (expression_statement
+                (augmented_assignment_expression
+                  left: (variable_name
+                    (name))
+                  operator: (assignment_operator)
+                  right: (variable_name
+                    (name)))))))
+        (argument
+          (integer)))))
   (expression_statement
     (function_call_expression
       function: (name)
       arguments: (arguments
         (argument
           (anonymous_function
-            parameters: (formal_parameters (simple_parameter name: (variable_name (name))))
-            (anonymous_function_use_clause (by_ref (variable_name (name))))
-            body: (compound_statement (expression_statement (augmented_assignment_expression
-              left: (variable_name (name))
-              right: (variable_name (name)))))))
-        (argument (integer)))))
+            parameters: (formal_parameters
+              (simple_parameter
+                name: (variable_name
+                  (name))))
+            (anonymous_function_use_clause
+              (by_ref
+                (variable_name
+                  (name))))
+            body: (compound_statement
+              (expression_statement
+                (augmented_assignment_expression
+                  left: (variable_name
+                    (name))
+                  operator: (assignment_operator)
+                  right: (variable_name
+                    (name)))))))
+        (argument
+          (integer)))))
   (expression_statement
     (anonymous_function
       static_modifier: (static_modifier)
@@ -804,46 +857,59 @@ throw $exception ??= new Exception();
     (throw_expression
       (object_creation_expression
         (name)
-        (arguments (argument (name))))))
+        (arguments
+          (argument
+            (name))))))
   (expression_statement
     (assignment_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (conditional_expression
         condition: (unary_op_expression
           argument: (function_call_expression
             function: (name)
-            arguments: (arguments (argument (variable_name (name))))))
+            arguments: (arguments
+              (argument
+                (variable_name
+                  (name))))))
         body: (function_call_expression
           function: (name)
-          arguments: (arguments (argument (variable_name (name)))))
+          arguments: (arguments
+            (argument
+              (variable_name
+                (name)))))
         alternative: (throw_expression
           (object_creation_expression
             (name)
             (arguments))))))
   (expression_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (throw_expression
         (object_creation_expression
           (name)
           (arguments)))))
   (expression_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (throw_expression
         (object_creation_expression
           (name)
           (arguments)))))
   (expression_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (throw_expression
         (object_creation_expression
           (name)
           (arguments)))))
   (expression_statement
     (binary_expression
-      left: (variable_name (name))
+      left: (variable_name
+        (name))
       right: (throw_expression
         (object_creation_expression
           (name)
@@ -851,7 +917,8 @@ throw $exception ??= new Exception();
   (expression_statement
     (throw_expression
       (member_call_expression
-        object: (variable_name (name))
+        object: (variable_name
+          (name))
         name: (name)
         arguments: (arguments))))
   (expression_statement
@@ -863,7 +930,8 @@ throw $exception ??= new Exception();
   (expression_statement
     (throw_expression
       (conditional_expression
-        condition: (variable_name (name))
+        condition: (variable_name
+          (name))
         body: (object_creation_expression
           (name)
           (arguments))
@@ -873,14 +941,16 @@ throw $exception ??= new Exception();
   (expression_statement
     (throw_expression
       (binary_expression
-        left: (variable_name (name))
+        left: (variable_name
+          (name))
         right: (object_creation_expression
           (name)
           (arguments)))))
   (expression_statement
     (throw_expression
       (assignment_expression
-        left: (variable_name (name))
+        left: (variable_name
+          (name))
         right: (object_creation_expression
           (name)
           (arguments)))))
@@ -888,8 +958,10 @@ throw $exception ??= new Exception();
     (throw_expression
       (conditional_expression
         condition: (binary_expression
-          left: (variable_name (name))
-          right: (variable_name (name)))
+          left: (variable_name
+            (name))
+          right: (variable_name
+            (name)))
         body: (object_creation_expression
           (name)
           (arguments))
@@ -899,7 +971,9 @@ throw $exception ??= new Exception();
   (expression_statement
     (throw_expression
       (augmented_assignment_expression
-        left: (variable_name (name))
+        left: (variable_name
+          (name))
+        operator: (assignment_operator)
         right: (object_creation_expression
           (name)
           (arguments))))))
@@ -3447,3 +3521,105 @@ echo "$ x";
   (echo_statement
     (encapsed_string
       (string_content))))
+
+================================================================================
+Compound assignment operators
+================================================================================
+
+<?php
+$a **= 2;
+$a *= 2;
+$a /= 2;
+$a %= 2;
+$a += 2;
+$a -= 2;
+$a .= 2;
+$a <<= 2;
+$a >>= 2;
+$a &= 2;
+$a ^= 2;
+$a |= 2;
+$a ??= 2;
+
+--------------------------------------------------------------------------------
+
+(program
+  (php_tag)
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer))))
