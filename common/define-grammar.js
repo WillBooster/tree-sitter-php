@@ -73,9 +73,6 @@ const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].ma
 const EXPRESSION_INTRINSICS = ['empty', 'eval', 'isset'].map(keywordToken);
 const TRAIT_ALIAS_MODIFIERS = ['abstract', 'final', 'private', 'protected', 'public', 'readonly', 'static'];
 
-/**
- * @see https://www.php.net/manual/en/reserved.other-reserved-words.php
- */
 module.exports = function defineGrammar(dialect) {
   if (dialect !== 'php' && dialect !== 'php_only') {
     throw new Error(`Unknown dialect ${dialect}`);
