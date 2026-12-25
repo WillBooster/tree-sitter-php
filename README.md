@@ -35,7 +35,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-php.wasm` and `tree-sitter-php_only.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) versions `^33.4.0 || ^36.0.3 || ^38.0.0`, which run in Node.js, Bun, browsers, and Cloudflare Workers. In Node.js and Bun, load the grammar from its path:
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) versions `^33.4.0 || ^36.0.3 || ^38.0.0 || ^52.0.2`, which run in Node.js, Bun, browsers, and Cloudflare Workers. In Node.js and Bun, load the grammar from its path:
 
 ```js
 import { fileURLToPath } from 'node:url';
@@ -78,10 +78,10 @@ The package also ships the grammar definitions (`common/define-grammar.js`, `php
 `php_only/grammar.js`) and the node types in `php/src/node-types.json` and `php_only/src/node-types.json`.
 
 In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-php) and on
-[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 38.0.0. This package is tested and fuzzed with 38.0.0:
+[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 52.0.2. This package is tested and fuzzed with 52.0.2:
 
 ```sh
-cargo add willbooster-tree-sitter@38.0.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@52.0.2 --rename tree-sitter
 cargo add willbooster-tree-sitter-php --rename tree-sitter-php
 ```
 
