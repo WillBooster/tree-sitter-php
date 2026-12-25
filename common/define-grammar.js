@@ -176,6 +176,8 @@ module.exports = function defineGrammar(dialect) {
 
     word: $ => $.name,
 
+    // Hidden rules such as `_class_header` split a rule between its optional parts. Inlining them repeats the parse states
+    // after each optional part for every combination of the parts before it, which enlarges the Wasm.
     rules: {
       program: $ => {
         if (dialect === 'php') {
@@ -294,6 +296,10 @@ module.exports = function defineGrammar(dialect) {
 
       namespace_use_clause: $ => seq(
         field('type', optional($._namespace_use_type)),
+        $._namespace_use_name,
+      ),
+
+      _namespace_use_name: $ => seq(
         choice($._identifier, alias($._namespace_use_qualified_name, $.qualified_name)),
         optional(seq(keyword('as'), field('alias', $._identifier))),
       ),
@@ -436,15 +442,20 @@ module.exports = function defineGrammar(dialect) {
         $._semicolon,
       ),
 
-      class_declaration: $ => prec.right(seq(
+      class_declaration: $ => seq($._class_header, $._class_body),
+
+      _class_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         repeat($._modifier),
         keyword('class'),
         field('name', reserved('classes', $.name)),
+      ),
+
+      _class_body: $ => seq(
         optional($.base_clause),
         optional($.class_interface_clause),
         field('body', $.declaration_list),
-      )),
+      ),
 
       declaration_list: $ => seq('{', repeat($._member_declaration), '}'),
 
@@ -475,10 +486,17 @@ module.exports = function defineGrammar(dialect) {
 
       _class_const_declaration: $ => seq(
         optional(field('attributes', $.attribute_list)),
-        optional($.final_modifier),
         repeat($._modifier),
+        $._class_const_rest,
+      ),
+
+      _class_const_rest: $ => seq(
         keyword('const'),
         optional(field('type', alias($._class_const_type, $.type))),
+        $._class_const_elements,
+      ),
+
+      _class_const_elements: $ => seq(
         commaSep1(alias($._class_const_element, $.const_element)),
         $._semicolon,
       ),
@@ -514,6 +532,10 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         optional(field('final', $.final_modifier)),
         optional(field('reference_modifier', $.reference_modifier)),
+        $._property_hook_rest,
+      ),
+
+      _property_hook_rest: $ => seq(
         $._identifier,
         optional(field('parameters', $.formal_parameters)),
         $._property_hook_body,
@@ -526,18 +548,23 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       method_declaration: $ => seq(
-        optional(field('attributes', $.attribute_list)),
-        repeat($._modifier),
-        keyword('function'),
-        optional(alias('&', $.reference_modifier)),
-        field('name', $._unreserved_identifier),
-        field('parameters', $.formal_parameters),
-        optional($._return_type),
+        $._method_header,
+        $._signature,
         choice(
           field('body', $.compound_statement),
           $._semicolon,
         ),
       ),
+
+      _method_header: $ => seq(
+        optional(field('attributes', $.attribute_list)),
+        repeat($._modifier),
+        keyword('function'),
+        optional(alias('&', $.reference_modifier)),
+        field('name', $._unreserved_identifier),
+      ),
+
+      _signature: $ => seq(field('parameters', $.formal_parameters), optional($._return_type)),
 
       var_modifier: _ => keywordToken('var'),
       static_modifier: _ => keyword('static'),
@@ -598,18 +625,16 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       function_definition: $ => seq(
+        $._function_header,
+        $._signature,
+        field('body', $.compound_statement),
+      ),
+
+      _function_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         keyword('function'),
         optional($.reference_modifier),
         field('name', choice($._identifier, alias(keywordToken('readonly'), $.name))),
-        field('parameters', $.formal_parameters),
-        optional($._return_type),
-        field('body', $.compound_statement),
-      ),
-
-      anonymous_function: $ => seq(
-        $._anonymous_function_header,
-        field('body', $.compound_statement),
       ),
 
       anonymous_function_use_clause: $ => seq(
@@ -620,14 +645,27 @@ module.exports = function defineGrammar(dialect) {
         ')',
       ),
 
+      anonymous_function: $ => seq($._anonymous_function_header, $._anonymous_function_rest),
+
       _anonymous_function_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         optional(field('static_modifier', $.static_modifier)),
         keyword('function'),
         optional(field('reference_modifier', $.reference_modifier)),
+      ),
+
+      _anonymous_function_rest: $ => seq(
         field('parameters', $.formal_parameters),
         optional($.anonymous_function_use_clause),
         optional($._return_type),
+        field('body', $.compound_statement),
+      ),
+
+      arrow_function: $ => seq(
+        $._arrow_function_header,
+        $._signature,
+        '=>',
+        field('body', $.expression),
       ),
 
       _arrow_function_header: $ => seq(
@@ -635,14 +673,6 @@ module.exports = function defineGrammar(dialect) {
         optional(field('static_modifier', $.static_modifier)),
         keyword('fn'),
         optional(field('reference_modifier', $.reference_modifier)),
-        field('parameters', $.formal_parameters),
-        optional($._return_type),
-      ),
-
-      arrow_function: $ => seq(
-        $._arrow_function_header,
-        '=>',
-        field('body', $.expression),
       ),
 
       formal_parameters: $ => seq(
@@ -682,6 +712,10 @@ module.exports = function defineGrammar(dialect) {
       _simple_parameter: $ => seq(
         field('type', optional($.type)),
         optional(field('reference_modifier', $.reference_modifier)),
+        $._parameter_name,
+      ),
+
+      _parameter_name: $ => seq(
         field('name', $.variable_name),
         optional(seq('=', field('default_value', $.expression))),
       ),
@@ -933,13 +967,7 @@ module.exports = function defineGrammar(dialect) {
 
       for_statement: $ => seq(
         keyword('for'),
-        '(',
-        field('initialize', optional($._for_expressions)),
-        ';',
-        field('condition', optional($._for_condition)),
-        ';',
-        field('update', optional($._for_expressions)),
-        ')',
+        $._for_header,
         choice(
           $._semicolon,
           field('body', $.statement),
@@ -952,15 +980,21 @@ module.exports = function defineGrammar(dialect) {
         ),
       ),
 
-      _for_expressions: $ => choice($._for_expression, alias($._for_sequence, $.sequence_expression)),
+      _for_header: $ => seq(
+        '(',
+        field('initialize', optional($._for_expressions)),
+        ';',
+        field('condition', optional($._for_expressions)),
+        ';',
+        field('update', optional($._for_expressions)),
+        ')',
+      ),
 
-      _for_condition: $ => choice($.expression, alias($._for_condition_sequence, $.sequence_expression)),
+      _for_expressions: $ => choice($._for_expression, alias($._for_sequence, $.sequence_expression)),
 
       _for_expression: $ => choice($.expression, $.void_cast),
 
       _for_sequence: $ => prec(PREC.COMMA, seq($._for_expression, ',', $._for_expressions)),
-
-      _for_condition_sequence: $ => prec(PREC.COMMA, seq($._for_expression, ',', $._for_condition)),
 
       _expressions: $ => choice(
         $.expression,
@@ -1012,11 +1046,15 @@ module.exports = function defineGrammar(dialect) {
           seq(
             field('body', $.colon_block),
             repeat(field('alternative', alias($.else_if_clause_2, $.else_if_clause))),
-            optional(field('alternative', alias($.else_clause_2, $.else_clause))),
-            keyword('endif'),
-            $._semicolon,
+            $._if_end,
           ),
         ),
+      ),
+
+      _if_end: $ => seq(
+        optional(field('alternative', alias($.else_clause_2, $.else_clause))),
+        keyword('endif'),
+        $._semicolon,
       ),
 
       colon_block: $ => seq(
@@ -1165,20 +1203,10 @@ module.exports = function defineGrammar(dialect) {
 
       error_suppression_expression: $ => prec(PREC.NEG, seq('@', $.expression)),
 
-      clone_expression: $ => seq(
+      clone_expression: $ => prec(PREC.NEW, seq(
         keyword('clone'),
-        choice(
-          $._assignment_expression,
-          $._unary_expression,
-          $.match_expression,
-          $.yield_expression,
-          $.include_expression,
-          $.include_once_expression,
-          $.require_expression,
-          $.require_once_expression,
-          field('arguments', $.arguments),
-        ),
-      ),
+        choice($.expression, field('arguments', $.arguments)),
+      )),
 
       primary_expression: $ => choice(
         $._variable,
@@ -1242,15 +1270,14 @@ module.exports = function defineGrammar(dialect) {
         $.parenthesized_expression,
       ),
 
-      anonymous_class: $ => prec.right(seq(
+      anonymous_class: $ => seq($._anonymous_class_header, $._class_body),
+
+      _anonymous_class_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         repeat($._modifier),
         keyword('class'),
         optional($.arguments),
-        optional($.base_clause),
-        optional($.class_interface_clause),
-        field('body', $.declaration_list),
-      )),
+      ),
 
       update_expression: $ => {
         const argument = field('argument', $._variable);
@@ -1710,13 +1737,11 @@ module.exports = function defineGrammar(dialect) {
         optional('"'),
         field('identifier', $.heredoc_start),
         optional(token.immediate('"')),
-        choice(
-          seq(
-            field('value', $.heredoc_body),
-            $._heredoc_new_line,
-          ),
-          field('value', optional($.heredoc_body)),
-        ),
+        $._heredoc_rest,
+      ),
+
+      _heredoc_rest: $ => seq(
+        optional(seq(field('value', $.heredoc_body), optional($._heredoc_new_line))),
         field('end_tag', $.heredoc_end),
       ),
 

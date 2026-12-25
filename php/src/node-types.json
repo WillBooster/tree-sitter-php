@@ -1632,55 +1632,7 @@
       "required": false,
       "types": [
         {
-          "type": "assignment_expression",
-          "named": true
-        },
-        {
-          "type": "augmented_assignment_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "clone_expression",
-          "named": true
-        },
-        {
-          "type": "include_expression",
-          "named": true
-        },
-        {
-          "type": "include_once_expression",
-          "named": true
-        },
-        {
-          "type": "match_expression",
-          "named": true
-        },
-        {
-          "type": "primary_expression",
-          "named": true
-        },
-        {
-          "type": "reference_assignment_expression",
-          "named": true
-        },
-        {
-          "type": "require_expression",
-          "named": true
-        },
-        {
-          "type": "require_once_expression",
-          "named": true
-        },
-        {
-          "type": "unary_op_expression",
-          "named": true
-        },
-        {
-          "type": "yield_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -2353,6 +2305,10 @@
           },
           {
             "type": "sequence_expression",
+            "named": true
+          },
+          {
+            "type": "void_cast",
             "named": true
           }
         ]

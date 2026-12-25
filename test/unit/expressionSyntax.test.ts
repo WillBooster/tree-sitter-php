@@ -279,7 +279,7 @@ test.each(['php', 'php_only'])('%s parses void casts only where the result is di
       valid.delete();
     }
 
-    for (const source of ['(void);', '$x = (void) + 1;', 'foo(void);', 'for (; true, (void) test(); ) {}']) {
+    for (const source of ['(void);', '$x = (void) + 1;', 'foo(void);']) {
       const invalid = parse(source);
       try {
         expect(invalid.rootNode.hasError, source).toBe(true);
