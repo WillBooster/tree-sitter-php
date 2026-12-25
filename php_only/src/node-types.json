@@ -5459,6 +5459,14 @@
         {
           "type": "name",
           "named": true
+        },
+        {
+          "type": "qualified_name",
+          "named": true
+        },
+        {
+          "type": "relative_name",
+          "named": true
         }
       ]
     }

@@ -70,6 +70,12 @@ clone boson https://github.com/boson-php/boson b5d86342aced262f41d0a4fe77eb9fbc8
 # Apache-2.0
 clone tools-cli https://github.com/chajr/tools-cli 9f653e182fde9126a08838282e6a94c163a4ed98 '/src/Console/Installer.php'
 
+# AFL-3.0
+clone ps_mbo https://github.com/PrestaShopCorp/ps_mbo 761320a9d3f2898d42cf42ac1173f6be3027a92b '/src/Traits/UseHooks.php'
+
+# MIT
+clone MiniProgramSDK https://github.com/hillpy/MiniProgramSDK 20b388be3024c621b232dd887bfd3f018e1fec17 '/src/MP.php'
+
 files=$(mktemp)
 output=$(mktemp)
 failures=$(mktemp)

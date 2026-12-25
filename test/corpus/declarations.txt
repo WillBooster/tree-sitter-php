@@ -129,6 +129,34 @@ class AbstractCache
             (name)))))))
 
 ==========================
+Trait precedence over qualified and multiple traits
+==========================
+
+<?php
+class C {
+    use N\A, B, D {
+        N\A::f insteadof B, \N\D;
+    }
+}
+---
+(program
+  (php_tag)
+  (class_declaration
+    name: (name)
+    body: (declaration_list
+      (use_declaration
+        (qualified_name prefix: (namespace_name (name)) (name))
+        (name)
+        (name)
+        (use_list
+          (use_instead_of_clause
+            (class_constant_access_expression
+              (qualified_name prefix: (namespace_name (name)) (name))
+              (name))
+            (name)
+            (qualified_name prefix: (namespace_name (name)) (name))))))))
+
+==========================
 Final trait adaptations and aliases
 ==========================
 
