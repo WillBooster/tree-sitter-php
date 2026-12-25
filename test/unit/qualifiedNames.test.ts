@@ -42,11 +42,6 @@ test.each(['php', 'php_only'])('%s preserves keyword prefixes in qualified expre
             tree.rootNode.descendantsOfType('qualified_name').map((node) => node.text),
             source
           ).toEqual(expected);
-          expect(
-            tree.rootNode
-              .descendantsOfType('qualified_name')
-              .map((node) => node.namedChildren.map((child) => child.text))
-          ).toEqual(expected.map(() => [name, 'Target']));
           expect(tree.rootNode.lastNamedChild?.text).toBe('$following = 1;');
         } finally {
           tree.delete();

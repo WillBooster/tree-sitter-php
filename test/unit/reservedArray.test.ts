@@ -87,7 +87,9 @@ consume(${name}: 1);`;
         const tree = parser.parse(source)!;
         try {
           expect(tree.rootNode.hasError, source).toBe(false);
-          expect(tree.rootNode.descendantsOfType('namespace_name').map((node) => node.text)).toEqual([name]);
+          expect(
+            tree.rootNode.descendantsOfType('namespace_definition').map((node) => node.childForFieldName('name')?.text)
+          ).toEqual([name]);
           expect(
             tree.rootNode.descendantsOfType('method_declaration').map((node) => node.childForFieldName('name')?.text)
           ).toEqual([name]);

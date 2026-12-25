@@ -145,16 +145,16 @@ class C {
     name: (name)
     body: (declaration_list
       (use_declaration
-        (qualified_name prefix: (namespace_name (name)) (name))
+        (qualified_name)
         (name)
         (name)
         (use_list
           (use_instead_of_clause
             (class_constant_access_expression
-              (qualified_name prefix: (namespace_name (name)) (name))
+              (qualified_name)
               (name))
             (name)
-            (qualified_name prefix: (namespace_name (name)) (name))))))))
+            (qualified_name)))))))
 
 ==========================
 Final trait adaptations and aliases
@@ -286,99 +286,56 @@ use const \Foo\{BAR};
 (program
   (php_tag)
   (namespace_definition
-    name: (namespace_name
-      (name)
-      (name)
-      (name)))
+    name: (qualified_name))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))))
+      (qualified_name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))
+      (qualified_name)
       alias: (name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name)))
+      (qualified_name))
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))))
+      (qualified_name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))))
+      (qualified_name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))
+      (qualified_name)
       alias: (name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))))
+      (qualified_name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        prefix: (namespace_name
-          (name)
-          (name))
-        (name))
+      (qualified_name)
       alias: (name)))
   (namespace_use_declaration
-    (namespace_name
-      (name)
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name))
       (namespace_use_clause
         (name))))
   (namespace_use_declaration
-    (namespace_name
-      (name)
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name))
       (namespace_use_clause
         (name))))
   (namespace_use_declaration
-    (namespace_name
-      (name)
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name))
       (namespace_use_clause
         (name))))
   (namespace_use_declaration
-    (namespace_name
-      (name)
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name))
@@ -396,22 +353,19 @@ use const \Foo\{BAR};
         (name)
         alias: (name))))
   (namespace_use_declaration
-    (namespace_name
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name))
       (namespace_use_clause
         (name))))
   (namespace_use_declaration
-    (namespace_name
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name))))
   (namespace_use_declaration
-    (namespace_name
-      (name))
+    (qualified_name)
     body: (namespace_use_group
       (namespace_use_clause
         (name)))))
@@ -432,9 +386,7 @@ namespace Be\ta {
 (program
   (php_tag)
   (namespace_definition
-    name: (namespace_name
-      (name)
-      (name))
+    name: (qualified_name)
     body: (compound_statement
       (class_declaration
         name: (name)
@@ -456,10 +408,7 @@ namespace Foo\Default\Baz;
 (program
   (php_tag)
   (namespace_definition
-    (namespace_name
-      (name)
-      (name)
-      (name))))
+    (qualified_name)))
 
 ==========================
 Relative namespace names
@@ -481,10 +430,7 @@ function test() {
 (program
   (php_tag)
   (namespace_definition
-    (namespace_name
-      (name)
-      (name)
-      (name)))
+    (qualified_name))
   (function_definition
     (name)
     (formal_parameters)
@@ -493,27 +439,19 @@ function test() {
         (assignment_expression
           (variable_name
             (name))
-          (relative_name
-            (name))))
+          (relative_name)))
       (expression_statement
         (assignment_expression
           (variable_name
             (name))
-          (relative_name
-            (namespace_name
-              (name))
-            (name))))
+          (relative_name)))
       (expression_statement
         (object_creation_expression
-          (relative_name
-            (name))
+          (relative_name)
           (arguments)))
       (expression_statement
         (object_creation_expression
-          (relative_name
-            (namespace_name
-              (name))
-            (name))
+          (relative_name)
           (arguments))))))
 
 
@@ -940,10 +878,7 @@ class B {
           (name)))
       (attribute_group
         (attribute
-          (qualified_name
-            prefix: (namespace_name
-              (name))
-            (name))))
+          (qualified_name)))
       (attribute_group
         (attribute
           (name)
@@ -1024,23 +959,14 @@ class B {
         attributes: (attribute_list
           (attribute_group
             (attribute
-              (qualified_name
-                prefix: (namespace_name
-                  (name))
-                (name))
+              (qualified_name)
               parameters: (arguments
                 (argument
                   (object_creation_expression
-                    (qualified_name
-                      prefix: (namespace_name
-                        (name))
-                      (name))))
+                    (qualified_name)))
                 (argument
                   (object_creation_expression
-                    (qualified_name
-                      prefix: (namespace_name
-                        (name))
-                      (name))
+                    (qualified_name)
                     (arguments
                       (argument
                         name: (name)

@@ -572,7 +572,7 @@ __HALT_COMPILER /* a */ ( ) ;
 (program
   (php_tag)
   (namespace_definition
-    name: (namespace_name (name)))
+    name: (name))
   (expression_statement
     (member_call_expression
       object: (variable_name (name))

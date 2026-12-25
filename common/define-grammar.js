@@ -14,6 +14,9 @@
 // https://www.php.net/manual/en/language.variables.basics.php
 const NAME_PATTERN = /[_a-zA-Z\u0080-\u{10ffff}][_a-zA-Z0-9\u0080-\u{10ffff}]*/u;
 
+// PHP lexes a namespaced name as one token, so its parts may be keywords but not separated by whitespace.
+const NAMESPACE_PATH = repeat1(seq('\\', NAME_PATTERN));
+
 const PREC = {
   COMMA: -1,
   LOGICAL_OR_2: 1,
@@ -70,14 +73,6 @@ const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].ma
 const EXPRESSION_INTRINSICS = ['empty', 'eval', 'isset'].map(keywordToken);
 const TRAIT_ALIAS_MODIFIERS = ['abstract', 'final', 'private', 'protected', 'public', 'readonly', 'static'];
 
-/**
- * @see https://www.php.net/manual/en/reserved.other-reserved-words.php
- */
-const OTHER_RESERVED_KEYWORD_SET = [
-  ...IDENTIFIER_TYPE_KEYWORDS,
-  ...['false', 'iterable', 'mixed', 'never', 'null', 'true', 'void'].map(keywordToken),
-];
-
 module.exports = function defineGrammar(dialect) {
   if (dialect !== 'php' && dialect !== 'php_only') {
     throw new Error(`Unknown dialect ${dialect}`);
@@ -97,8 +92,6 @@ module.exports = function defineGrammar(dialect) {
       [$.intersection_type],
       [$.if_statement],
 
-      [$.namespace_name],
-      [$._following_namespace_name],
       [$.heredoc_body],
       [$.parenthesized_expression, $.argument],
     ],
@@ -116,9 +109,6 @@ module.exports = function defineGrammar(dialect) {
       $.heredoc_end,
       $.nowdoc_string,
       $._heredoc_line_start,
-      $._qualified_name_prefix,
-      $._namespace_use_prefix,
-      $._namespace_use_separator,
       $._interpolated_name,
       $._line_comment_body,
       $._hash_comment_body,
@@ -150,7 +140,6 @@ module.exports = function defineGrammar(dialect) {
       { token: $._adjacent_php_blocks, unless: [$.php_end_tag, $._automatic_semicolon] },
       $._plus_sign,
       { token: $._minus_sign, unless: ['-'] },
-      { token: $._qualified_name_prefix, unless: [$.name] },
       { token: $._readonly_call_name, unless: [$.name, keywordToken('readonly')] },
       { token: $._enum_declaration_keyword, unless: [$.name] },
       { token: $.halt_compiler_statement, unless: [$.name] },
@@ -168,10 +157,6 @@ module.exports = function defineGrammar(dialect) {
 
     reserved: {
       global: _ => BASE_RESERVED_KEYWORD_SET,
-      classes: _ => [
-        ...BASE_RESERVED_KEYWORD_SET,
-        ...OTHER_RESERVED_KEYWORD_SET,
-      ],
       nothing: _ => [],
       trait_alias: _ => TRAIT_ALIAS_MODIFIERS.map(keywordToken),
       operand_keywords: _ => [...BASE_RESERVED_KEYWORD_SET, ...EXPRESSION_INTRINSICS],
@@ -288,9 +273,9 @@ module.exports = function defineGrammar(dialect) {
       namespace_definition: $ => seq(
         keyword('namespace'),
         choice(
-          seq(field('name', $.namespace_name), $._semicolon),
+          seq(field('name', $._namespace_name), $._semicolon),
           seq(
-            field('name', optional($.namespace_name)),
+            field('name', optional($._namespace_name)),
             field('body', $.compound_statement),
           ),
         ),
@@ -311,79 +296,29 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       _namespace_use_name: $ => seq(
-        choice($._identifier, alias($._namespace_use_qualified_name, $.qualified_name)),
+        $._namespace_name,
         optional(seq(keyword('as'), field('alias', $._identifier))),
       ),
 
       _namespace_use_type: _ => choice(keyword('function'), keyword('const')),
 
-      _namespace_use_qualified_name: $ => seq(
-        field('prefix', choice(
-          seq('\\', optional(seq(alias($._namespace_use_absolute_namespace_name, $.namespace_name), '\\'))),
-          seq(alias($._namespace_use_namespace_name, $.namespace_name), '\\'),
-        )),
-        $._unreserved_identifier,
-      ),
+      _namespace_name: $ => choice($._unreserved_identifier, $.qualified_name),
 
-      _namespace_use_namespace_name: $ => seq(
-        choice($._identifier, alias($._namespace_use_prefix, $.name)),
-        repeat(seq(alias($._namespace_use_separator, '\\'), $._unreserved_identifier)),
-      ),
+      qualified_name: _ => token(seq(optional(NAME_PATTERN), NAMESPACE_PATH)),
 
-      _namespace_use_absolute_namespace_name: $ => seq(
-        $._unreserved_identifier,
-        repeat(seq(alias($._namespace_use_separator, '\\'), $._unreserved_identifier)),
-      ),
-
-      qualified_name: $ => seq(
-        field('prefix', choice(
-          '\\',
-          seq($.namespace_name, $._qualified_separator),
-          seq('\\', alias($._following_namespace_name, $.namespace_name), $._qualified_separator),
-        )),
-        $._qualified_part,
-      ),
-
-      relative_name: $ => seq(
-        field('prefix', seq(
-          keyword('namespace'),
-          $._qualified_separator,
-          optional(seq(alias($._following_namespace_name, $.namespace_name), $._qualified_separator)),
-        )),
-        $._qualified_part,
-      ),
-
-      _qualified_separator: _ => alias(token.immediate('\\'), '\\'),
-
-      _qualified_part: $ => alias(token.immediate(NAME_PATTERN), $.name),
-
-      _following_namespace_name: $ => seq(
-        $._qualified_part,
-        repeat(seq($._qualified_separator, $._qualified_part)),
-      ),
+      relative_name: _ => token(prec(1, seq(/namespace/i, NAMESPACE_PATH))),
 
       _name: $ => choice(
         alias(keywordToken('static'), $.name),
         alias(choice(...IDENTIFIER_TYPE_KEYWORDS), $.name),
-        reserved('classes', $.name),
+        $.name,
         $.qualified_name,
         $.relative_name,
       ),
 
-      namespace_name: $ => seq(
-        choice(
-          $._unreserved_identifier,
-          alias($._qualified_name_prefix, $.name),
-        ),
-        repeat(seq($._qualified_separator, $._qualified_part)),
-      ),
-
       _namespace_use_group: $ => seq(
         field('type', optional($._namespace_use_type)),
-        choice(
-          seq('\\', alias($._namespace_use_absolute_namespace_name, $.namespace_name)),
-          alias($._namespace_use_namespace_name, $.namespace_name),
-        ),
+        $._namespace_name,
         '\\',
         field('body', $.namespace_use_group),
       ),
@@ -393,14 +328,14 @@ module.exports = function defineGrammar(dialect) {
       trait_declaration: $ => seq(
         optional(field('attributes', $.attribute_list)),
         keyword('trait'),
-        field('name', reserved('classes', $.name)),
+        field('name', $.name),
         field('body', $.declaration_list),
       ),
 
       interface_declaration: $ => seq(
         optional(field('attributes', $.attribute_list)),
         keyword('interface'),
-        field('name', reserved('classes', $.name)),
+        field('name', $.name),
         optional($.base_clause),
         field('body', $.declaration_list),
       ),
@@ -413,7 +348,7 @@ module.exports = function defineGrammar(dialect) {
       enum_declaration: $ => prec.right(seq(
         optional(field('attributes', $.attribute_list)),
         alias($._enum_declaration_keyword, 'enum'),
-        field('name', reserved('classes', $.name)),
+        field('name', $.name),
         optional(seq(':', alias(choice(keywordToken('string'), keywordToken('int')), $.primitive_type))),
         optional($.class_interface_clause),
         field('body', $.enum_declaration_list),
@@ -442,7 +377,7 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         repeat($._modifier),
         keyword('class'),
-        field('name', reserved('classes', $.name)),
+        field('name', $.name),
       ),
 
       _class_body: $ => seq(
@@ -734,7 +669,7 @@ module.exports = function defineGrammar(dialect) {
 
       named_type: $ => choice(
         prec(-1, alias(keywordToken('static'), $.name)),
-        reserved('classes', $.name),
+        $.name,
         $.qualified_name,
         $.relative_name,
       ),

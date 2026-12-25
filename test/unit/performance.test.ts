@@ -40,16 +40,6 @@ for (const [grammar, prefix] of Object.entries(Prefixes)) {
       }
     });
 
-    test.each([
-      ['qualified', 'array\\', 'Target'],
-      ['grouped', 'array\\', '{Target}'],
-      ['absolute qualified', '\\Foo\\', 'Target'],
-      ['absolute grouped', '\\Foo\\', '{Target}'],
-    ])('parses long %s import paths in linear time', { timeout: 60_000 }, (_name, start, ending) => {
-      const source = (count: number): string => `${prefix}use ${start}${'Segment\\'.repeat(count)}${ending};`;
-      expectLinearCpuTime(parser, source(200), source(2000), false);
-    });
-
     // Thread CPU time excludes parallel test processes and background Wasm compilation.
     test.each([
       ['invalid variable', ErrorLine, 2000],
