@@ -588,6 +588,57 @@ Bug: #113
       (string_content))))
 
 ==========================
+Heredoc lines that look like comments
+==========================
+
+<?php
+
+<<<EOT
+first
+# last $a
+EOT;
+
+<<<EOT
+first
+// last
+EOT;
+
+<<<EOT
+# only
+
+$a
+
+EOT;
+
+---
+
+(program
+  (php_tag)
+  (expression_statement
+    (heredoc
+      (heredoc_start)
+      (heredoc_body
+        (string_content)
+        (variable_name
+          (name)))
+      (heredoc_end)))
+  (expression_statement
+    (heredoc
+      (heredoc_start)
+      (heredoc_body
+        (string_content))
+      (heredoc_end)))
+  (expression_statement
+    (heredoc
+      (heredoc_start)
+      (heredoc_body
+        (string_content)
+        (variable_name
+          (name))
+        (string_content))
+      (heredoc_end))))
+
+==========================
 Heredocs
 ==========================
 
@@ -674,9 +725,6 @@ EOF;
 
 EOF;
 
-// this should not be parsed as valid but it is
-<<<EOF EOF;
-
 <<<EOT
  \$
 EOT;
@@ -760,13 +808,14 @@ EOL;
       identifier: (heredoc_start)
       value: (heredoc_body
         (string_content)
-        (string_content)
         (variable_name
           (name))
+        (string_content)
         (member_access_expression
           object: (variable_name
             (name))
           name: (name))
+        (string_content)
         (subscript_expression
           (member_call_expression
             object: (variable_name
@@ -836,7 +885,6 @@ EOL;
     (heredoc
       identifier: (heredoc_start)
       value: (heredoc_body
-        (string_content)
         (string_content))
       end_tag: (heredoc_end)))
   (expression_statement
@@ -846,11 +894,8 @@ EOL;
   (expression_statement
     (heredoc
       identifier: (heredoc_start)
-      end_tag: (heredoc_end)))
-  (comment)
-  (expression_statement
-    (heredoc
-      identifier: (heredoc_start)
+      value: (heredoc_body
+        (string_content))
       end_tag: (heredoc_end)))
   (expression_statement
     (heredoc
@@ -887,7 +932,6 @@ EOL;
           (name))
         (string_content)
         (string_content)
-        (string_content)
         (variable_name
           (name))
         (string_content))
@@ -900,7 +944,6 @@ EOL;
         (variable_name
           (name))
         (string_content)
-        (string_content)
         (variable_name
           (name))
         (string_content))
@@ -912,7 +955,6 @@ EOL;
         (string_content)
         (variable_name
           (name))
-        (string_content)
         (string_content)
         (variable_name
           (name))
@@ -945,9 +987,6 @@ EOF;
 
 
 EOF;
-
-// this should not be parsed as valid but it is
-<<<'EOF' EOF;
 
 <<< 'EOF'
 \x0b, \x0c or \x0d
@@ -1006,15 +1045,6 @@ EOF;
   (expression_statement
     (nowdoc
       identifier: (heredoc_start)
-      end_tag: (heredoc_end)))
-  (comment)
-  (expression_statement
-    (nowdoc
-      identifier: (heredoc_start)
-      end_tag: (heredoc_end)))
-  (expression_statement
-    (nowdoc
-      identifier: (heredoc_start)
       value: (nowdoc_body
         (nowdoc_string))
       end_tag: (heredoc_end)))
@@ -1040,8 +1070,12 @@ EOF;
     (nowdoc
       identifier: (heredoc_start)
       value: (nowdoc_body
-        (nowdoc_string)
-        (nowdoc_string)
+        (nowdoc_string))
+      end_tag: (heredoc_end)))
+  (expression_statement
+    (nowdoc
+      identifier: (heredoc_start)
+      value: (nowdoc_body
         (nowdoc_string))
       end_tag: (heredoc_end)))
   (expression_statement

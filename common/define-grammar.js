@@ -91,7 +91,6 @@ module.exports = function defineGrammar(dialect) {
       [$.union_type, $.disjunctive_normal_form_type],
       [$.intersection_type],
 
-      [$.heredoc_body],
       [$.parenthesized_expression, $.argument],
     ],
 
@@ -107,7 +106,7 @@ module.exports = function defineGrammar(dialect) {
       $.heredoc_start,
       $.heredoc_end,
       $.nowdoc_string,
-      $._heredoc_line_start,
+      $._heredoc_first_line_break,
       $._interpolated_name,
       $._line_comment_body,
       $._hash_comment_body,
@@ -1565,48 +1564,25 @@ module.exports = function defineGrammar(dialect) {
 
       string_content: _ => prec.right(repeat1(token.immediate(prec(1, /\\?[^'\\]+/)))),
 
-      heredoc_body: $ => seq(
-        $._heredoc_new_line,
-        repeat1(prec.right(seq(
-          optional($._heredoc_new_line),
-          $._interpolated_string_body_heredoc,
-        ))),
-      ),
+      heredoc_body: $ => $._interpolated_string_body_heredoc,
 
       heredoc: $ => seq(
         token('<<<'),
         optional('"'),
         field('identifier', $.heredoc_start),
         optional(token.immediate('"')),
-        $._heredoc_rest,
-      ),
-
-      _heredoc_rest: $ => seq(
-        optional(seq(field('value', $.heredoc_body), optional($._heredoc_new_line))),
+        optional(seq($._heredoc_first_line_break, optional(field('value', $.heredoc_body)))),
         field('end_tag', $.heredoc_end),
       ),
 
-      _heredoc_new_line: $ => seq($._new_line, $._heredoc_line_start),
-
-      _new_line: _ => /\r?\n|\r/,
-
-      nowdoc_body: $ => seq(
-        $._new_line,
-        repeat1($.nowdoc_string),
-      ),
+      nowdoc_body: $ => $.nowdoc_string,
 
       nowdoc: $ => seq(
         token('<<<'),
         '\'',
         field('identifier', $.heredoc_start),
         token.immediate('\''),
-        choice(
-          seq(
-            field('value', $.nowdoc_body),
-            $._new_line,
-          ),
-          field('value', optional($.nowdoc_body)),
-        ),
+        optional(seq($._heredoc_first_line_break, optional(field('value', $.nowdoc_body)))),
         field('end_tag', $.heredoc_end),
       ),
 
