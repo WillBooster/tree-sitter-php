@@ -216,17 +216,16 @@ static bool close_heredoc(Scanner *scanner, TSLexer *lexer, const bool *valid_sy
 
 static bool scan_nowdoc_string(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     for (bool has_content = false;; has_content = true) {
-        lexer->mark_end(lexer);
-        if (is_line_break(lexer->lookahead)) {
-            TSLexerCheckpoint label;
-            advance_line_break(lexer);
-            if (scan_closing_line(scanner, lexer, &label)) {
-                return has_content || close_heredoc(scanner, lexer, valid_symbols, &label);
-            }
-        } else if (lexer->lookahead == 0 && lexer->eof(lexer)) {
-            return has_content;
-        } else {
+        while (!is_line_break(lexer->lookahead) && (lexer->lookahead != 0 || !lexer->eof(lexer))) {
             advance(lexer);
+            has_content = true;
+        }
+        lexer->mark_end(lexer);
+        if (lexer->eof(lexer)) return has_content;
+        TSLexerCheckpoint label;
+        advance_line_break(lexer);
+        if (scan_closing_line(scanner, lexer, &label)) {
+            return has_content || close_heredoc(scanner, lexer, valid_symbols, &label);
         }
     }
 }
