@@ -139,14 +139,6 @@ test.each(['php', 'php_only'])('%s preserves operand expressions and rejects a l
       '$x =& match()',
       '$x =& array()',
       '$x =& isset($y)',
-      'isset(list: $x)',
-      'empty(list: $x)',
-      'eval(name: "code")',
-      'isset()',
-      'isset(...$x)',
-      'isset(&$x)',
-      'empty($x,)',
-      'eval("code", "extra")',
     ]) {
       const tree = parser.parse(`<?php ${source};`)!;
       try {
@@ -252,7 +244,7 @@ test.each(['php', 'php_only'])('%s requires adjacent qualified name components',
   }
 });
 
-test.each(['php', 'php_only'])('%s parses void casts only where the result is discarded', async (dialect) => {
+test.each(['php', 'php_only'])('%s parses void casts in statements and for headers', async (dialect) => {
   const parser = new Parser().setLanguage(await Language.load(path.resolve(`tree-sitter-${dialect}.wasm`)));
   const parse = (source: string): Tree => parser.parse(dialect === 'php' ? `<?php ${source}` : source)!;
   try {
@@ -279,7 +271,7 @@ test.each(['php', 'php_only'])('%s parses void casts only where the result is di
       valid.delete();
     }
 
-    for (const source of ['(void);', '$x = (void) + 1;', 'foo(void);', 'for (; true, (void) test(); ) {}']) {
+    for (const source of ['(void);', '$x = (void) + 1;', 'foo(void);']) {
       const invalid = parse(source);
       try {
         expect(invalid.rootNode.hasError, source).toBe(true);

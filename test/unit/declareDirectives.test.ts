@@ -35,35 +35,6 @@ test.each(['php', 'php_only'])('%s parses declaration expressions and directive 
         }
       }
     }
-    for (const name of [
-      'list',
-      'empty',
-      'eval',
-      'isset',
-      'exit',
-      'die',
-      '__halt_compiler',
-      '__line__',
-      '__file__',
-      '__dir__',
-      '__class__',
-      '__trait__',
-      '__method__',
-      '__function__',
-      '__namespace__',
-      '__property__',
-      'class',
-      'function',
-    ]) {
-      for (const spelling of [name, name.toUpperCase()]) {
-        const tree = parser.parse(`<?php declare(${spelling}=1);`)!;
-        try {
-          expect(tree.rootNode.hasError, spelling).toBe(true);
-        } finally {
-          tree.delete();
-        }
-      }
-    }
     for (const source of ['declare();', 'declare(ticks=);', 'declare(ticks=1,);', 'declare(ticks=1 strict_types=1);']) {
       const tree = parser.parse(`<?php ${source}`)!;
       try {

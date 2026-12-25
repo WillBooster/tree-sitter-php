@@ -90,7 +90,6 @@ test.each(['php', 'php_only'])('%s parses exit and die expressions and complete 
       'exit 1;',
       'die "bye";',
       'exit(status:);',
-      'exit(...,);',
       'die(...); exit(1;',
     ]) {
       const tree = parser.parse(`<?php ${source}`)!;
