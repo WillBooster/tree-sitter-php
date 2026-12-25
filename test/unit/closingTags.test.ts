@@ -61,10 +61,12 @@ test('keeps statements in their PHP blocks after implicit semicolons', async () 
   try {
     expect(tree.rootNode.hasError).toBe(false);
     expect(
-      tree.rootNode.descendantsOfType('return_statement').map((node) => [node.text, node.namedChildCount])
+      tree.rootNode
+        .descendantsOfType('return_statement')
+        .map((node) => [node.text, node.namedChildren.map((child) => child.type)])
     ).toEqual([
-      ['return', 0],
-      ['return', 0],
+      ['return', []],
+      ['return // trailing', ['comment']],
     ]);
     expect(
       tree.rootNode.descendantsOfType('expression_statement').map((node) => [node.text, node.parent?.type])

@@ -40,10 +40,21 @@ for (const [grammar, prefix] of Object.entries(Prefixes)) {
       }
     });
 
+    test.each([
+      ['line comments inside an expression', (count: number) => `${prefix}$a = [1\n${'// x\n'.repeat(count)}];\n`],
+      [
+        'nested if-else statements',
+        (count: number) => `${prefix}${'if ($a) '.repeat(count)}b();${' else c();'.repeat(count)}\n`,
+      ],
+    ])('parses %s in linear time', { timeout: 60_000 }, (_name, source) => {
+      expectLinearCpuTime(parser, source(400), source(4000), false);
+    });
+
     // Thread CPU time excludes parallel test processes and background Wasm compilation.
     test.each([
       ['invalid variable', ErrorLine, 2000],
       ['non-ASCII identifier', '\u00A0\n', 1000],
+      ['unterminated nowdoc', "$a = <<<'A'\n", 1000],
     ])('recovers from repeated %s lines in linear time', { timeout: 60_000 }, (_name, line, count) => {
       const small = prefix + line.repeat(count);
       const large = prefix + line.repeat(count * 10);

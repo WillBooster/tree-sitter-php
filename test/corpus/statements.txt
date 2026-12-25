@@ -605,3 +605,69 @@ __halt_compiler();
 (program
   (php_tag)
   (halt_compiler_statement))
+
+=========================================
+Else belongs to the nearest if
+=========================================
+
+<?php
+if ($a)
+    if ($b) f();
+    else g();
+if ($a)
+    foreach ($b as $c)
+        if ($c) f();
+        elseif ($d) g();
+        else h();
+
+---
+
+(program
+  (php_tag)
+  (if_statement
+    (parenthesized_expression
+      (variable_name
+        (name)))
+    (if_statement
+      (parenthesized_expression
+        (variable_name
+          (name)))
+      (expression_statement
+        (function_call_expression
+          (name)
+          (arguments)))
+      (else_clause
+        (expression_statement
+          (function_call_expression
+            (name)
+            (arguments))))))
+  (if_statement
+    (parenthesized_expression
+      (variable_name
+        (name)))
+    (foreach_statement
+      (variable_name
+        (name))
+      (variable_name
+        (name))
+      (if_statement
+        (parenthesized_expression
+          (variable_name
+            (name)))
+        (expression_statement
+          (function_call_expression
+            (name)
+            (arguments)))
+        (else_if_clause
+          (parenthesized_expression
+            (variable_name
+              (name)))
+          (expression_statement
+            (function_call_expression
+              (name)
+              (arguments))))
+        (else_clause
+          (expression_statement
+            (function_call_expression
+              (name)
+              (arguments))))))))
