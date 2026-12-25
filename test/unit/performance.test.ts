@@ -40,6 +40,16 @@ for (const [grammar, prefix] of Object.entries(Prefixes)) {
       }
     });
 
+    test.each([
+      ['line comments inside an expression', (count: number) => `${prefix}$a = [1\n${'// x\n'.repeat(count)}];\n`],
+      [
+        'nested if-else statements',
+        (count: number) => `${prefix}${'if ($a) '.repeat(count)}b();${' else c();'.repeat(count)}\n`,
+      ],
+    ])('parses %s in linear time', { timeout: 60_000 }, (_name, source) => {
+      expectLinearCpuTime(parser, source(400), source(4000), false);
+    });
+
     // Thread CPU time excludes parallel test processes and background Wasm compilation.
     test.each([
       ['invalid variable', ErrorLine, 2000],

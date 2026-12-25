@@ -90,7 +90,6 @@ module.exports = function defineGrammar(dialect) {
       [$.type, $.union_type, $.intersection_type, $.disjunctive_normal_form_type],
       [$.union_type, $.disjunctive_normal_form_type],
       [$.intersection_type],
-      [$.if_statement],
 
       [$.heredoc_body],
       [$.parenthesized_expression, $.argument],
@@ -926,7 +925,7 @@ module.exports = function defineGrammar(dialect) {
         $.list_literal,
       ),
 
-      if_statement: $ => seq(
+      if_statement: $ => prec.right(seq(
         keyword('if'),
         field('condition', $.parenthesized_expression),
         choice(
@@ -941,7 +940,7 @@ module.exports = function defineGrammar(dialect) {
             $._if_end,
           ),
         ),
-      ),
+      )),
 
       _if_end: $ => seq(
         optional(field('alternative', alias($.else_clause_2, $.else_clause))),

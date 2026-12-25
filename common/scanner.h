@@ -450,21 +450,18 @@ static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbol
 
     if (valid_symbols[EOF_TOKEN]) return scan_eof(lexer);
 
-    bool allow_block = valid_symbols[BLOCK_COMMENT] && (PHP_ONLY || !valid_symbols[PHP_TAG]) &&
-                       !valid_symbols[SINGLE_QUOTE_CONTEXT];
-    for (;;) {
-        while (is_php_whitespace(lexer->lookahead)) advance(lexer);
-        if (lexer->lookahead != '/') break;
+    while (is_php_whitespace(lexer->lookahead)) advance(lexer);
+    if (lexer->lookahead == '/') {
+        if (!valid_symbols[BLOCK_COMMENT] || (!PHP_ONLY && valid_symbols[PHP_TAG]) ||
+            valid_symbols[SINGLE_QUOTE_CONTEXT]) {
+            return false;
+        }
         TSLexerCheckpoint start;
         lexer->get_checkpoint(lexer, &start);
         advance(lexer);
-        if (allow_block && lexer->lookahead == '*') {
-            lexer->mark_start(lexer, &start);
-            return scan_block_comment(lexer);
-        }
-        if (lexer->lookahead != '/') return false;
-        allow_block = false;
-        while (lexer->lookahead != 0 && lexer->lookahead != '\n') advance(lexer);
+        if (lexer->lookahead != '*') return false;
+        lexer->mark_start(lexer, &start);
+        return scan_block_comment(lexer);
     }
 
     if (valid_symbols[HEREDOC_START]) {

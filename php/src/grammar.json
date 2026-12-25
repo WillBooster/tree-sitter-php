@@ -4638,104 +4638,108 @@
       ]
     },
     "if_statement": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "IF"
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "IF"
+            },
+            "named": false,
+            "value": "if"
           },
-          "named": false,
-          "value": "if"
-        },
-        {
-          "type": "FIELD",
-          "name": "condition",
-          "content": {
-            "type": "SYMBOL",
-            "name": "parenthesized_expression"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "body",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_required_statement"
-                  }
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
+          {
+            "type": "FIELD",
+            "name": "condition",
+            "content": {
+              "type": "SYMBOL",
+              "name": "parenthesized_expression"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
                     "type": "FIELD",
-                    "name": "alternative",
+                    "name": "body",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "else_if_clause"
+                      "name": "_required_statement"
                     }
-                  }
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
+                  },
+                  {
+                    "type": "REPEAT",
+                    "content": {
                       "type": "FIELD",
                       "name": "alternative",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "else_clause"
+                        "name": "else_if_clause"
                       }
-                    },
-                    {
-                      "type": "BLANK"
                     }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "body",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "colon_block"
-                  }
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "FIELD",
-                    "name": "alternative",
-                    "content": {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "else_if_clause_2"
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "FIELD",
+                        "name": "alternative",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "else_clause"
+                        }
                       },
-                      "named": true,
-                      "value": "else_if_clause"
-                    }
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
                   }
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_if_end"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+                ]
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "body",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "colon_block"
+                    }
+                  },
+                  {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "FIELD",
+                      "name": "alternative",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "else_if_clause_2"
+                        },
+                        "named": true,
+                        "value": "else_if_clause"
+                      }
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_if_end"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     "_if_end": {
       "type": "SEQ",
@@ -10431,9 +10435,6 @@
     ],
     [
       "intersection_type"
-    ],
-    [
-      "if_statement"
     ],
     [
       "heredoc_body"
