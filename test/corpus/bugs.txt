@@ -355,10 +355,7 @@ enum Status {
       (const_declaration
         (visibility_modifier)
         (named_type
-          (qualified_name
-            (namespace_name
-              (name))
-            (name)))
+          (qualified_name))
         (const_element
           (name)
           (name)))))
@@ -571,20 +568,14 @@ function f(static\X $x): static\X {}
       (const_declaration
         (visibility_modifier)
         (named_type
-          (qualified_name
-            (namespace_name
-              (name))
-            (name)))
+          (qualified_name))
         (const_element
           (name)
           (integer)))
       (const_declaration
         (visibility_modifier)
         (named_type
-          (qualified_name
-            (namespace_name
-              (name))
-            (name)))
+          (qualified_name))
         (const_element
           (name)
           (integer)))
@@ -593,10 +584,7 @@ function f(static\X $x): static\X {}
         (disjunctive_normal_form_type
           (intersection_type
             (named_type
-              (qualified_name
-                (namespace_name
-                  (name))
-                (name)))
+              (qualified_name))
             (named_type
               (name)))
           (named_type
@@ -609,17 +597,11 @@ function f(static\X $x): static\X {}
     (formal_parameters
       (simple_parameter
         (named_type
-          (qualified_name
-            (namespace_name
-              (name))
-            (name)))
+          (qualified_name))
         (variable_name
           (name))))
     (named_type
-      (qualified_name
-        (namespace_name
-          (name))
-        (name)))
+      (qualified_name))
     (compound_statement)))
 
 =========================================
@@ -641,18 +623,13 @@ class C {
     (declaration_list
       (const_declaration
         (named_type
-          (qualified_name
-            (name)))
+          (qualified_name))
         (const_element
           (name)
           (name)))
       (const_declaration
         (named_type
-          (qualified_name
-            (namespace_name
-              (name)
-              (name))
-            (name)))
+          (qualified_name))
         (const_element
           (name)
           (name))))))
@@ -677,30 +654,20 @@ use function \other;
       (name)
       (arguments
         (argument
-          (qualified_name
-            (namespace_name (name))
-            (name)))
+          (qualified_name))
         (argument
-          (qualified_name
-            (namespace_name (name))
-            (name)))
+          (qualified_name))
         (argument
-          (qualified_name
-            (namespace_name (name))
-            (name))))))
+          (qualified_name)))))
   (expression_statement
     (assignment_expression
       (variable_name (name))
       (function_call_expression
-        (qualified_name
-          (namespace_name (name))
-          (name))
+        (qualified_name)
         (arguments))))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name
-        (namespace_name (name))
-        (name))))
+      (qualified_name)))
   (namespace_use_declaration
     (namespace_use_clause
-      (qualified_name (name)))))
+      (qualified_name))))

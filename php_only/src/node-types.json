@@ -3334,26 +3334,15 @@
         "required": false,
         "types": [
           {
-            "type": "namespace_name",
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
             "named": true
           }
         ]
       }
-    }
-  },
-  {
-    "type": "namespace_name",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "name",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3434,11 +3423,15 @@
       "required": true,
       "types": [
         {
-          "type": "namespace_name",
+          "type": "name",
           "named": true
         },
         {
           "type": "namespace_use_clause",
+          "named": true
+        },
+        {
+          "type": "qualified_name",
           "named": true
         }
       ]
@@ -4197,36 +4190,6 @@
     }
   },
   {
-    "type": "qualified_name",
-    "named": true,
-    "fields": {
-      "prefix": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "\\",
-            "named": false
-          },
-          {
-            "type": "namespace_name",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "name",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "readonly_modifier",
     "named": true,
     "fields": {}
@@ -4333,40 +4296,6 @@
     "type": "reference_modifier",
     "named": true,
     "fields": {}
-  },
-  {
-    "type": "relative_name",
-    "named": true,
-    "fields": {
-      "prefix": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "\\",
-            "named": false
-          },
-          {
-            "type": "namespace",
-            "named": false
-          },
-          {
-            "type": "namespace_name",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "name",
-          "named": true
-        }
-      ]
-    }
   },
   {
     "type": "relative_scope",
@@ -6124,8 +6053,16 @@
     "named": false
   },
   {
+    "type": "qualified_name",
+    "named": true
+  },
+  {
     "type": "readonly",
     "named": false
+  },
+  {
+    "type": "relative_name",
+    "named": true
   },
   {
     "type": "require",

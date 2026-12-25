@@ -457,7 +457,7 @@
                   "name": "name",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "namespace_name"
+                    "name": "_namespace_name"
                   }
                 },
                 {
@@ -477,7 +477,7 @@
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "namespace_name"
+                        "name": "_namespace_name"
                       },
                       {
                         "type": "BLANK"
@@ -580,22 +580,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_namespace_use_qualified_name"
-              },
-              "named": true,
-              "value": "qualified_name"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_namespace_name"
         },
         {
           "type": "CHOICE",
@@ -652,178 +638,73 @@
         }
       ]
     },
-    "_namespace_use_qualified_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "prefix",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "\\"
-                  },
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SEQ",
-                        "members": [
-                          {
-                            "type": "ALIAS",
-                            "content": {
-                              "type": "SYMBOL",
-                              "name": "_namespace_use_absolute_namespace_name"
-                            },
-                            "named": true,
-                            "value": "namespace_name"
-                          },
-                          {
-                            "type": "STRING",
-                            "value": "\\"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_namespace_use_namespace_name"
-                    },
-                    "named": true,
-                    "value": "namespace_name"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "\\"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_unreserved_identifier"
-        }
-      ]
-    },
-    "_namespace_use_namespace_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_namespace_use_prefix"
-              },
-              "named": true,
-              "value": "name"
-            }
-          ]
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_namespace_use_separator"
-                },
-                "named": false,
-                "value": "\\"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_unreserved_identifier"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "_namespace_use_absolute_namespace_name": {
-      "type": "SEQ",
+    "_namespace_name": {
+      "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
           "name": "_unreserved_identifier"
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_namespace_use_separator"
-                },
-                "named": false,
-                "value": "\\"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_unreserved_identifier"
-              }
-            ]
-          }
+          "type": "SYMBOL",
+          "name": "qualified_name"
         }
       ]
     },
     "qualified_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "prefix",
-          "content": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "\\"
+                "type": "PATTERN",
+                "value": "[_a-zA-Z\\u0080-\\u{10ffff}][_a-zA-Z0-9\\u0080-\\u{10ffff}]*",
+                "flags": "u"
               },
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "namespace_name"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_qualified_separator"
-                  }
-                ]
-              },
-              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "\\"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[_a-zA-Z\\u0080-\\u{10ffff}][_a-zA-Z0-9\\u0080-\\u{10ffff}]*",
+                  "flags": "u"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "relative_name": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "namespace",
+              "flags": "i"
+            },
+            {
+              "type": "REPEAT1",
+              "content": {
                 "type": "SEQ",
                 "members": [
                   {
@@ -831,135 +712,16 @@
                     "value": "\\"
                   },
                   {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_following_namespace_name"
-                    },
-                    "named": true,
-                    "value": "namespace_name"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_qualified_separator"
+                    "type": "PATTERN",
+                    "value": "[_a-zA-Z\\u0080-\\u{10ffff}][_a-zA-Z0-9\\u0080-\\u{10ffff}]*",
+                    "flags": "u"
                   }
                 ]
               }
-            ]
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_qualified_part"
+            }
+          ]
         }
-      ]
-    },
-    "relative_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "prefix",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "NAMESPACE"
-                },
-                "named": false,
-                "value": "namespace"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_qualified_separator"
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "_following_namespace_name"
-                        },
-                        "named": true,
-                        "value": "namespace_name"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "_qualified_separator"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_qualified_part"
-        }
-      ]
-    },
-    "_qualified_separator": {
-      "type": "ALIAS",
-      "content": {
-        "type": "IMMEDIATE_TOKEN",
-        "content": {
-          "type": "STRING",
-          "value": "\\"
-        }
-      },
-      "named": false,
-      "value": "\\"
-    },
-    "_qualified_part": {
-      "type": "ALIAS",
-      "content": {
-        "type": "IMMEDIATE_TOKEN",
-        "content": {
-          "type": "PATTERN",
-          "value": "[_a-zA-Z\\u0080-\\u{10ffff}][_a-zA-Z0-9\\u0080-\\u{10ffff}]*",
-          "flags": "u"
-        }
-      },
-      "named": true,
-      "value": "name"
-    },
-    "_following_namespace_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_qualified_part"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_qualified_separator"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_qualified_part"
-              }
-            ]
-          }
-        }
-      ]
+      }
     },
     "_name": {
       "type": "CHOICE",
@@ -1004,12 +766,8 @@
           "value": "name"
         },
         {
-          "type": "RESERVED",
-          "content": {
-            "type": "SYMBOL",
-            "name": "name"
-          },
-          "context_name": "classes"
+          "type": "SYMBOL",
+          "name": "name"
         },
         {
           "type": "SYMBOL",
@@ -1018,45 +776,6 @@
         {
           "type": "SYMBOL",
           "name": "relative_name"
-        }
-      ]
-    },
-    "namespace_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_unreserved_identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_qualified_name_prefix"
-              },
-              "named": true,
-              "value": "name"
-            }
-          ]
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_qualified_separator"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_qualified_part"
-              }
-            ]
-          }
         }
       ]
     },
@@ -1080,36 +799,8 @@
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "\\"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_namespace_use_absolute_namespace_name"
-                  },
-                  "named": true,
-                  "value": "namespace_name"
-                }
-              ]
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_namespace_use_namespace_name"
-              },
-              "named": true,
-              "value": "namespace_name"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_namespace_name"
         },
         {
           "type": "STRING",
@@ -1207,12 +898,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "RESERVED",
-            "content": {
-              "type": "SYMBOL",
-              "name": "name"
-            },
-            "context_name": "classes"
+            "type": "SYMBOL",
+            "name": "name"
           }
         },
         {
@@ -1257,12 +944,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "RESERVED",
-            "content": {
-              "type": "SYMBOL",
-              "name": "name"
-            },
-            "context_name": "classes"
+            "type": "SYMBOL",
+            "name": "name"
           }
         },
         {
@@ -1361,12 +1044,8 @@
             "type": "FIELD",
             "name": "name",
             "content": {
-              "type": "RESERVED",
-              "content": {
-                "type": "SYMBOL",
-                "name": "name"
-              },
-              "context_name": "classes"
+              "type": "SYMBOL",
+              "name": "name"
             }
           },
           {
@@ -1592,12 +1271,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "RESERVED",
-            "content": {
-              "type": "SYMBOL",
-              "name": "name"
-            },
-            "context_name": "classes"
+            "type": "SYMBOL",
+            "name": "name"
           }
         }
       ]
@@ -3512,12 +3187,8 @@
           }
         },
         {
-          "type": "RESERVED",
-          "content": {
-            "type": "SYMBOL",
-            "name": "name"
-          },
-          "context_name": "classes"
+          "type": "SYMBOL",
+          "name": "name"
         },
         {
           "type": "SYMBOL",
@@ -10765,12 +10436,6 @@
       "if_statement"
     ],
     [
-      "namespace_name"
-    ],
-    [
-      "_following_namespace_name"
-    ],
-    [
       "heredoc_body"
     ],
     [
@@ -10827,18 +10492,6 @@
     {
       "type": "SYMBOL",
       "name": "_heredoc_line_start"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "_qualified_name_prefix"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "_namespace_use_prefix"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "_namespace_use_separator"
     },
     {
       "type": "SYMBOL",
@@ -11188,317 +10841,6 @@
       {
         "type": "STRING",
         "value": "YIELD"
-      }
-    ],
-    "classes": [
-      {
-        "type": "STRING",
-        "value": "ABSTRACT"
-      },
-      {
-        "type": "STRING",
-        "value": "AND"
-      },
-      {
-        "type": "STRING",
-        "value": "ARRAY"
-      },
-      {
-        "type": "STRING",
-        "value": "AS"
-      },
-      {
-        "type": "STRING",
-        "value": "BREAK"
-      },
-      {
-        "type": "STRING",
-        "value": "CALLABLE"
-      },
-      {
-        "type": "STRING",
-        "value": "CASE"
-      },
-      {
-        "type": "STRING",
-        "value": "CATCH"
-      },
-      {
-        "type": "STRING",
-        "value": "CLASS"
-      },
-      {
-        "type": "STRING",
-        "value": "CLONE"
-      },
-      {
-        "type": "STRING",
-        "value": "CONST"
-      },
-      {
-        "type": "STRING",
-        "value": "CONTINUE"
-      },
-      {
-        "type": "STRING",
-        "value": "DECLARE"
-      },
-      {
-        "type": "STRING",
-        "value": "DEFAULT"
-      },
-      {
-        "type": "STRING",
-        "value": "DO"
-      },
-      {
-        "type": "STRING",
-        "value": "ECHO"
-      },
-      {
-        "type": "STRING",
-        "value": "ELSE"
-      },
-      {
-        "type": "STRING",
-        "value": "ELSEIF"
-      },
-      {
-        "type": "STRING",
-        "value": "ENDDECLARE"
-      },
-      {
-        "type": "STRING",
-        "value": "ENDFOR"
-      },
-      {
-        "type": "STRING",
-        "value": "ENDFOREACH"
-      },
-      {
-        "type": "STRING",
-        "value": "ENDIF"
-      },
-      {
-        "type": "STRING",
-        "value": "ENDSWITCH"
-      },
-      {
-        "type": "STRING",
-        "value": "ENDWHILE"
-      },
-      {
-        "type": "STRING",
-        "value": "EXTENDS"
-      },
-      {
-        "type": "STRING",
-        "value": "FINAL"
-      },
-      {
-        "type": "STRING",
-        "value": "FINALLY"
-      },
-      {
-        "type": "STRING",
-        "value": "FN"
-      },
-      {
-        "type": "STRING",
-        "value": "FOR"
-      },
-      {
-        "type": "STRING",
-        "value": "FOREACH"
-      },
-      {
-        "type": "STRING",
-        "value": "FUNCTION"
-      },
-      {
-        "type": "STRING",
-        "value": "GLOBAL"
-      },
-      {
-        "type": "STRING",
-        "value": "GOTO"
-      },
-      {
-        "type": "STRING",
-        "value": "IF"
-      },
-      {
-        "type": "STRING",
-        "value": "IMPLEMENTS"
-      },
-      {
-        "type": "STRING",
-        "value": "INCLUDE"
-      },
-      {
-        "type": "STRING",
-        "value": "INCLUDE_ONCE"
-      },
-      {
-        "type": "STRING",
-        "value": "INSTANCEOF"
-      },
-      {
-        "type": "STRING",
-        "value": "INSTEADOF"
-      },
-      {
-        "type": "STRING",
-        "value": "INTERFACE"
-      },
-      {
-        "type": "STRING",
-        "value": "LIST"
-      },
-      {
-        "type": "STRING",
-        "value": "MATCH"
-      },
-      {
-        "type": "STRING",
-        "value": "NAMESPACE"
-      },
-      {
-        "type": "STRING",
-        "value": "NEW"
-      },
-      {
-        "type": "STRING",
-        "value": "OR"
-      },
-      {
-        "type": "STRING",
-        "value": "PRINT"
-      },
-      {
-        "type": "STRING",
-        "value": "PRIVATE"
-      },
-      {
-        "type": "STRING",
-        "value": "PROTECTED"
-      },
-      {
-        "type": "STRING",
-        "value": "PUBLIC"
-      },
-      {
-        "type": "STRING",
-        "value": "READONLY"
-      },
-      {
-        "type": "STRING",
-        "value": "REQUIRE"
-      },
-      {
-        "type": "STRING",
-        "value": "REQUIRE_ONCE"
-      },
-      {
-        "type": "STRING",
-        "value": "RETURN"
-      },
-      {
-        "type": "STRING",
-        "value": "STATIC"
-      },
-      {
-        "type": "STRING",
-        "value": "SWITCH"
-      },
-      {
-        "type": "STRING",
-        "value": "THROW"
-      },
-      {
-        "type": "STRING",
-        "value": "TRAIT"
-      },
-      {
-        "type": "STRING",
-        "value": "TRY"
-      },
-      {
-        "type": "STRING",
-        "value": "UNSET"
-      },
-      {
-        "type": "STRING",
-        "value": "USE"
-      },
-      {
-        "type": "STRING",
-        "value": "VAR"
-      },
-      {
-        "type": "STRING",
-        "value": "WHILE"
-      },
-      {
-        "type": "STRING",
-        "value": "XOR"
-      },
-      {
-        "type": "PATTERN",
-        "value": "yield from",
-        "flags": "i"
-      },
-      {
-        "type": "STRING",
-        "value": "YIELD"
-      },
-      {
-        "type": "STRING",
-        "value": "BOOL"
-      },
-      {
-        "type": "STRING",
-        "value": "FLOAT"
-      },
-      {
-        "type": "STRING",
-        "value": "INT"
-      },
-      {
-        "type": "STRING",
-        "value": "OBJECT"
-      },
-      {
-        "type": "STRING",
-        "value": "STRING"
-      },
-      {
-        "type": "STRING",
-        "value": "FALSE"
-      },
-      {
-        "type": "STRING",
-        "value": "ITERABLE"
-      },
-      {
-        "type": "STRING",
-        "value": "MIXED"
-      },
-      {
-        "type": "STRING",
-        "value": "NEVER"
-      },
-      {
-        "type": "STRING",
-        "value": "NULL"
-      },
-      {
-        "type": "STRING",
-        "value": "TRUE"
-      },
-      {
-        "type": "STRING",
-        "value": "VOID"
       }
     ],
     "nothing": [],

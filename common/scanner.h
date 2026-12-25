@@ -18,9 +18,6 @@ enum TokenType {
     HEREDOC_END,
     NOWDOC_STRING,
     HEREDOC_LINE_START,
-    QUALIFIED_NAME_PREFIX,
-    NAMESPACE_USE_PREFIX,
-    NAMESPACE_USE_SEPARATOR,
     INTERPOLATED_NAME,
     LINE_COMMENT_BODY,
     HASH_COMMENT_BODY,
@@ -356,8 +353,7 @@ static bool scan_heredoc_start(Scanner *scanner, TSLexer *lexer);
 
 static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_symbols);
 
-static PrefixScanResult scan_expression_name(TSLexer *lexer, bool qualified, bool readonly, bool enum_declaration,
-                                              bool halt);
+static PrefixScanResult scan_expression_name(TSLexer *lexer, bool readonly, bool enum_declaration, bool halt);
 static bool scan_halt_compiler_statement(TSLexer *lexer);
 static bool scan_sign(TSLexer *lexer, enum TokenType symbol);
 
@@ -368,10 +364,6 @@ static enum TokenType scan_parenthesized_word(TSLexer *lexer);
 static inline bool is_horizontal_space(int32_t character);
 
 static bool is_value_cast_type(const char *word);
-
-static bool scan_namespace_use_prefix(TSLexer *lexer);
-
-static bool scan_namespace_use_separator(TSLexer *lexer);
 
 static bool scan_php_gap(TSLexer *lexer);
 
@@ -615,24 +607,17 @@ static bool scan_heredoc_start(Scanner *scanner, TSLexer *lexer) {
     return true;
 }
 
-// code-gauge-allow functionCognitiveComplexity -- Checks overlapping namespace and operator tokens before scanning an ordinary expression name.
+// code-gauge-allow functionCognitiveComplexity -- Checks overlapping operator tokens before scanning an ordinary expression name.
 static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_symbols) {
-    bool qualified = valid_symbols[QUALIFIED_NAME_PREFIX];
     bool readonly = valid_symbols[READONLY_CALL_NAME];
     bool enum_declaration = valid_symbols[ENUM_DECLARATION_KEYWORD];
     bool halt = valid_symbols[HALT_COMPILER_STATEMENT];
     bool parenthesis = valid_symbols[EXPRESSION_OPEN_PARENTHESIS] || valid_symbols[CAST_TYPE] || valid_symbols[VOID_CAST_TYPE];
-    if (valid_symbols[NAMESPACE_USE_SEPARATOR] || valid_symbols[NAMESPACE_USE_PREFIX] || qualified || readonly || enum_declaration || halt ||
+    if (readonly || enum_declaration || halt ||
         valid_symbols[PLUS_SIGN] || valid_symbols[MINUS_SIGN] || parenthesis) {
         while (is_php_whitespace(lexer->lookahead)) {
             skip(lexer);
         }
-    }
-    if (valid_symbols[NAMESPACE_USE_SEPARATOR] && lexer->lookahead == '\\') {
-        return scan_namespace_use_separator(lexer) ? PrefixAccepted : PrefixRejected;
-    }
-    if (valid_symbols[NAMESPACE_USE_PREFIX] && is_valid_name_start(lexer)) {
-        return scan_namespace_use_prefix(lexer) ? PrefixAccepted : PrefixRejected;
     }
     if (valid_symbols[PLUS_SIGN] && lexer->lookahead == '+') {
         return scan_sign(lexer, PLUS_SIGN) ? PrefixAccepted : PrefixRejected;
@@ -643,8 +628,8 @@ static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_sy
     if (parenthesis && lexer->lookahead == '(') {
         return scan_cast_or_parenthesis(lexer, valid_symbols) ? PrefixAccepted : PrefixRejected;
     }
-    if ((!qualified && !readonly && !enum_declaration && !halt) || !is_valid_name_start(lexer)) return NoPrefix;
-    return scan_expression_name(lexer, qualified, readonly, enum_declaration, halt);
+    if ((!readonly && !enum_declaration && !halt) || !is_valid_name_start(lexer)) return NoPrefix;
+    return scan_expression_name(lexer, readonly, enum_declaration, halt);
 }
 
 static bool scan_sign(TSLexer *lexer, enum TokenType symbol) {
@@ -726,27 +711,18 @@ static bool scan_enum_name(TSLexer *lexer) {
     return !excluded || *excluded;
 }
 
-static PrefixScanResult scan_expression_name(TSLexer *lexer, bool qualified, bool readonly, bool enum_declaration,
-                                              bool halt) {
+static PrefixScanResult scan_expression_name(TSLexer *lexer, bool readonly, bool enum_declaration, bool halt) {
     const char *readonly_suffix = readonly ? "readonly" : NULL;
-    const char *namespace_suffix = qualified ? "namespace" : NULL;
     const char *enum_suffix = enum_declaration ? "enum" : NULL;
     const char *halt_suffix = halt ? "__halt_compiler" : NULL;
     do {
         int32_t c = ascii_tolower(lexer->lookahead);
         readonly_suffix = match_name_char(readonly_suffix, c);
-        namespace_suffix = match_name_char(namespace_suffix, c);
         enum_suffix = match_name_char(enum_suffix, c);
         halt_suffix = match_name_char(halt_suffix, c);
         advance(lexer);
     } while (is_valid_name_char(lexer));
     lexer->mark_end(lexer);
-    if (qualified && !is_name_matched(namespace_suffix) && lexer->lookahead == '\\') {
-        advance(lexer);
-        if (!is_valid_name_start(lexer)) return PrefixRejected;
-        lexer->result_symbol = QUALIFIED_NAME_PREFIX;
-        return PrefixAccepted;
-    }
     if (is_name_matched(readonly_suffix) && scan_php_gap(lexer) && lexer->lookahead == '(') {
         lexer->result_symbol = READONLY_CALL_NAME;
         return PrefixAccepted;
@@ -779,45 +755,6 @@ static bool scan_halt_compiler_statement(TSLexer *lexer) {
         advance(lexer);
     }
     lexer->mark_end(lexer);
-    return true;
-}
-
-static bool scan_namespace_use_prefix(TSLexer *lexer) {
-    const char relative_prefix[] = "namespace";
-    size_t length = 0;
-    bool relative = true;
-    while (is_valid_name_char(lexer)) {
-        if (length >= sizeof(relative_prefix) - 1 || ascii_tolower(lexer->lookahead) != relative_prefix[length]) {
-            relative = false;
-        }
-        length++;
-        advance(lexer);
-    }
-    if ((relative && length == sizeof(relative_prefix) - 1) || lexer->lookahead != '\\') {
-        return false;
-    }
-    lexer->mark_end(lexer);
-    advance(lexer);
-    if (!is_valid_name_start(lexer)) {
-        return false;
-    }
-    lexer->result_symbol = NAMESPACE_USE_PREFIX;
-    return true;
-}
-
-static bool scan_namespace_use_separator(TSLexer *lexer) {
-    advance(lexer);
-    lexer->mark_end(lexer);
-    if (!is_valid_name_start(lexer)) {
-        return false;
-    }
-    while (is_valid_name_char(lexer)) {
-        advance(lexer);
-    }
-    if (!scan_php_gap(lexer) || lexer->lookahead != '\\') {
-        return false;
-    }
-    lexer->result_symbol = NAMESPACE_USE_SEPARATOR;
     return true;
 }
 
