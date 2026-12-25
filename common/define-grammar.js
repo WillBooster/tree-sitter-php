@@ -560,11 +560,11 @@ module.exports = function defineGrammar(dialect) {
         '}',
       ),
 
-      use_instead_of_clause: $ => prec.left(seq(
+      use_instead_of_clause: $ => seq(
         $.class_constant_access_expression,
         keyword('insteadof'),
-        $._identifier,
-      )),
+        commaSep1($._name),
+      ),
 
       use_as_clause: $ => seq(
         choice($.class_constant_access_expression, $._unreserved_identifier),

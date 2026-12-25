@@ -2763,30 +2763,47 @@
       ]
     },
     "use_instead_of_clause": {
-      "type": "PREC_LEFT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "class_constant_access_expression"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "class_constant_access_expression"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "INSTEADOF"
           },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "INSTEADOF"
+          "named": false,
+          "value": "insteadof"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_name"
             },
-            "named": false,
-            "value": "insteadof"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_identifier"
-          }
-        ]
-      }
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_name"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     "use_as_clause": {
       "type": "SEQ",
