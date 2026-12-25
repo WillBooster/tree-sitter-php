@@ -76,6 +76,10 @@ clone ps_mbo https://github.com/PrestaShopCorp/ps_mbo 761320a9d3f2898d42cf42ac11
 # MIT
 clone MiniProgramSDK https://github.com/hillpy/MiniProgramSDK 20b388be3024c621b232dd887bfd3f018e1fec17 '/src/MP.php'
 
+# MIT
+clone php-doc-parser https://github.com/martinsik/php-doc-parser 6675d4fcedfb8699f9a1db731edb6e9882f8b417 \
+  '/src/Command/RunCommand.php'
+
 files=$(mktemp)
 output=$(mktemp)
 failures=$(mktemp)

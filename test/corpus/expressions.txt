@@ -3139,6 +3139,24 @@ class C extends Foo\Object implements Foo\STRING {
             (name)))))))
 
 ====================
+Keywords as interpolated variable names
+====================
+
+<?php
+"${class} ${default[1]}";
+
+---
+
+(program
+  (php_tag)
+  (expression_statement
+    (encapsed_string
+      (dynamic_variable_name (name))
+      (string_content)
+      (dynamic_variable_name
+        (subscript_expression (name) (integer))))))
+
+====================
 Reserved names in interpolated identifiers and trait adaptations
 ====================
 
