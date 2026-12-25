@@ -12,15 +12,16 @@ test.each(['php', 'php_only'])('%s preserves long string delimiters and followin
       for (const quote of ['', '"', "'"]) {
         const nowdoc = quote === "'";
         const body = `${label}suffix\n${label.replace(/.$/u, '')}\ntext $value`;
-        const source = `<?php\n$result = <<<${quote}${label}${quote}\n${body}\n${label};\n$following = 1;`;
+        const source = `<?php\n$result = <<< ${quote}${label}${quote}\n${body}\n${label};\n$following = 1;`;
         const tree = parser.parse(source)!;
         try {
           expect(tree.rootNode.hasError).toBe(false);
           const strings = tree.rootNode.descendantsOfType(nowdoc ? 'nowdoc' : 'heredoc');
           expect(strings).toHaveLength(1);
           const string = strings[0]!;
+          expect(string.childrenForFieldName('identifier').map((node) => node.text)).toEqual([label]);
           expect(string.childrenForFieldName('end_tag').map((node) => node.text)).toEqual([label]);
-          expect(string.text).toBe(`<<<${quote}${label}${quote}\n${body}\n${label}`);
+          expect(string.text).toBe(`<<< ${quote}${label}${quote}\n${body}\n${label}`);
           expect(tree.rootNode.lastNamedChild?.text).toBe('$following = 1;');
           expect(tree.rootNode.lastNamedChild?.startIndex).toBe(source.indexOf('$following'));
           expect(tree.rootNode.descendantsOfType('variable_name').map((node) => node.text)).toEqual(
