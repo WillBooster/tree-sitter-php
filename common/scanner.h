@@ -221,7 +221,7 @@ static bool scan_nowdoc_string(Scanner *scanner, TSLexer *lexer, const bool *val
                 return has_content || close_heredoc(scanner, lexer, valid_symbols, &label);
             }
         } else if (lexer->lookahead == 0 && lexer->eof(lexer)) {
-            return has_content;
+            return false;
         } else {
             advance(lexer);
         }
@@ -295,6 +295,7 @@ static inline bool advance_encapsed_step(TSLexer *lexer, bool is_heredoc, bool i
     return true;
 }
 
+// code-gauge-allow functionCognitiveComplexity -- Every branch decides where the same token ends.
 static bool scan_encapsed_part_string(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols,
                                       const StringToken *token) {
     bool has_content = false;
@@ -303,18 +304,16 @@ static bool scan_encapsed_part_string(Scanner *scanner, TSLexer *lexer, const bo
     }
     for (;; has_content = true) {
         lexer->mark_end(lexer);
-        if (lexer->lookahead == 0 && lexer->eof(lexer)) {
-            return token->heredoc && has_content;
+        if (lexer->lookahead == 0 && lexer->eof(lexer)) return false;
+        if (!is_encapsed_end(lexer->lookahead, token->heredoc, token->execution)) {
+            if (!advance_encapsed_step(lexer, token->heredoc, token->execution)) return has_content;
+            continue;
         }
-        if (is_encapsed_end(lexer->lookahead, token->heredoc, token->execution)) {
-            if (!token->heredoc) return has_content;
-            TSLexerCheckpoint label;
-            advance_line_break(lexer);
-            if (scan_closing_line(scanner, lexer, &label)) {
-                return has_content || close_heredoc(scanner, lexer, valid_symbols, &label);
-            }
-        } else if (!advance_encapsed_step(lexer, token->heredoc, token->execution)) {
-            return has_content;
+        if (!token->heredoc) return has_content;
+        TSLexerCheckpoint label;
+        advance_line_break(lexer);
+        if (scan_closing_line(scanner, lexer, &label)) {
+            return has_content || close_heredoc(scanner, lexer, valid_symbols, &label);
         }
     }
 }
@@ -418,7 +417,6 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_code(scanner, lexer, valid_symbols);
 }
 
-// code-gauge-allow functionCognitiveComplexity -- Slash lookahead must preserve the original token end for implicit semicolons.
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     PrefixScanResult prefix = scan_operand_prefix(lexer, valid_symbols);
     if (prefix != NoPrefix) {
