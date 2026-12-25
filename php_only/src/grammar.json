@@ -9573,21 +9573,17 @@
         ]
       }
     },
-    "_exit_interpolation_name": {
-      "type": "ALIAS",
-      "content": {
-        "type": "SYMBOL",
-        "name": "_exit_interpolation_identifier"
-      },
-      "named": true,
-      "value": "name"
-    },
-    "_exit_interpolation_subscript": {
+    "_name_interpolation_subscript": {
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_exit_interpolation_name"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_interpolated_name"
+          },
+          "named": true,
+          "value": "name"
         },
         {
           "type": "STRING",
@@ -9603,7 +9599,7 @@
         }
       ]
     },
-    "_exit_interpolation": {
+    "_name_interpolation": {
       "type": "PREC",
       "value": 1,
       "content": {
@@ -9621,14 +9617,19 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_exit_interpolation_name"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_interpolated_name"
+                },
+                "named": true,
+                "value": "name"
               },
               {
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_exit_interpolation_subscript"
+                  "name": "_name_interpolation_subscript"
                 },
                 "named": true,
                 "value": "subscript_expression"
@@ -9649,7 +9650,7 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "_exit_interpolation"
+            "name": "_name_interpolation"
           },
           "named": true,
           "value": "dynamic_variable_name"
@@ -12013,7 +12014,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_exit_interpolation_identifier"
+      "name": "_interpolated_name"
     },
     {
       "type": "SYMBOL",

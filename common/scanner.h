@@ -22,7 +22,7 @@ enum TokenType {
     NAMESPACE_USE_PREFIX,
     NAMESPACE_USE_SEPARATOR,
     DIRECTIVE_NAME,
-    EXIT_INTERPOLATION_IDENTIFIER,
+    INTERPOLATED_NAME,
     LINE_COMMENT_BODY,
     HASH_COMMENT_BODY,
     BLOCK_COMMENT,
@@ -394,7 +394,7 @@ static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_adjacent_php_blocks(TSLexer *lexer);
 
-static bool scan_exit_interpolation_identifier(TSLexer *lexer);
+static bool scan_interpolated_name(TSLexer *lexer);
 
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
 
@@ -420,9 +420,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         }
     }
 
-    if (valid_symbols[EXIT_INTERPOLATION_IDENTIFIER] &&
-        (ascii_tolower(lexer->lookahead) == 'e' || ascii_tolower(lexer->lookahead) == 'd')) {
-        return scan_exit_interpolation_identifier(lexer);
+    if (valid_symbols[INTERPOLATED_NAME] && is_valid_name_start(lexer)) {
+        return scan_interpolated_name(lexer);
     }
 
     if (valid_symbols[LINE_COMMENT_BODY] || valid_symbols[HASH_COMMENT_BODY]) {
@@ -927,19 +926,15 @@ static bool scan_directive_name(TSLexer *lexer) {
     return true;
 }
 
-static bool scan_exit_interpolation_identifier(TSLexer *lexer) {
-    const char *word = ascii_tolower(lexer->lookahead) == 'e' ? "exit" : "die";
-    for (; *word; word++) {
-        if (ascii_tolower(lexer->lookahead) != *word) {
-            return false;
-        }
+static bool scan_interpolated_name(TSLexer *lexer) {
+    while (is_valid_name_char(lexer)) {
         advance(lexer);
     }
     if (lexer->lookahead != '}' && lexer->lookahead != '[') {
         return false;
     }
     lexer->mark_end(lexer);
-    lexer->result_symbol = EXIT_INTERPOLATION_IDENTIFIER;
+    lexer->result_symbol = INTERPOLATED_NAME;
     return true;
 }
 

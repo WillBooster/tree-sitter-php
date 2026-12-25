@@ -125,7 +125,7 @@ module.exports = function defineGrammar(dialect) {
       $._namespace_use_prefix,
       $._namespace_use_separator,
       $._directive_name,
-      $._exit_interpolation_identifier,
+      $._interpolated_name,
       $._line_comment_body,
       $._hash_comment_body,
       $._block_comment,
@@ -1642,17 +1642,15 @@ module.exports = function defineGrammar(dialect) {
         seq('[', $._simple_string_array_access_argument, ']'),
       )),
 
-      _exit_interpolation_name: $ => alias($._exit_interpolation_identifier, $.name),
+      _name_interpolation_subscript: $ => seq(alias($._interpolated_name, $.name), '[', $.expression, ']'),
 
-      _exit_interpolation_subscript: $ => seq($._exit_interpolation_name, '[', $.expression, ']'),
-
-      _exit_interpolation: $ => prec(1, seq('$', '{', choice(
-        $._exit_interpolation_name,
-        alias($._exit_interpolation_subscript, $.subscript_expression),
+      _name_interpolation: $ => prec(1, seq('$', '{', choice(
+        alias($._interpolated_name, $.name),
+        alias($._name_interpolation_subscript, $.subscript_expression),
       ), '}')),
 
       _simple_string_part: $ => choice(
-        alias($._exit_interpolation, $.dynamic_variable_name),
+        alias($._name_interpolation, $.dynamic_variable_name),
         alias($._simple_string_member_access_expression, $.member_access_expression),
         alias($._simple_string_nullsafe_member_access_expression, $.nullsafe_member_access_expression),
         $._simple_variable,
