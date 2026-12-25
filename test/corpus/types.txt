@@ -16,7 +16,7 @@ function b(): A\B {}
     (compound_statement))
   (function_definition
     (name) (formal_parameters)
-    (named_type (qualified_name (namespace_name (name)) (name)))
+    (named_type (qualified_name))
     (compound_statement)))
 
 =========================
@@ -481,29 +481,29 @@ class QualifiedTypes {
     (declaration_list
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name)))
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name)))
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name)))
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name)))
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name)))
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name)))
       (const_declaration
         (visibility_modifier)
-        (named_type (qualified_name (namespace_name (name)) (name)))
+        (named_type (qualified_name))
         (const_element (name) (name))))))
