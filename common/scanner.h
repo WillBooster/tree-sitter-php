@@ -34,6 +34,9 @@ enum TokenType {
     CAST_TYPE,
     VOID_CAST_TYPE,
     HALT_COMPILER_STATEMENT,
+    QUALIFIED_NAME,
+    RELATIVE_NAME,
+    ASSIGNMENT_OPERATOR,
     SENTINEL_ERROR, // Unused token used to indicate error recovery mode
 };
 
@@ -335,9 +338,10 @@ static bool scan_heredoc_start(Scanner *scanner, TSLexer *lexer);
 
 static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_symbols);
 
-static PrefixScanResult scan_expression_name(TSLexer *lexer, bool readonly, bool enum_declaration, bool halt);
+static PrefixScanResult scan_expression_name(TSLexer *lexer, const bool *valid_symbols);
+
 static bool scan_halt_compiler_statement(TSLexer *lexer);
-static bool scan_sign(TSLexer *lexer, enum TokenType symbol);
+static bool scan_operator(TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_cast_or_parenthesis(TSLexer *lexer, const bool *valid_symbols);
 
@@ -363,7 +367,11 @@ static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_adjacent_php_blocks(TSLexer *lexer);
 
-static bool scan_interpolated_name(TSLexer *lexer);
+static bool scan_namespace_path(TSLexer *lexer, const bool *valid_symbols, enum TokenType symbol);
+
+static bool scan_assignment_operator(TSLexer *lexer, const bool *valid_symbols);
+
+static bool scan_interpolated_name(TSLexer *lexer, const bool *valid_symbols);
 
 static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols);
 
@@ -390,7 +398,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
 
     if (valid_symbols[INTERPOLATED_NAME] && is_valid_name_start(lexer)) {
-        return scan_interpolated_name(lexer);
+        return scan_interpolated_name(lexer, valid_symbols);
     }
 
     if (valid_symbols[LINE_COMMENT_BODY] || valid_symbols[HASH_COMMENT_BODY]) {
@@ -427,14 +435,14 @@ static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbol
 
     while (is_php_whitespace(lexer->lookahead)) advance(lexer);
     if (lexer->lookahead == '/') {
-        if (!valid_symbols[BLOCK_COMMENT] || (!PHP_ONLY && valid_symbols[PHP_TAG]) ||
-            valid_symbols[SINGLE_QUOTE_CONTEXT]) {
-            return false;
-        }
         TSLexerCheckpoint start;
         lexer->get_checkpoint(lexer, &start);
         advance(lexer);
-        if (lexer->lookahead != '*') return false;
+        if (lexer->lookahead == '=') return scan_assignment_operator(lexer, valid_symbols);
+        if (lexer->lookahead != '*' || !valid_symbols[BLOCK_COMMENT] || (!PHP_ONLY && valid_symbols[PHP_TAG]) ||
+            valid_symbols[SINGLE_QUOTE_CONTEXT]) {
+            return false;
+        }
         lexer->mark_start(lexer, &start);
         return scan_block_comment(lexer);
     }
@@ -455,10 +463,12 @@ static bool scan_block_comment(TSLexer *lexer) {
 }
 
 static bool scan_close_semicolon(TSLexer *lexer, const bool *valid_symbols) {
-    if ((!valid_symbols[AUTOMATIC_SEMICOLON] && !valid_symbols[ADJACENT_PHP_BLOCKS]) || lexer->lookahead != '?') {
-        return false;
-    }
+    if (lexer->lookahead != '?') return false;
     advance(lexer);
+    if (lexer->lookahead == '?') {
+        advance(lexer);
+        return scan_assignment_operator(lexer, valid_symbols);
+    }
     if (lexer->lookahead != '>') {
         return false;
     }
@@ -555,41 +565,71 @@ static bool scan_heredoc_start(Scanner *scanner, TSLexer *lexer) {
     return true;
 }
 
-// code-gauge-allow functionCognitiveComplexity -- Checks overlapping operator tokens before scanning an ordinary expression name.
+// code-gauge-allow functionCognitiveComplexity -- Selects the token by its first character.
 static PrefixScanResult scan_operand_prefix(TSLexer *lexer, const bool *valid_symbols) {
-    bool readonly = valid_symbols[READONLY_CALL_NAME];
-    bool enum_declaration = valid_symbols[ENUM_DECLARATION_KEYWORD];
-    bool halt = valid_symbols[HALT_COMPILER_STATEMENT];
+    bool names = valid_symbols[READONLY_CALL_NAME] || valid_symbols[ENUM_DECLARATION_KEYWORD] ||
+                 valid_symbols[HALT_COMPILER_STATEMENT] || valid_symbols[QUALIFIED_NAME];
+    bool operators = valid_symbols[PLUS_SIGN] || valid_symbols[MINUS_SIGN] || valid_symbols[ASSIGNMENT_OPERATOR];
     bool parenthesis = valid_symbols[EXPRESSION_OPEN_PARENTHESIS] || valid_symbols[CAST_TYPE] || valid_symbols[VOID_CAST_TYPE];
-    if (readonly || enum_declaration || halt ||
-        valid_symbols[PLUS_SIGN] || valid_symbols[MINUS_SIGN] || parenthesis) {
-        while (is_php_whitespace(lexer->lookahead)) {
-            skip(lexer);
-        }
+    if (!names && !operators && !parenthesis) return NoPrefix;
+    while (is_php_whitespace(lexer->lookahead)) {
+        skip(lexer);
     }
-    if (valid_symbols[PLUS_SIGN] && lexer->lookahead == '+') {
-        return scan_sign(lexer, PLUS_SIGN) ? PrefixAccepted : PrefixRejected;
-    }
-    if (valid_symbols[MINUS_SIGN] && lexer->lookahead == '-') {
-        return scan_sign(lexer, MINUS_SIGN) ? PrefixAccepted : PrefixRejected;
+    if (operators && lexer->lookahead > 0 && lexer->lookahead < 0x80 && strchr("+-*%.<>&^|", lexer->lookahead)) {
+        return scan_operator(lexer, valid_symbols) ? PrefixAccepted : PrefixRejected;
     }
     if (parenthesis && lexer->lookahead == '(') {
         return scan_cast_or_parenthesis(lexer, valid_symbols) ? PrefixAccepted : PrefixRejected;
     }
-    if ((!readonly && !enum_declaration && !halt) || !is_valid_name_start(lexer)) return NoPrefix;
-    return scan_expression_name(lexer, readonly, enum_declaration, halt);
+    if (names && lexer->lookahead == '\\') {
+        return scan_namespace_path(lexer, valid_symbols, QUALIFIED_NAME) ? PrefixAccepted : PrefixRejected;
+    }
+    return names && is_valid_name_start(lexer) ? scan_expression_name(lexer, valid_symbols) : NoPrefix;
 }
 
-static bool scan_sign(TSLexer *lexer, enum TokenType symbol) {
-    int32_t sign = lexer->lookahead;
+// Scans a sign or a compound assignment operator, except `/=` and `??=`, whose first character also starts comments and
+// closing tags.
+static bool scan_operator(TSLexer *lexer, const bool *valid_symbols) {
+    int32_t c = lexer->lookahead;
     advance(lexer);
-    if (lexer->lookahead == sign || lexer->lookahead == '=' ||
-        (sign == '-' && lexer->lookahead == '>')) {
+    bool doubled = lexer->lookahead == c;
+    if (doubled && (c == '*' || c == '<' || c == '>')) {
+        advance(lexer);
+    } else if (c == '<' || c == '>') {
+        return false;
+    }
+    if (lexer->lookahead == '=') return scan_assignment_operator(lexer, valid_symbols);
+    enum TokenType sign = c == '+' ? PLUS_SIGN : MINUS_SIGN;
+    if ((c != '+' && c != '-') || !valid_symbols[sign] || doubled || (c == '-' && lexer->lookahead == '>')) {
         return false;
     }
     lexer->mark_end(lexer);
-    lexer->result_symbol = symbol;
+    lexer->result_symbol = sign;
     return true;
+}
+
+// Expects the `=` that ends a compound assignment operator.
+static bool scan_assignment_operator(TSLexer *lexer, const bool *valid_symbols) {
+    if (!valid_symbols[ASSIGNMENT_OPERATOR] || lexer->lookahead != '=') return false;
+    advance(lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = ASSIGNMENT_OPERATOR;
+    return true;
+}
+
+// Scans the parts of a namespaced name from a `\` on. The `\` before the `{` of a grouped import is not a part.
+static bool scan_namespace_path(TSLexer *lexer, const bool *valid_symbols, enum TokenType symbol) {
+    if (!valid_symbols[symbol]) return false;
+    bool found = false;
+    while (lexer->lookahead == '\\') {
+        advance(lexer);
+        if (!is_valid_name_start(lexer)) break;
+        while (is_valid_name_char(lexer)) advance(lexer);
+        lexer->mark_end(lexer);
+        found = true;
+    }
+    lexer->result_symbol = symbol;
+    return found;
 }
 
 // PHP lexes (void) as one token even in contexts that cannot consume a void cast.
@@ -655,18 +695,24 @@ static bool scan_enum_name(TSLexer *lexer) {
     return !excluded || *excluded;
 }
 
-static PrefixScanResult scan_expression_name(TSLexer *lexer, bool readonly, bool enum_declaration, bool halt) {
-    const char *readonly_suffix = readonly ? "readonly" : NULL;
-    const char *enum_suffix = enum_declaration ? "enum" : NULL;
-    const char *halt_suffix = halt ? "__halt_compiler" : NULL;
+static PrefixScanResult scan_expression_name(TSLexer *lexer, const bool *valid_symbols) {
+    const char *readonly_suffix = valid_symbols[READONLY_CALL_NAME] ? "readonly" : NULL;
+    const char *enum_suffix = valid_symbols[ENUM_DECLARATION_KEYWORD] ? "enum" : NULL;
+    const char *halt_suffix = valid_symbols[HALT_COMPILER_STATEMENT] ? "__halt_compiler" : NULL;
+    const char *namespace_suffix = "namespace";
     do {
         int32_t c = ascii_tolower(lexer->lookahead);
         readonly_suffix = match_name_char(readonly_suffix, c);
         enum_suffix = match_name_char(enum_suffix, c);
         halt_suffix = match_name_char(halt_suffix, c);
+        namespace_suffix = match_name_char(namespace_suffix, c);
         advance(lexer);
     } while (is_valid_name_char(lexer));
     lexer->mark_end(lexer);
+    if (lexer->lookahead == '\\') {
+        enum TokenType symbol = is_name_matched(namespace_suffix) ? RELATIVE_NAME : QUALIFIED_NAME;
+        return scan_namespace_path(lexer, valid_symbols, symbol) ? PrefixAccepted : PrefixRejected;
+    }
     if (is_name_matched(readonly_suffix) && scan_php_gap(lexer) && lexer->lookahead == '(') {
         lexer->result_symbol = READONLY_CALL_NAME;
         return PrefixAccepted;
@@ -759,12 +805,12 @@ static bool scan_line_comment_body(TSLexer *lexer, bool emit) {
     return true;
 }
 
-static bool scan_interpolated_name(TSLexer *lexer) {
+static bool scan_interpolated_name(TSLexer *lexer, const bool *valid_symbols) {
     while (is_valid_name_char(lexer)) {
         advance(lexer);
     }
     if (lexer->lookahead != '}' && lexer->lookahead != '[') {
-        return false;
+        return scan_namespace_path(lexer, valid_symbols, QUALIFIED_NAME);
     }
     lexer->mark_end(lexer);
     lexer->result_symbol = INTERPOLATED_NAME;

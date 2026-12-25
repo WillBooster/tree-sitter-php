@@ -151,89 +151,89 @@ function test(A|B|(Type&MoreTypes)|C &$b) {}
     (declaration_list
       (property_declaration
         (visibility_modifier)
-        (disjunctive_normal_form_type
+        (union_type
           (intersection_type
-            (named_type (name))
-            (named_type (name))
-          )
-          (named_type (name))
-          (primitive_type)
-        )
+            (named_type
+              (name))
+            (named_type
+              (name)))
+          (named_type
+            (name))
+          (primitive_type))
         (property_element
-          (variable_name (name))
-        )
-      )
-    )
-  )
+          (variable_name
+            (name))))))
   (function_definition
     (name)
     (formal_parameters
       (simple_parameter
-        (disjunctive_normal_form_type
+        (union_type
           (intersection_type
-            (named_type (name))
-            (named_type (name))
-          )
+            (named_type
+              (name))
+            (named_type
+              (name)))
           (intersection_type
-            (named_type (name))
-            (named_type (name))
-          )
-        )
-        (variable_name (name))
-      )
-    )
-    (disjunctive_normal_form_type
-      (named_type (name))
+            (named_type
+              (name))
+            (named_type
+              (name))))
+        (variable_name
+          (name))))
+    (union_type
+      (named_type
+        (name))
       (intersection_type
-        (named_type (name))
-        (named_type (name))
-      )
+        (named_type
+          (name))
+        (named_type
+          (name)))
       (intersection_type
-        (named_type (name))
-        (named_type (name))
-      )
-      (named_type (name))
-    )
-    (compound_statement)
-  )
+        (named_type
+          (name))
+        (named_type
+          (name)))
+      (named_type
+        (name)))
+    (compound_statement))
   (function_definition
     (name)
     (formal_parameters
       (variadic_parameter
-        (disjunctive_normal_form_type
+        (union_type
           (intersection_type
-            (named_type (name))
-            (named_type (name))
-          )
-          (named_type (name))
-          (named_type (name))
-        )
+            (named_type
+              (name))
+            (named_type
+              (name)))
+          (named_type
+            (name))
+          (named_type
+            (name)))
         (reference_modifier)
-        (variable_name (name))
-      )
-    )
-    (compound_statement)
-  )
+        (variable_name
+          (name))))
+    (compound_statement))
   (function_definition
     (name)
     (formal_parameters
       (simple_parameter
-        (disjunctive_normal_form_type
-          (named_type (name))
-          (named_type (name))
+        (union_type
+          (named_type
+            (name))
+          (named_type
+            (name))
           (intersection_type
-            (named_type (name))
-            (named_type (name))
-          )
-          (named_type (name))
-        )
+            (named_type
+              (name))
+            (named_type
+              (name)))
+          (named_type
+            (name)))
         (reference_modifier)
-        (variable_name (name))
-      )
-    )
-    (compound_statement)
-  )
-)
+        (variable_name
+          (name))))
+    (compound_statement)))
 
 =======================
 Optional types

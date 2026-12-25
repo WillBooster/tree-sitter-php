@@ -581,7 +581,7 @@ function f(static\X $x): static\X {}
           (integer)))
       (const_declaration
         (visibility_modifier)
-        (disjunctive_normal_form_type
+        (union_type
           (intersection_type
             (named_type
               (qualified_name))
