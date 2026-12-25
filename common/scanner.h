@@ -424,6 +424,7 @@ static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbol
     }
 
     if (valid_symbols[EOF_TOKEN]) return scan_eof(lexer);
+    if (valid_symbols[HEREDOC_START]) return scan_heredoc_start(scanner, lexer);
 
     while (is_php_whitespace(lexer->lookahead)) advance(lexer);
     if (lexer->lookahead == '/') {
@@ -437,10 +438,6 @@ static bool scan_code(Scanner *scanner, TSLexer *lexer, const bool *valid_symbol
         if (lexer->lookahead != '*') return false;
         lexer->mark_start(lexer, &start);
         return scan_block_comment(lexer);
-    }
-
-    if (valid_symbols[HEREDOC_START]) {
-        return scan_heredoc_start(scanner, lexer);
     }
 
     return scan_close_semicolon(lexer, valid_symbols);
