@@ -252,7 +252,7 @@ test.each(['php', 'php_only'])('%s requires adjacent qualified name components',
   }
 });
 
-test.each(['php', 'php_only'])('%s parses void casts only where the result is discarded', async (dialect) => {
+test.each(['php', 'php_only'])('%s parses void casts in statements and for headers', async (dialect) => {
   const parser = new Parser().setLanguage(await Language.load(path.resolve(`tree-sitter-${dialect}.wasm`)));
   const parse = (source: string): Tree => parser.parse(dialect === 'php' ? `<?php ${source}` : source)!;
   try {
