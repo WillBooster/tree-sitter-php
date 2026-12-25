@@ -80,6 +80,9 @@ clone MiniProgramSDK https://github.com/hillpy/MiniProgramSDK 20b388be3024c621b2
 clone php-doc-parser https://github.com/martinsik/php-doc-parser 6675d4fcedfb8699f9a1db731edb6e9882f8b417 \
   '/src/Command/RunCommand.php'
 
+# GPL-2.0
+clone dokuwiki https://github.com/dokuwiki/dokuwiki d034ea92f657b57078a416acd77331b09a73bb4e '/install.php'
+
 files=$(mktemp)
 output=$(mktemp)
 failures=$(mktemp)
