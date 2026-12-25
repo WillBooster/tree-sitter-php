@@ -645,20 +645,19 @@ module.exports = function defineGrammar(dialect) {
         ')',
       ),
 
-      anonymous_function: $ => seq($._anonymous_function_header, $._anonymous_function_rest),
+      anonymous_function: $ => seq(
+        $._anonymous_function_header,
+        field('parameters', $.formal_parameters),
+        optional($.anonymous_function_use_clause),
+        optional($._return_type),
+        field('body', $.compound_statement),
+      ),
 
       _anonymous_function_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         optional(field('static_modifier', $.static_modifier)),
         keyword('function'),
         optional(field('reference_modifier', $.reference_modifier)),
-      ),
-
-      _anonymous_function_rest: $ => seq(
-        field('parameters', $.formal_parameters),
-        optional($.anonymous_function_use_clause),
-        optional($._return_type),
-        field('body', $.compound_statement),
       ),
 
       arrow_function: $ => seq(
