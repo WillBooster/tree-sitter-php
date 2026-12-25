@@ -129,6 +129,23 @@ module.exports = function defineGrammar(dialect) {
       $.sentinel_error, // Unused token used to indicate error recovery mode
     ],
 
+    // The scanner emits each of these wherever it is valid, even where a token in `unless` should be read instead: a
+    // cast before the parenthesis of `array(INT)`, and a called `readonly` before the modifier of `readonly (A&B)|null`.
+    // It never emits a sign for `++`, `+=`, `->` and the like, and `_short_echo_keyword` only right after `<?=`.
+    mergeableExternals: $ => [
+      { token: $._expression_open_parenthesis, unless: ['('] },
+      { token: $.cast_type, unless: ['(', $._expression_open_parenthesis] },
+      { token: $._void_cast_type, unless: ['(', $._expression_open_parenthesis] },
+      { token: $._automatic_semicolon, unless: [$.php_end_tag] },
+      { token: $._adjacent_php_blocks, unless: [$.php_end_tag, $._automatic_semicolon] },
+      $._plus_sign,
+      { token: $._minus_sign, unless: ['-'] },
+      { token: $._readonly_call_name, unless: [$.name, keywordToken('readonly')] },
+      { token: $._enum_declaration_keyword, unless: [$.name] },
+      { token: $.halt_compiler_statement, unless: [$.name] },
+      $._short_echo_keyword,
+    ],
+
     extras: $ => [$.comment, /[ \t\n\r]/],
 
     inline: $ => [

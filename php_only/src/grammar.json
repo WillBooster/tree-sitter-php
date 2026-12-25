@@ -10556,6 +10556,107 @@
     "type",
     "literal"
   ],
+  "mergeable_externals": [
+    {
+      "name": "_expression_open_parenthesis",
+      "unless": [
+        {
+          "type": "STRING",
+          "value": "("
+        }
+      ]
+    },
+    {
+      "name": "cast_type",
+      "unless": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression_open_parenthesis"
+        }
+      ]
+    },
+    {
+      "name": "_void_cast_type",
+      "unless": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression_open_parenthesis"
+        }
+      ]
+    },
+    {
+      "name": "_automatic_semicolon",
+      "unless": [
+        {
+          "type": "SYMBOL",
+          "name": "php_end_tag"
+        }
+      ]
+    },
+    {
+      "name": "_adjacent_php_blocks",
+      "unless": [
+        {
+          "type": "SYMBOL",
+          "name": "php_end_tag"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_automatic_semicolon"
+        }
+      ]
+    },
+    "_plus_sign",
+    {
+      "name": "_minus_sign",
+      "unless": [
+        {
+          "type": "STRING",
+          "value": "-"
+        }
+      ]
+    },
+    {
+      "name": "_readonly_call_name",
+      "unless": [
+        {
+          "type": "SYMBOL",
+          "name": "name"
+        },
+        {
+          "type": "STRING",
+          "value": "READONLY"
+        }
+      ]
+    },
+    {
+      "name": "_enum_declaration_keyword",
+      "unless": [
+        {
+          "type": "SYMBOL",
+          "name": "name"
+        }
+      ]
+    },
+    {
+      "name": "halt_compiler_statement",
+      "unless": [
+        {
+          "type": "SYMBOL",
+          "name": "name"
+        }
+      ]
+    },
+    "_short_echo_keyword"
+  ],
   "reserved": {
     "global": [
       {
