@@ -439,6 +439,30 @@ const bool = 1, float = 2, int = 3, object = 4, string = 5;
       (integer))))
 
 =========================================
+Keywords as class constant names
+=========================================
+
+<?php
+class C {
+    const NAMESPACE = 1, UNSET = 2;
+    const int EXIT = 3;
+}
+
+---
+
+(program
+  (php_tag)
+  (class_declaration
+    (name)
+    (declaration_list
+      (const_declaration
+        (const_element (name) (integer))
+        (const_element (name) (integer)))
+      (const_declaration
+        (primitive_type)
+        (const_element (name) (integer))))))
+
+=========================================
 Static constant types and names
 =========================================
 
