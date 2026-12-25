@@ -221,7 +221,7 @@ static bool scan_nowdoc_string(Scanner *scanner, TSLexer *lexer, const bool *val
                 return has_content || close_heredoc(scanner, lexer, valid_symbols, &label);
             }
         } else if (lexer->lookahead == 0 && lexer->eof(lexer)) {
-            return false;
+            return has_content;
         } else {
             advance(lexer);
         }
@@ -304,7 +304,7 @@ static bool scan_encapsed_part_string(Scanner *scanner, TSLexer *lexer, const bo
     }
     for (;; has_content = true) {
         lexer->mark_end(lexer);
-        if (lexer->lookahead == 0 && lexer->eof(lexer)) return false;
+        if (lexer->lookahead == 0 && lexer->eof(lexer)) return token->heredoc && has_content;
         if (!is_encapsed_end(lexer->lookahead, token->heredoc, token->execution)) {
             if (!advance_encapsed_step(lexer, token->heredoc, token->execution)) return has_content;
             continue;

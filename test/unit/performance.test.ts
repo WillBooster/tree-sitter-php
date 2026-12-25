@@ -54,6 +54,7 @@ for (const [grammar, prefix] of Object.entries(Prefixes)) {
     test.each([
       ['invalid variable', ErrorLine, 2000],
       ['non-ASCII identifier', '\u00A0\n', 1000],
+      ['unterminated nowdoc', "$a = <<<'A'\n", 1000],
     ])('recovers from repeated %s lines in linear time', { timeout: 60_000 }, (_name, line, count) => {
       const small = prefix + line.repeat(count);
       const large = prefix + line.repeat(count * 10);
