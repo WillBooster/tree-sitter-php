@@ -3521,3 +3521,105 @@ echo "$ x";
   (echo_statement
     (encapsed_string
       (string_content))))
+
+================================================================================
+Compound assignment operators
+================================================================================
+
+<?php
+$a **= 2;
+$a *= 2;
+$a /= 2;
+$a %= 2;
+$a += 2;
+$a -= 2;
+$a .= 2;
+$a <<= 2;
+$a >>= 2;
+$a &= 2;
+$a ^= 2;
+$a |= 2;
+$a ??= 2;
+
+--------------------------------------------------------------------------------
+
+(program
+  (php_tag)
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer)))
+  (expression_statement
+    (augmented_assignment_expression
+      left: (variable_name
+        (name))
+      operator: (assignment_operator)
+      right: (integer))))
