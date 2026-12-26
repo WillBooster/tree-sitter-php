@@ -173,8 +173,6 @@ module.exports = function defineGrammar(dialect) {
 
     word: $ => $.name,
 
-    // Hidden rules such as `_class_header` split a rule between its optional parts. Inlining them repeats the parse states
-    // after each optional part for every combination of the parts before it, which enlarges the Wasm.
     rules: {
       program: $ => {
         if (dialect === 'php') {
@@ -472,20 +470,16 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       method_declaration: $ => seq(
-        $._method_header,
-        $._signature,
-        choice(
-          field('body', $.compound_statement),
-          $._semicolon,
-        ),
-      ),
-
-      _method_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         repeat($._modifier),
         keyword('function'),
         optional(alias('&', $.reference_modifier)),
         field('name', $._unreserved_identifier),
+        $._signature,
+        choice(
+          field('body', $.compound_statement),
+          $._semicolon,
+        ),
       ),
 
       _signature: $ => seq(field('parameters', $.formal_parameters), optional($._return_type)),
@@ -549,16 +543,12 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       function_definition: $ => seq(
-        $._function_header,
-        $._signature,
-        field('body', $.compound_statement),
-      ),
-
-      _function_header: $ => seq(
         optional(field('attributes', $.attribute_list)),
         keyword('function'),
         optional($.reference_modifier),
         field('name', choice($._identifier, alias(keywordToken('readonly'), $.name))),
+        $._signature,
+        field('body', $.compound_statement),
       ),
 
       anonymous_function_use_clause: $ => seq(
