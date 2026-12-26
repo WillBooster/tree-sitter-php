@@ -173,6 +173,8 @@ module.exports = function defineGrammar(dialect) {
 
     word: $ => $.name,
 
+    // Inlining the class, anonymous function or arrow function headers grows at least one Wasm build.
+    // Named functions and methods produce smaller builds with their headers inline.
     rules: {
       program: $ => {
         if (dialect === 'php') {
