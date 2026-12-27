@@ -80,14 +80,14 @@ module.exports = function defineGrammar(dialect) {
     caseInsensitiveKeywords: true,
 
     conflicts: $ => [
-      [$._array_destructing, $.array_creation_expression],
-      [$._array_destructing_element, $.array_element_initializer],
-      [$.primary_expression, $._array_destructing_element],
+      [$.list_literal, $.array_creation_expression],
+      [$._destructuring_element, $.array_element_initializer],
+      [$.primary_expression, $._destructuring_element],
 
       [$.type, $.intersection_type],
       [$.intersection_type],
 
-      [$.parenthesized_expression, $.argument],
+      [$.parenthesized_expression, $._argument_value],
     ],
 
     externals: $ => [
@@ -174,7 +174,6 @@ module.exports = function defineGrammar(dialect) {
     word: $ => $.name,
 
     // Inlining the class, anonymous function or arrow function headers grows at least one Wasm build.
-    // Named functions and methods produce smaller builds with their headers inline.
     rules: {
       program: $ => {
         if (dialect === 'php') {
@@ -363,6 +362,10 @@ module.exports = function defineGrammar(dialect) {
       enum_case: $ => seq(
         optional(field('attributes', $.attribute_list)),
         keyword('case'),
+        $._enum_case_value,
+      ),
+
+      _enum_case_value: $ => seq(
         field('name', $._unreserved_identifier),
         optional(seq('=', field('value', $.expression))),
         $._semicolon,
@@ -476,8 +479,7 @@ module.exports = function defineGrammar(dialect) {
         repeat($._modifier),
         keyword('function'),
         optional(alias('&', $.reference_modifier)),
-        field('name', $._unreserved_identifier),
-        $._signature,
+        $._named_signature,
         choice(
           field('body', $.compound_statement),
           $._semicolon,
@@ -548,9 +550,13 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         keyword('function'),
         optional($.reference_modifier),
-        field('name', choice($._identifier, alias(keywordToken('readonly'), $.name))),
-        $._signature,
+        $._named_signature,
         field('body', $.compound_statement),
+      ),
+
+      _named_signature: $ => seq(
+        field('name', $._unreserved_identifier),
+        $._signature,
       ),
 
       anonymous_function_use_clause: $ => seq(
@@ -639,6 +645,10 @@ module.exports = function defineGrammar(dialect) {
         optional(field('attributes', $.attribute_list)),
         field('type', optional($.type)),
         optional(field('reference_modifier', $.reference_modifier)),
+        $._variadic_name,
+      ),
+
+      _variadic_name: $ => seq(
         '...',
         field('name', $.variable_name),
       ),
@@ -862,28 +872,19 @@ module.exports = function defineGrammar(dialect) {
 
       _for_header: $ => seq(
         '(',
-        field('initialize', optional($._for_expressions)),
+        field('initialize', optional($._expressions)),
         ';',
-        field('condition', optional($._for_expressions)),
+        field('condition', optional($._expressions)),
         ';',
-        field('update', optional($._for_expressions)),
+        field('update', optional($._expressions)),
         ')',
       ),
 
-      _for_expressions: $ => choice($._for_expression, alias($._for_sequence, $.sequence_expression)),
+      _expressions: $ => choice($._sequence_item, $.sequence_expression),
 
-      _for_expression: $ => choice($.expression, $.void_cast),
+      _sequence_item: $ => choice($.expression, $.void_cast),
 
-      _for_sequence: $ => prec(PREC.COMMA, seq($._for_expression, ',', $._for_expressions)),
-
-      _expressions: $ => choice(
-        $.expression,
-        $.sequence_expression,
-      ),
-
-      sequence_expression: $ => prec(PREC.COMMA, seq(
-        $.expression, ',', choice($.sequence_expression, $.expression)),
-      ),
+      sequence_expression: $ => prec(PREC.COMMA, seq($._sequence_item, ',', $._expressions)),
 
       foreach_statement: $ => seq(
         keyword('foreach'),
@@ -1199,7 +1200,6 @@ module.exports = function defineGrammar(dialect) {
       )),
 
       _variable: $ => choice(
-        $._new_variable,
         $._callable_variable,
         $.scoped_property_access_expression,
         $.member_access_expression,
@@ -1242,51 +1242,14 @@ module.exports = function defineGrammar(dialect) {
         field('name', $._simple_variable),
       )),
 
-      list_literal: $ => choice($._list_destructing, $._array_destructing),
-
-      _list_destructing: $ => seq(
-        keyword('list'),
-        '(',
-        commaSep1(optional(
-          choice(
-            alias($._list_destructing, $.list_literal),
-            $._variable,
-            $.by_ref,
-            seq(
-              $.expression,
-              '=>',
-              choice(
-                alias($._list_destructing, $.list_literal),
-                $._variable,
-                $.by_ref,
-              ),
-            ),
-          ),
-        )),
-        ')',
+      list_literal: $ => choice(
+        seq(keyword('list'), '(', commaSep1(optional($._destructuring_element)), ')'),
+        seq('[', commaSep1(optional($._destructuring_element)), ']'),
       ),
 
-      _array_destructing: $ => seq(
-        '[',
-        commaSep1(optional($._array_destructing_element)),
-        ']',
-      ),
-
-      _array_destructing_element: $ => choice(
-        choice(
-          alias($._array_destructing, $.list_literal),
-          $._variable,
-          $.by_ref,
-        ),
-        seq(
-          $.expression,
-          '=>',
-          choice(
-            alias($._array_destructing, $.list_literal),
-            $._variable,
-            $.by_ref,
-          ),
-        ),
+      _destructuring_element: $ => seq(
+        optional(seq($.expression, '=>')),
+        choice($.list_literal, $._variable, $.by_ref),
       ),
 
       _intrinsic_call: $ => prec(PREC.CALL, seq(
@@ -1344,6 +1307,10 @@ module.exports = function defineGrammar(dialect) {
 
       argument: $ => seq(
         optional($._argument_name),
+        $._argument_value,
+      ),
+
+      _argument_value: $ => seq(
         optional(field('reference_modifier', $.reference_modifier)),
         choice(
           alias($.relative_scope, $.name),

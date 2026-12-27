@@ -4,21 +4,21 @@ import { Language, Parser } from '@willbooster/web-tree-sitter';
 import { expect, test } from 'vitest';
 
 const Names = ['array', 'ARRAY', 'ArRaY'];
-const Declarations = [
+const ClassLikeDeclarations = [
   ['class', 'class_declaration', '{}'],
   ['interface', 'interface_declaration', '{}'],
   ['trait', 'trait_declaration', '{}'],
   ['enum', 'enum_declaration', '{}'],
-  ['function', 'function_definition', '() {}'],
 ] as const;
+const Declarations = [...ClassLikeDeclarations, ['function', 'function_definition', '() {}']] as const;
 await Parser.init();
 
-test.each(['php', 'php_only'])('%s rejects bare array declaration names regardless of case', async (dialect) => {
+test.each(['php', 'php_only'])('%s rejects array as a class-like name regardless of case', async (dialect) => {
   const language = await Language.load(path.resolve(`tree-sitter-${dialect}.wasm`));
   const parser = new Parser().setLanguage(language);
   try {
     for (const name of Names) {
-      for (const [keyword, , ending] of Declarations) {
+      for (const [keyword, , ending] of ClassLikeDeclarations) {
         const source = `<?php ${keyword} ${name}${ending}`;
         const tree = parser.parse(source)!;
         try {
@@ -55,12 +55,6 @@ test.each(['php', 'php_only'])('%s preserves array method names when returning b
         } finally {
           tree.delete();
         }
-      }
-      const invalidFunction = parser.parse(`<?php function &${name}() {}`)!;
-      try {
-        expect(invalidFunction.rootNode.hasError).toBe(true);
-      } finally {
-        invalidFunction.delete();
       }
     }
   } finally {

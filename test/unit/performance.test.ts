@@ -72,28 +72,29 @@ function expectLinearCpuTime(
 ): void {
   parseCpuTime(parser, large, expectedError);
   parseCpuTime(parser, large, expectedError);
-  let repetitions = 1;
-  while (parseCpuTime(parser, small, expectedError, repetitions) < 10_000) {
-    repetitions *= 2;
-  }
   let smallFastest = Infinity;
   let largeFastest = Infinity;
   for (let run = 0; run < 5; run++) {
-    smallFastest = Math.min(smallFastest, parseCpuTime(parser, small, expectedError, repetitions));
-    largeFastest = Math.min(largeFastest, parseCpuTime(parser, large, expectedError, repetitions));
+    smallFastest = Math.min(smallFastest, parseCpuTime(parser, small, expectedError));
+    largeFastest = Math.min(largeFastest, parseCpuTime(parser, large, expectedError));
   }
   expect(largeFastest / smallFastest, context).toBeLessThan(18);
 }
 
-function parseCpuTime(parser: Parser, source: string, expectedError = true, repetitions = 1): number {
+function parseCpuTime(parser: Parser, source: string, expectedError = true): number {
   const start = process.threadCpuUsage();
-  for (let repetition = 0; repetition < repetitions; repetition++) {
+  let elapsed = 0;
+  let parses = 0;
+  // A single parse can finish within one CPU timer tick on Linux and ARM runners.
+  do {
     const tree = parser.parse(source);
     if (!tree) throw new Error('The parser returned no tree');
     const { hasError } = tree.rootNode;
     tree.delete();
     expect(hasError).toBe(expectedError);
-  }
-  const { system, user } = process.threadCpuUsage(start);
-  return system + user;
+    parses++;
+    const { system, user } = process.threadCpuUsage(start);
+    elapsed = system + user;
+  } while (elapsed < 10_000);
+  return elapsed / parses;
 }
