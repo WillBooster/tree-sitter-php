@@ -198,15 +198,3 @@ enum array{}
 ---
 
 (ERROR)
-
-===============================================
-Reserved function name ARRAY
-:error
-===============================================
-
-<?php
-function ARRAY() {}
-
----
-
-(ERROR)

@@ -1851,6 +1851,10 @@
         {
           "type": "sequence_expression",
           "named": true
+        },
+        {
+          "type": "void_cast",
+          "named": true
         }
       ]
     }

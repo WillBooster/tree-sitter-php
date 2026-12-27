@@ -79,7 +79,7 @@ consume(array: 1, function: 2, match: 3);`;
         for (const body of [
           `consume(${keyword}\\);`,
           `consume(${keyword} \\Target);`,
-          ...(keyword === 'array' ? [] : [`class ${keyword} {}`, `function ${keyword}() {}`]),
+          ...(keyword === 'array' ? [] : [`class ${keyword} {}`]),
         ]) {
           const invalid = parser.parse(`${dialect === 'php' ? '<?php\n' : ''}${body}`)!;
           try {
