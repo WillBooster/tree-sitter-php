@@ -52,8 +52,8 @@ clone() {
 cd "$(dirname "$0")/.."
 
 clone framework https://github.com/laravel/framework a413a9da94884e5e9d58f4e6612884f712827804
-clone phpunit https://github.com/sebastianbergmann/phpunit ccde40327c501eebff192614b0dcf11806418901
-clone WordPress https://github.com/WordPress/WordPress fc9832bef919c2a08541248db23af90d14ffb082
+clone phpunit https://github.com/sebastianbergmann/phpunit ccde40327c501eebff192614b0dcf11806418901 '*.php'
+clone WordPress https://github.com/WordPress/WordPress fc9832bef919c2a08541248db23af90d14ffb082 '*.php'
 
 # MIT
 clone symfony https://github.com/symfony/symfony d28321c30f3cbbbb41f8920772b1d336b95315de \

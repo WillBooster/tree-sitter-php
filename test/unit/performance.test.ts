@@ -73,12 +73,16 @@ function expectLinearCpuTime(
   parseCpuTime(parser, large, expectedError);
   parseCpuTime(parser, large, expectedError);
   let smallFastest = Infinity;
-  let largeFastest = Infinity;
   for (let run = 0; run < 5; run++) {
     smallFastest = Math.min(smallFastest, parseCpuTime(parser, small, expectedError));
-    largeFastest = Math.min(largeFastest, parseCpuTime(parser, large, expectedError));
   }
-  expect(largeFastest / smallFastest, context).toBeLessThan(18);
+
+  const limit = 18;
+  let fastestRatio = Infinity;
+  for (let run = 0; run < 5 && fastestRatio >= limit; run++) {
+    fastestRatio = Math.min(fastestRatio, parseCpuTime(parser, large, expectedError) / smallFastest);
+  }
+  expect(fastestRatio, context).toBeLessThan(limit);
 }
 
 function parseCpuTime(parser: Parser, source: string, expectedError = true): number {
