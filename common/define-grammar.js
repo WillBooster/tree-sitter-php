@@ -155,6 +155,8 @@ module.exports = function defineGrammar(dialect) {
       $._sequence_item,
       $._simple_variable,
       $._unreserved_identifier,
+      $._semicolon,
+      $._closing_semicolon,
     ],
 
     reserved: {

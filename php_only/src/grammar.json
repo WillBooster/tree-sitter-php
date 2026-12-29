@@ -10125,7 +10125,9 @@
     "_namespace_use_type",
     "_sequence_item",
     "_simple_variable",
-    "_unreserved_identifier"
+    "_unreserved_identifier",
+    "_semicolon",
+    "_closing_semicolon"
   ],
   "supertypes": [
     "statement",
