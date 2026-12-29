@@ -150,10 +150,13 @@ module.exports = function defineGrammar(dialect) {
     extras: $ => [$.comment, /[ \t\n\r]/],
 
     inline: $ => [
-      $._identifier,
-      $._unreserved_identifier,
-      $._variable,
+      $._statement_list_item,
       $._namespace_use_type,
+      $._sequence_item,
+      $._simple_variable,
+      $._unreserved_identifier,
+      $._semicolon,
+      $._closing_semicolon,
     ],
 
     reserved: {
@@ -173,7 +176,6 @@ module.exports = function defineGrammar(dialect) {
 
     word: $ => $.name,
 
-    // Inlining the class, anonymous function or arrow function headers grows at least one Wasm build.
     rules: {
       program: $ => {
         if (dialect === 'php') {

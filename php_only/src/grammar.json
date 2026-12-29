@@ -10121,10 +10121,13 @@
     }
   ],
   "inline": [
-    "_identifier",
+    "_statement_list_item",
+    "_namespace_use_type",
+    "_sequence_item",
+    "_simple_variable",
     "_unreserved_identifier",
-    "_variable",
-    "_namespace_use_type"
+    "_semicolon",
+    "_closing_semicolon"
   ],
   "supertypes": [
     "statement",
