@@ -1,8 +1,8 @@
 //! This crate provides PHP language support for the [tree-sitter] parsing library.
 //!
-//! The grammars carry the `WillBooster/tree-sitter` ABI (`0x57420016`), which upstream
-//! `tree-sitter` runtimes and WillBooster runtimes prior to 56.0.0 reject. This crate supports
-//! [willbooster-tree-sitter] version 59.0.0.
+//! The grammars carry the `WillBooster/tree-sitter` ABI (`0x57420017`), which upstream
+//! `tree-sitter` runtimes and WillBooster runtimes prior to 60.0.3 reject. This crate supports
+//! [willbooster-tree-sitter] version 61.0.4.
 //!
 //! Typically, you will use the [`LANGUAGE_PHP`] constant to add this language to a
 //! tree-sitter [`Parser`], and then use the parser to parse some code:
@@ -20,7 +20,7 @@
 //!
 //! [`LANGUAGE_PHP_ONLY`] parses PHP code that is not embedded in text, where the `<?php` tag is optional.
 //!
-//! [`Parser`]: https://docs.rs/willbooster-tree-sitter/59.0.0/tree_sitter/struct.Parser.html
+//! [`Parser`]: https://docs.rs/willbooster-tree-sitter/61.0.4/tree_sitter/struct.Parser.html
 //! [tree-sitter]: https://tree-sitter.github.io/
 //! [willbooster-tree-sitter]: https://crates.io/crates/willbooster-tree-sitter
 
