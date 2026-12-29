@@ -65,6 +65,7 @@ const BASE_RESERVED_KEYWORDS = [
 
 const BASE_RESERVED_KEYWORD_SET = BASE_RESERVED_KEYWORDS.map(keywordToken);
 
+const MEMBER_OPERATOR = choice('->', '?->');
 const BOOLEAN_KEYWORDS = ['true', 'false'].map(keywordToken);
 const IDENTIFIER_TYPE_KEYWORDS = ['bool', 'float', 'int', 'object', 'string'].map(keywordToken);
 const EXPRESSION_INTRINSICS = ['empty', 'eval', 'isset'].map(keywordToken);
@@ -1205,30 +1206,17 @@ module.exports = function defineGrammar(dialect) {
         $._callable_variable,
         $.scoped_property_access_expression,
         $.member_access_expression,
-        $.nullsafe_member_access_expression,
       ),
 
       _variable_member_access_expression: $ => prec(PREC.MEMBER, seq(
         field('object', $._new_variable),
-        '->',
+        MEMBER_OPERATOR,
         $._member_name,
       )),
 
       member_access_expression: $ => prec(PREC.MEMBER, seq(
         field('object', $._dereferencable_expression),
-        '->',
-        $._member_name,
-      )),
-
-      _variable_nullsafe_member_access_expression: $ => prec(PREC.MEMBER, seq(
-        field('object', $._new_variable),
-        '?->',
-        $._member_name,
-      )),
-
-      nullsafe_member_access_expression: $ => prec(PREC.MEMBER, seq(
-        field('object', $._dereferencable_expression),
-        '?->',
+        MEMBER_OPERATOR,
         $._member_name,
       )),
 
@@ -1340,14 +1328,7 @@ module.exports = function defineGrammar(dialect) {
 
       member_call_expression: $ => prec(PREC.CALL, seq(
         field('object', $._dereferencable_expression),
-        '->',
-        $._member_name,
-        field('arguments', $.arguments),
-      )),
-
-      nullsafe_member_call_expression: $ => prec(PREC.CALL, seq(
-        field('object', $._dereferencable_expression),
-        '?->',
+        MEMBER_OPERATOR,
         $._member_name,
         field('arguments', $.arguments),
       )),
@@ -1406,13 +1387,7 @@ module.exports = function defineGrammar(dialect) {
 
       _simple_string_member_access_expression: $ => prec(PREC.MEMBER, seq(
         field('object', $.variable_name),
-        '->',
-        field('name', alias($._immediate_name, $.name)),
-      )),
-
-      _simple_string_nullsafe_member_access_expression: $ => prec(PREC.MEMBER, seq(
-        field('object', $.variable_name),
-        '?->',
+        MEMBER_OPERATOR,
         field('name', alias($._immediate_name, $.name)),
       )),
 
@@ -1440,7 +1415,6 @@ module.exports = function defineGrammar(dialect) {
       _simple_string_part: $ => choice(
         alias($._name_interpolation, $.dynamic_variable_name),
         alias($._simple_string_member_access_expression, $.member_access_expression),
-        alias($._simple_string_nullsafe_member_access_expression, $.nullsafe_member_access_expression),
         $._simple_variable,
         alias($._simple_string_subscript_expression, $.subscript_expression),
       ),
@@ -1565,7 +1539,6 @@ module.exports = function defineGrammar(dialect) {
         $._simple_variable,
         alias($._variable_subscript_expression, $.subscript_expression),
         alias($._variable_member_access_expression, $.member_access_expression),
-        alias($._variable_nullsafe_member_access_expression, $.nullsafe_member_access_expression),
         alias($._variable_scoped_property_access_expression, $.scoped_property_access_expression),
       )),
 
@@ -1573,7 +1546,6 @@ module.exports = function defineGrammar(dialect) {
         $._simple_variable,
         alias($._dereferencable_subscript_expression, $.subscript_expression),
         $.member_call_expression,
-        $.nullsafe_member_call_expression,
         $.function_call_expression,
         $.scoped_call_expression,
       ),
