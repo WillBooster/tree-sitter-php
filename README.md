@@ -78,10 +78,10 @@ The package also ships the grammar definitions (`common/define-grammar.js`, `php
 `php_only/grammar.js`) and the node types in `php/src/node-types.json` and `php_only/src/node-types.json`.
 
 In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-php) and on
-[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 61.0.4. This package is tested and fuzzed with 61.0.4:
+[willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter) version 61.0.5. This package is tested and fuzzed with 61.0.5:
 
 ```sh
-cargo add willbooster-tree-sitter@61.0.4 --rename tree-sitter
+cargo add willbooster-tree-sitter@61.0.5 --rename tree-sitter
 cargo add willbooster-tree-sitter-php --rename tree-sitter-php
 ```
 
