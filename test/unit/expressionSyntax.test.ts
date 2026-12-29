@@ -167,12 +167,9 @@ test.each(['php', 'php_only'])('%s parses simple nullsafe interpolation in strin
     )!;
     try {
       expect(tree.rootNode.hasError).toBe(false);
-      expect(tree.rootNode.descendantsOfType('nullsafe_member_access_expression').map((node) => node.text)).toEqual([
-        '$o?->quoted',
-        '$o?->first',
-        '$o?->heredoc',
-        '$o?->command',
-      ]);
+      const accesses = tree.rootNode.descendantsOfType('member_access_expression');
+      expect(accesses.map((node) => node.child(1)?.type)).toEqual(['?->', '?->', '?->', '?->']);
+      expect(accesses.map((node) => node.text)).toEqual(['$o?->quoted', '$o?->first', '$o?->heredoc', '$o?->command']);
       expect(tree.rootNode.descendantsOfType('string_content').map((node) => node.text)).toEqual(
         expect.arrayContaining(['?->1', '?->', '?', '->suffix'])
       );
