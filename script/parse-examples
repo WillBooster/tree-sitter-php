@@ -6,15 +6,39 @@
 set -euo pipefail
 
 check=false
+parallel=false
 if [[ ${1-} == --check ]]; then
   check=true
+  # testCommand can terminate the entire process group on interruption or timeout.
+  if [[ ${2-} == --private-process-group ]]; then
+    parallel=true
+  fi
 fi
 
-# Each example repository is pinned to a commit so that the list of failures changes only with the grammar.
-# Moving a pin requires running this script without --check to update the list. The checkouts under
-# examples/ belong to this script: local changes there are discarded so that the pinned files are parsed.
-# The hosts occasionally answer with a server error, so each fetch is retried in place.
+pids=()
 clone() {
+  if [[ $parallel == false ]]; then
+    prepareCheckout "$@"
+    return
+  fi
+  if ((${#pids[@]} == 6)); then
+    waitForCheckouts
+  fi
+  prepareCheckout "$@" &
+  pids+=("$!")
+}
+
+waitForCheckouts() {
+  local pid status=0
+  for pid in "${pids[@]}"; do
+    wait "$pid" || status=1
+  done
+  pids=()
+  return "$status"
+}
+
+# The checkouts under examples/ belong to this script. Local changes there are discarded.
+prepareCheckout() {
   local dir=examples/$1 url=$2 commit=$3
   shift 3
   if [[ $(git -C "$dir" rev-parse --show-toplevel 2> /dev/null) != "$(pwd -P)/$dir" ]]; then
@@ -82,6 +106,10 @@ clone php-doc-parser https://github.com/martinsik/php-doc-parser 6675d4fcedfb869
 
 # GPL-2.0
 clone dokuwiki https://github.com/dokuwiki/dokuwiki d034ea92f657b57078a416acd77331b09a73bb4e '/install.php'
+
+if [[ $parallel == true ]]; then
+  waitForCheckouts
+fi
 
 files=$(mktemp)
 output=$(mktemp)
